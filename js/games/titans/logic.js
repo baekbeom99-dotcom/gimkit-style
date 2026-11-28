@@ -50,7 +50,7 @@
 // meanwhile waits at the edge of the hit zone). Allies and overdrive damage the boss only inside the window.
 
 // ---------------------------------------------------------------- constants
-export const BIOME_COUNT = 2;            // forest, neon city (more can be added later)
+export const BIOME_COUNT = 4;            // forest, neon city, snow field, volcano (more can be added later)
 export const ENERGY_MAX = 20;            // cells
 export const ENERGY_GAIN_MULT = 3;       // module energyGainMultiplier: energyGain(streak) 2/3/4 x 3 = 6/9/12 cells
 export const START_HEARTS = 3;
@@ -73,6 +73,7 @@ export const ALLY_HIT_INTERVAL = 1.4;    // wave: support hit period (damage = d
 export const MOB_HP_BASE = 12;
 export const MOB_HP_GROWTH = 1.40;
 export const BOSS_HP_MULT = 10;
+export const BOSS_HP_STAGE_BONUS = 0.1;  // boss HP gets +10% of its base per stage on top of the mob growth
 export const GOLD_BASE = 4;
 export const GOLD_GROWTH = 1.22;
 export const BOSS_GOLD_MULT = 6;
@@ -123,30 +124,50 @@ const S = (side, t, big = false) => ({ side, t, big });
 const R = (t) => S('right', t), L = (t) => S('left', t), BR = (t) => S('right', t, true), BL = (t) => S('left', t, true);
 // shots: { side, t (seconds after the volley starts), big }. minStage / maxStage limit a pattern to a stage range.
 export const BOSS_PATTERNS = [
-  [ // phase 1: single slow shots from the boss
-    { minStage: 1, shots: [R(0)] },
-    { minStage: 1, shots: [R(0)] },
-    { minStage: 3, shots: [R(0), R(1.1)] },
+  [ // phase 1: slow shots from the boss (stage 1 is gentle: singles; pairs from stage 2, trios from stage 3)
+    { minStage: 1, maxStage: 1, shots: [R(0)] },
+    { minStage: 1, maxStage: 1, shots: [R(0)] },
+    { minStage: 2, shots: [R(0), R(0.7)] },
+    { minStage: 2, shots: [R(0), R(0.6)] },
+    { minStage: 3, shots: [R(0), R(0.55), R(1.1)] },
+    { minStage: 3, shots: [R(0), R(0.6), R(1.2)] },
   ],
-  [ // phase 2: bursts of 3 (0.25 s apart), sometimes an echo from the left (stages 1-2 start with bursts of 2)
-    { minStage: 1, maxStage: 2, shots: [R(0), R(0.25)] },
+  [ // phase 2: bursts (0.25 s apart), sometimes an echo from the left
+    { minStage: 1, maxStage: 1, shots: [R(0), R(0.25)] },
     { minStage: 1, maxStage: 2, shots: [R(0), R(0.25), L(0.4)] },
-    { minStage: 3, shots: [R(0), R(0.25), R(0.5)] },
+    { minStage: 2, maxStage: 2, shots: [R(0), R(0.25), R(0.5)] },
     { minStage: 3, shots: [R(0), R(0.25), R(0.5), L(0.4)] },
     { minStage: 3, shots: [R(0), R(0.25), R(0.5)] },
+    { minStage: 3, shots: [R(0), R(0.25), R(0.5), R(0.75)] },
     { minStage: 5, shots: [R(0), R(0.25), R(0.5), R(0.75), L(0.4)] },
   ],
-  [ // phase 3 (enrage): fans from both sides, big 2-HP shots (stages 1-2: smaller fans)
-    { minStage: 1, maxStage: 2, shots: [R(0), L(0.2)] },
-    { minStage: 1, maxStage: 2, shots: [BR(0), L(0.5)] },
+  [ // phase 3 (enrage): fans from both sides, big 2-HP shots
+    { minStage: 1, maxStage: 1, shots: [R(0), L(0.2)] },
+    { minStage: 1, maxStage: 1, shots: [BR(0), L(0.5)] },
     { minStage: 1, maxStage: 2, shots: [R(0), L(0.1), R(0.3)] },
-    { minStage: 3, shots: [R(0), L(0.1), R(0.3)] },
+    { minStage: 2, maxStage: 2, shots: [BR(0), L(0.5), R(0.6)] },
     { minStage: 3, shots: [R(0), L(0), R(0.3), L(0.3)] },
-    { minStage: 3, shots: [BR(0), L(0.5)] },
-    { minStage: 3, shots: [R(0), L(0.15), R(0.3), L(0.45)] },
-    { minStage: 5, shots: [BR(0), BL(0.6), R(1.0)] },
+    { minStage: 3, shots: [BR(0), L(0.5), R(0.6)] },
+    { minStage: 3, shots: [R(0), L(0.15), R(0.3), L(0.45), R(0.6)] },
+    { minStage: 5, shots: [BR(0), BL(0.6), R(1.0), L(1.2)] },
   ],
 ];
+// extra shots appended to every volley as the stages climb (so the table above stays the readable base):
+// +1 per 2 stages, capped per phase. Extras alternate sides from phase 2 on and keep the >= 0.3 s same-side spacing.
+export const EXTRA_SHOT_CAP = [2, 3, 4];
+export const extraShotsAt = (phaseIdx, stage) => Math.max(0, Math.min(EXTRA_SHOT_CAP[phaseIdx] ?? 0, Math.floor((stage - 1) / 2)));
+export function volleyShots(pat, phaseIdx, stage) {
+  const shots = pat.shots.map((sh) => ({ ...sh }));
+  const n = extraShotsAt(phaseIdx, stage);
+  const last = { left: -0.3, right: -0.3 };
+  for (const sh of shots) last[sh.side] = Math.max(last[sh.side], sh.t);
+  for (let i = 0; i < n; i++) {
+    const side = phaseIdx >= 1 && i % 2 === 1 ? 'left' : 'right';
+    last[side] += 0.3;
+    shots.push({ side, t: Math.round(last[side] * 100) / 100, big: false });
+  }
+  return shots;
+}
 
 // streak overdrive
 export const OVERDRIVE_STREAK = 5;       // correct answers in a row
@@ -170,7 +191,7 @@ export const weakDmgAt = (lv) => Math.max(1, Math.round(tapDmgAt(lv) * WEAK_DMG_
 export const critChanceAt = (lv) => (lv >= CRIT_UNLOCK_LV ? Math.min(CRIT_MAX, CRIT_BASE + CRIT_PER_LV * (lv - CRIT_UNLOCK_LV)) : 0);
 export const allyDpsAt = (lv) => (lv <= 0 ? 0 : Math.round(ALLY_BASE * Math.pow(ALLY_GROWTH, lv - 1)));
 export const mobHpAt = (stage) => Math.round(MOB_HP_BASE * Math.pow(MOB_HP_GROWTH, stage - 1));
-export const bossHpAt = (stage) => Math.round(mobHpAt(stage) * BOSS_HP_MULT);
+export const bossHpAt = (stage) => Math.round(mobHpAt(stage) * BOSS_HP_MULT * (1 + BOSS_HP_STAGE_BONUS * (stage - 1)));
 export const mobGoldAt = (stage) => Math.round(GOLD_BASE * Math.pow(GOLD_GROWTH, stage - 1));
 export const bossGoldAt = (stage) => mobGoldAt(stage) * BOSS_GOLD_MULT;
 export const swordCostAt = (lv) => Math.round(SWORD_COST_BASE * Math.pow(SWORD_COST_GROWTH, lv - 1));
@@ -390,7 +411,8 @@ export function createTitans({ rng = Math.random, energy = null, hearts = null }
   // what the coming volley looks like (the renderer warns about the sides before the shots appear)
   function computePreview(b) {
     const c = b.cycle, pats = patternsAt(b.phaseIdx, g.stage), pat = pats[c.cursor % pats.length];
-    c.preview = { n: pat.shots.length, left: pat.shots.some((x) => x.side === 'left'), right: pat.shots.some((x) => x.side === 'right'), big: pat.shots.some((x) => x.big) };
+    const shots = volleyShots(pat, b.phaseIdx, g.stage);
+    c.preview = { n: shots.length, left: shots.some((x) => x.side === 'left'), right: shots.some((x) => x.side === 'right'), big: shots.some((x) => x.big) };
   }
   function beginTelegraph(b, extra = 0) {
     const c = b.cycle;
@@ -426,7 +448,7 @@ export function createTitans({ rng = Math.random, energy = null, hearts = null }
     const pat = pats[c.cursor % pats.length];
     c.cursor += 1; c.count += 1;
     c.state = 'volley'; c.t = 0;
-    c.queue = pat.shots.map((sh) => ({ ...sh })).sort((a, z) => a.t - z.t);
+    c.queue = volleyShots(pat, b.phaseIdx, g.stage).sort((a, z) => a.t - z.t);
   }
   function fireShot(b, sh) {
     const hx = g.hero.x, x = sh.side === 'right' ? PROJ_SPAWN_R : PROJ_SPAWN_L;

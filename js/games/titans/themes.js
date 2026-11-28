@@ -9,8 +9,9 @@
 //   towers    items { x, w, h, cols, rows, wins } color / edge / lit[] ; optional sign
 //   lamps     items { x }                          pole / glow
 //   stars     items { x, y, p }                    (not scrolled)
-// Enemy kinds: 'wolf' | 'mechwolf'.   Boss kinds: 'giant' | 'mech'.
-// Boss fight look (per biome): proj { small:{kind,...}, big:{kind,...}, trail, glow } with kinds 'leaf' | 'thorn' | 'orb' | 'rocket';
+//   peaks     items { x, w, h(0..1 of sky) }      color / shade / cap (snow or lava colour) / capKind 'snow'|'lava'
+// Enemy kinds: 'wolf' | 'mechwolf' | 'magma'.   Boss kinds: 'giant' | 'mech' | 'dragon'.
+// Boss fight look (per biome): proj { small:{kind,...}, big:{kind,...}, trail, glow } with kinds 'leaf' | 'thorn' | 'orb' | 'rocket' | 'fireball' | 'shard' | 'boulder';
 //   shield (bubble colour), aura [phase1, phase2, phase3] glow colours (phase 1 only glows while charging a volley).
 
 export const PERIOD = 480;
@@ -95,6 +96,53 @@ export const BIOMES = [
     },
     shield: '#7cf0ff',
     aura: ['#3ad6ff', '#ff9d1f', '#ff2a8a'],
+  },
+  {
+    id: 'snow',
+    name: '서리 설원',
+    icon: '❄',
+    sky: ['#8fb4e8', '#b0cdf2', '#cfe2f8', '#e6f0fc', '#f6faff'],
+    sun: { x: 0.25, y: 0.24, r: 16, color: '#fffbe6', halo: '#dff0ff' },
+    ground: { top: '#f4f9ff', topLight: '#ffffff', dirt: '#9fb6d6', dirtDark: '#6f86ab', dirtLight: '#c6d6ee', edge: '#3a4f78', tuft: '#d4e4fa', pattern: 'snow' },
+    layers: [
+      { kind: 'clouds', speed: 5, color: '#ffffff', shade: '#d4e2f6', items: scatter(31, 5, (x, r) => ({ x, y: span(r, 0.06, 0.38), s: span(r, 0.7, 1.3) })) },
+      { kind: 'peaks', speed: 8, color: '#a9bfe0', shade: '#8aa3cc', cap: '#ffffff', capKind: 'snow', items: scatter(32, 4, (x, r) => ({ x, w: span(r, 150, 210), h: span(r, 0.4, 0.62) })) },
+      { kind: 'peaks', speed: 15, color: '#8aa3cc', shade: '#6d86b4', cap: '#f0f6ff', capKind: 'snow', items: scatter(33, 5, (x, r) => ({ x, w: span(r, 110, 160), h: span(r, 0.28, 0.44) })) },
+      { kind: 'pines', speed: 26, color: '#5f8f9c', dark: '#3f6e7c', trunk: '#4a3a30', items: scatter(34, 9, (x, r) => ({ x, h: span(r, 0.22, 0.34) })) },
+      { kind: 'pines', speed: 42, color: '#3f7d8c', dark: '#2a5c6c', trunk: '#3a2c24', items: scatter(35, 5, (x, r) => ({ x, h: span(r, 0.34, 0.48) })) },
+    ],
+    enemy: { kind: 'wolf', name: '서리 늑대', body: '#d6e4f6', dark: '#7f98c0', belly: '#ffffff', eye: '#7cf0ff', accent: '#9fd0ff' },
+    boss: { kind: 'giant', name: '서리 거인', bark: '#8fb8e6', barkDark: '#4f78b0', barkLight: '#d6ecff', leaf: '#f4f9ff', leafLight: '#ffffff', leafDark: '#bcd4f0', eye: '#7cf0ff', moss: '#ffffff' },
+    proj: {
+      small: { kind: 'shard', body: '#bfe8ff', dark: '#3a82c4', core: '#ffffff' },
+      big: { kind: 'orb', body: '#eaf6ff', core: '#ffffff', ring: '#5ab4ff' },
+      trail: '#bfe8ff', glow: '#7cf0ff',
+    },
+    shield: '#c8f0ff',
+    aura: ['#9fe8ff', '#5ab4ff', '#b48aff'],
+  },
+  {
+    id: 'volcano',
+    name: '불꽃 화산',
+    icon: '🌋',
+    sky: ['#2a0a1a', '#5a1420', '#9a2a1c', '#e0602a', '#ffb050'],
+    sun: { x: 0.78, y: 0.3, r: 18, color: '#ffe9a8', halo: '#ff7a2a' },
+    ground: { top: '#3a2a2a', topLight: '#6a4a40', dirt: '#2a1a1a', dirtDark: '#1a0f10', dirtLight: '#4a3030', edge: '#0a0505', tuft: '#ff7a1f', pattern: 'ash', neon: '#ff5a1a' },
+    layers: [
+      { kind: 'stars', speed: 0, items: scatter(41, 16, (x, r) => ({ x, y: span(r, 0.02, 0.35), p: r() * 6.28 })) },
+      { kind: 'peaks', speed: 8, color: '#3a1820', shade: '#220c14', cap: '#ff8a2a', capKind: 'lava', items: scatter(42, 4, (x, r) => ({ x, w: span(r, 150, 220), h: span(r, 0.42, 0.66) })) },
+      { kind: 'peaks', speed: 16, color: '#2a1018', shade: '#160810', cap: '#ff5a1a', capKind: 'lava', items: scatter(43, 5, (x, r) => ({ x, w: span(r, 110, 170), h: span(r, 0.28, 0.46) })) },
+      { kind: 'peaks', speed: 30, color: '#1a0a10', shade: '#0c0508', cap: '#ff3a1a', capKind: 'lava', items: scatter(44, 6, (x, r) => ({ x, w: span(r, 70, 110), h: span(r, 0.18, 0.3) })) },
+    ],
+    enemy: { kind: 'magma', name: '용암 슬라임', body: '#5a2a2a', dark: '#2a1212', lava: '#ff7a1f', hot: '#ffd23f', eye: '#fff3a0' },
+    boss: { kind: 'dragon', name: '화염 드래곤', body: '#a62a1c', dark: '#5a120c', belly: '#ffc860', wing: '#7a1a14', horn: '#f0e0b8', eye: '#fff3a0', fire: '#ff9d1f' },
+    proj: {
+      small: { kind: 'fireball', body: '#ff8a1f', core: '#fff3a0', dark: '#c43a0a' },
+      big: { kind: 'boulder', body: '#5a3a30', dark: '#1a0f0c', spike: '#ff7a1f' },
+      trail: '#ff9d1f', glow: '#ffd23f',
+    },
+    shield: '#ffb070',
+    aura: ['#ffb02a', '#ff6a1a', '#ff2a2a'],
   },
 ];
 

@@ -1,7 +1,7 @@
 // 타이탄 러시 v2: 좌우 웨이브 + 보스전. 한 가지 모드: 아레나를 탭해서 싸우고(탭 1번 = 에너지 1칸), 하단 dock의
 // 인라인 퀴즈 패널에서 문제를 풀어 에너지를 채운다(5연속 정답 = 번개 오버드라이브). 모달 퀴즈/모드 선택은 없다.
 // 로직은 logic.js(순수), 그리기는 render.js, 이 파일은 입력 / dock(DOM) / 퀴즈 연결만 한다.
-import { createTitans, ENERGY_MAX, ENERGY_GAIN_MULT, OVERDRIVE_STREAK } from './logic.js';
+import { createTitans, biomeOf, ENERGY_MAX, ENERGY_GAIN_MULT, OVERDRIVE_STREAK } from './logic.js';
 import { createFx, fxEvents, fxUpdate, drawTitans, fmtNum } from './render.js';
 import { mountQuizPanel } from '../../ui/quiz-panel.js';
 
@@ -174,6 +174,15 @@ export default {
       updateScore(true);
     }
 
+    // 에너지 0: dock에 'ti-empty'(문제 패널이 깜빡이며 풀라고 알려 줌) + 아레나에 안내 문구
+    let empty = false;
+    function updateEmpty() {
+      const e = !!ctx.energy && ctx.energy.value <= 0 && !!logic && !logic.over;
+      if (e === empty) return;
+      empty = e;
+      if (dockEls && dockEls.root && dockEls.root.classList) dockEls.root.classList.toggle('ti-empty', e);
+    }
+
     function updateScore(force) {
       if (!logic || !ctx.hud || !ctx.hud.setScore) return;
       if (!force && logic.stage === lastStage) return;
@@ -235,7 +244,7 @@ export default {
           toBoss() { if (logic && logic.phase === 'wave') logic.wave.killed = logic.wave.target; },
           toWindow() { return !!logic && logic.skipToWindow(); },
           giveGold(n) { if (logic) logic.gold += n; },
-          setStage(n) { if (logic) { logic.stage = n; logic.biome = (n - 1) % 2; } },
+          setStage(n) { if (logic) { logic.stage = n; logic.biome = biomeOf(n); } },
           drain() { ctx.energy.spend(ctx.energy.value); },
           fill() { ctx.energy.add(ctx.energy.max); },
         };
@@ -261,6 +270,7 @@ export default {
         if (evs.length) { handleEvents(evs); fxEvents(fx, evs, logic); }
         fxUpdate(fx, dt, logic);
         refreshDock();
+        updateEmpty();
         updateScore(false);
         if (endT >= 0 && !endCalled) {
           endT += dt;
@@ -275,6 +285,7 @@ export default {
         if (destroyed || !logic) return;
         view.s = logic;
         view.hints = hints();
+        view.empty = empty;
         drawTitans(g, ctx.width, ctx.height, view, fx, time);
       },
 

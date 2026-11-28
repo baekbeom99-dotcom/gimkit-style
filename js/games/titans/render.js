@@ -48,8 +48,20 @@ export function createFx(rng = Math.random) {
     rng, slashes: [], nums: [], golds: [], puffs: [], bolts: [], flash: {}, bossFlash: 0, heroFlash: 0,
     shake: 0, banner: null, fade: 0, over: 0, land: 0, burst: null, vig: 0, boltT: 0, ally: 0, lvl: 0,
     scroll: 0, lastBiome: -1, lastKillX: 0.5, koT: 0, hint: null, vigColor: '#ff2a4a',
-    pops: [], shieldBreak: 0, shieldForm: 0, phaseFlash: 0,
+    pops: [], shieldBreak: 0, shieldForm: 0, phaseFlash: 0, skills: [], tapN: 0,
   };
+}
+
+// sword skills: each tap picks an action from what it hits (far enemy / near enemy / boss / shot / crit)
+export const SKILL_LIFE = { slash: 0.18, wave: 0.26, thrust: 0.17, cross: 0.24, smash: 0.36, parry: 0.26, whirl: 0.34 };
+export function pickSkill(fx, ev) {
+  if (ev.weak) return 'slash';
+  const n = ++fx.tapN;
+  if (n % 9 === 0) return 'whirl';
+  if (ev.boss) return ev.crit ? 'cross' : n % 3 === 0 ? 'smash' : n % 3 === 1 ? 'cross' : 'slash';
+  if (ev.crit) return 'cross';
+  if (Math.abs(ev.x - 0.5) > 0.22) return n % 2 ? 'wave' : 'thrust'; // far away: a sword wave / a long lunge
+  return n % 3 === 0 ? 'thrust' : n % 3 === 1 ? 'slash' : 'cross';
 }
 export function fxReset(fx) {
   Object.assign(fx, createFx(fx.rng));
@@ -91,7 +103,13 @@ export function fxEvent(fx, ev, s) {
         cap(fx.bolts, 8);
       } else if (ev.source !== 'overdrive') {
         const dir = ev.boss ? -1 : (ev.x < 0.5 ? -1 : 1);
-        fx.slashes.push({ x: ev.boss ? BOSS_X : ev.x, boss: !!ev.boss, dir, crit: !!ev.crit, weak: !!ev.weak, t: 0, life: ev.crit ? 0.26 : ev.weak ? 0.12 : 0.18, jy: (r() - 0.5) * 20, rot: (r() - 0.5) * 0.5 });
+        const kind = ev.source === 'tap' ? pickSkill(fx, ev) : 'slash';
+        if (kind !== 'slash') {
+          fx.skills.push({ kind, x: ev.boss ? BOSS_X : ev.x, boss: !!ev.boss, dir, crit: !!ev.crit, t: 0, life: SKILL_LIFE[kind], seed: r() });
+          cap(fx.skills, 8);
+          if (kind === 'smash') fx.shake = Math.max(fx.shake, 0.14);
+        }
+        if (kind === 'slash' || kind === 'wave') fx.slashes.push({ x: ev.boss ? BOSS_X : ev.x, boss: !!ev.boss, dir, crit: !!ev.crit, weak: !!ev.weak, t: 0, life: ev.crit ? 0.26 : ev.weak ? 0.12 : 0.18, jy: (r() - 0.5) * 20, rot: (r() - 0.5) * 0.5 });
         cap(fx.slashes, 10);
       }
       fx.nums.push({
@@ -135,7 +153,9 @@ export function fxEvent(fx, ev, s) {
       fx.pops.push({ x: ev.x, side: ev.side, big: !!ev.big, by: ev.by, t: 0, life: ev.by === 'hit' ? 0.5 : 0.36 });
       cap(fx.pops, 10);
       break;
-    case 'projectileTap': // first tap of a 2-HP shot: a crack spark
+    case 'projectileTap': // first tap of a 2-HP shot: a crack spark; every tap on a shot is a parry
+      fx.skills.push({ kind: 'parry', x: ev.x, side: ev.side, big: !!ev.big, dir: ev.side === 'right' ? 1 : -1, t: 0, life: SKILL_LIFE.parry, seed: r() });
+      cap(fx.skills, 8);
       if (!ev.removed) { fx.pops.push({ x: ev.x, side: ev.side, big: true, by: 'crack', t: 0, life: 0.22 }); cap(fx.pops, 10); }
       break;
     case 'shieldDown':
@@ -185,6 +205,7 @@ export function fxUpdate(fx, dt, s) {
   fx.shieldBreak = Math.max(0, fx.shieldBreak - dt);
   fx.shieldForm = Math.max(0, fx.shieldForm - dt);
   fx.phaseFlash = Math.max(0, fx.phaseFlash - dt);
+  age(fx.skills, dt);
   age(fx.slashes, dt); age(fx.nums, dt); age(fx.golds, dt); age(fx.puffs, dt); age(fx.bolts, dt);
   if (fx.hint) { fx.hint.t += dt; if (fx.hint.t >= fx.hint.life) fx.hint = null; }
   for (const k in fx.flash) { fx.flash[k] -= dt; if (fx.flash[k] <= 0) delete fx.flash[k]; }
@@ -399,6 +420,30 @@ function drawTower(g, it, sx, base, hpx, ly, t) {
   }
 }
 
+// triangular mountain: 'snow' cap with a zigzag edge, or a 'lava' crater with a glowing stream
+function drawPeak(g, it, sx, base, hr, ly, t) {
+  const hw = it.w / 2, top = base - hr;
+  g.fillStyle = gradY(g, sx, top, base, [[0, ly.color], [1, ly.shade || ly.color]]);
+  g.beginPath();
+  g.moveTo(sx - hw, base); g.lineTo(sx - hw * 0.14, top + hr * 0.1); g.lineTo(sx, top); g.lineTo(sx + hw * 0.16, top + hr * 0.1); g.lineTo(sx + hw, base);
+  g.closePath(); g.fill();
+  if (ly.capKind === 'snow') {
+    const ch = hr * 0.36, wc = hw * (ch / hr) * 1.02, y1 = top + ch;
+    g.fillStyle = ly.cap;
+    g.beginPath();
+    g.moveTo(sx, top); g.lineTo(sx - wc, y1); g.lineTo(sx - wc * 0.5, y1 - ch * 0.2); g.lineTo(sx - wc * 0.12, y1 + ch * 0.08);
+    g.lineTo(sx + wc * 0.3, y1 - ch * 0.16); g.lineTo(sx + wc, y1); g.closePath(); g.fill();
+  } else { // lava: molten crater at the summit + a flowing stream down the slope
+    const fl = 0.7 + 0.3 * Math.sin(t * 3 + it.x);
+    glow(g, sx, top + 2, Math.max(8, hw * 0.28), ly.cap, 0.38 * fl);
+    g.fillStyle = ly.cap; g.globalAlpha = 0.9;
+    g.beginPath(); g.ellipse(sx, top + 2, Math.max(3, hw * 0.1), Math.max(1.5, hr * 0.035), 0, 0, TAU); g.fill();
+    g.strokeStyle = ly.cap; g.lineWidth = Math.max(1.5, hw * 0.035); g.globalAlpha = 0.75 * fl;
+    g.beginPath(); g.moveTo(sx, top + 3); g.lineTo(sx + hw * 0.12, top + hr * 0.3); g.lineTo(sx + hw * 0.05, top + hr * 0.5); g.lineTo(sx + hw * 0.22, top + hr * 0.78); g.stroke();
+    g.globalAlpha = 1;
+  }
+}
+
 function drawLayer(g, L, ly, sc, t) {
   const { W, groundTop: gt } = L;
   const off = (sc * ly.speed) % PERIOD;
@@ -425,6 +470,8 @@ function drawLayer(g, L, ly, sc, t) {
       g.globalAlpha = 0.22; g.strokeStyle = '#ffffff'; g.lineWidth = 1.5;
       g.beginPath(); g.ellipse(sx, base, it.w / 2, hr, 0, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
       g.globalAlpha = 1;
+    } else if (ly.kind === 'peaks') {
+      drawPeak(g, it, sx, base, it.h * gt, ly, t);
     } else if (ly.kind === 'pines') {
       drawPine(g, sx, base + 6, it.h * gt, ly.color, ly.dark, ly.trunk);
     } else if (ly.kind === 'towers') {
@@ -500,6 +547,28 @@ function drawGround(g, L, b, sc) {
       g.fillStyle = gr.dirtDark; rr(g, x + 23, y + gh * 0.68, 15, 5, 2.5); g.fill();
       rr(g, x + 3, y + gh * 0.78, 8, 3.5, 1.5); g.fill();
     }
+  } else if (gr.pattern === 'snow') {
+    const th = 10 * ui;
+    g.fillStyle = gradY(g, 0, y, y + th, [[0, gr.topLight], [0.5, gr.top], [1, gr.tuft]]);
+    g.fillRect(0, y, W, th);
+    g.fillStyle = gr.dirtLight; g.fillRect(0, y + th, W, 2.5);
+    for (let x = -off; x < W + 44; x += 44) {
+      g.fillStyle = gr.topLight; // little snow drifts on the surface
+      g.beginPath(); g.ellipse(x + 12, y + 1, 10, 4.5, 0, Math.PI, TAU); g.fill();
+      g.fillStyle = gr.dirtLight; rr(g, x + 9, y + gh * 0.5, 14, 4.5, 2); g.fill();
+      g.fillStyle = gr.dirtDark; rr(g, x + 26, y + gh * 0.7, 12, 4.5, 2); g.fill();
+    }
+  } else if (gr.pattern === 'ash') {
+    const th = gh * 0.2;
+    g.fillStyle = gradY(g, 0, y, y + th, [[0, gr.topLight], [0.5, gr.top], [1, gr.dirt]]);
+    g.fillRect(0, y, W, th);
+    g.fillStyle = gr.neon; g.globalAlpha = 0.5; g.fillRect(0, y - 2, W, 2); g.globalAlpha = 1;
+    g.strokeStyle = gr.neon; g.lineWidth = 2; g.lineCap = 'round';
+    for (let x = -off; x < W + 44; x += 44) { // glowing lava cracks
+      g.globalAlpha = 0.55 + 0.3 * Math.sin(x * 0.2 + off * 0.1);
+      g.beginPath(); g.moveTo(x + 4, y + gh * 0.55); g.lineTo(x + 13, y + gh * 0.7); g.lineTo(x + 22, y + gh * 0.6); g.lineTo(x + 31, y + gh * 0.82); g.stroke();
+    }
+    g.globalAlpha = 1; g.lineCap = 'butt';
   } else {
     const th = gh * 0.24;
     g.fillStyle = gradY(g, 0, y, y + th, [[0, gr.topLight], [0.4, gr.top], [1, gr.dirt]]);
@@ -520,8 +589,8 @@ function drawBackground(g, L, b, sc, t) {
   g.fillStyle = gradY(g, 0, 0, L.groundTop, stops);
   g.fillRect(0, 0, L.W, L.groundTop + 2);
   // horizon atmosphere veil
-  g.globalAlpha = b.id === 'neon' ? 0.18 : 0.24;
-  g.fillStyle = b.id === 'neon' ? '#ff9ad0' : '#ffffff';
+  g.globalAlpha = b.id === 'neon' ? 0.18 : b.id === 'volcano' ? 0.2 : 0.24;
+  g.fillStyle = b.id === 'neon' ? '#ff9ad0' : b.id === 'volcano' ? '#ff7a30' : '#ffffff';
   g.fillRect(0, L.groundTop * 0.74, L.W, L.groundTop * 0.26 + 2);
   g.globalAlpha = 1;
   drawSun(g, L, b);
@@ -760,6 +829,72 @@ function drawMechWolf(g, x, y, k, face, t, ph, p, flash) {
     g.restore();
   }
   g.restore();
+}
+
+// enemy: molten rock slime (hops, lava cracks, flame tuft). Faces +x.
+function drawMagma(g, x, y, k, face, t, ph, p, flash) {
+  g.save();
+  g.translate(x, y);
+  g.scale(face * k, k);
+  const run = t * 9 + ph, hop = Math.abs(Math.sin(run)), sq = 1 - hop * 0.12;
+  shadow(g, 0, 1, 16 - hop * 3, 3.6);
+  const by = -hop * 7;
+  blob(g, -7, -2 + by * 0.3, 5, 3.4, p.dark, 1.6); blob(g, 8, -2 + by * 0.3, 5, 3.4, p.dark, 1.6);
+  blob(g, 0, -14 + by, 16 * (2 - sq), 14 * sq, p.body, 2.4);
+  g.strokeStyle = p.lava; g.lineWidth = 2; g.lineCap = 'round'; // glowing cracks
+  g.beginPath(); g.moveTo(-8, -20 + by); g.lineTo(-3, -14 + by); g.lineTo(-9, -8 + by); g.stroke();
+  g.beginPath(); g.moveTo(6, -23 + by); g.lineTo(3, -16 + by); g.lineTo(10, -11 + by); g.stroke();
+  g.lineCap = 'butt';
+  glow(g, 0, -14 + by, 14, p.lava, 0.16);
+  const fl = 6 + Math.sin(t * 16 + ph) * 2; // flame tuft
+  poly(g, [-5, -26 + by, -2, -26 - fl + by, 1, -26 + by], p.lava, 1.2);
+  poly(g, [-1, -26 + by, 3, -27 - fl * 1.2 + by, 6, -26 + by], p.hot, 1.2);
+  blob(g, 7, -16 + by, 3.2, 3.6, p.eye, 1.2); blob(g, 8, -15.5 + by, 1.3, 1.6, OL, 0); // eye + angry brow
+  poly(g, [3, -21 + by, 12, -19 + by, 11, -22.5 + by], OL, 0);
+  if (flash > 0) { g.save(); g.globalAlpha = 0.7; blob(g, 0, -14 + by, 15, 13, '#fff', 0); g.restore(); }
+  g.restore();
+}
+
+// boss: flame dragon. Local origin = feet centre, faces -x (toward the hero).
+function drawDragon(g, p, t, o) {
+  const idle = Math.sin(t * 2.2) * 1.6, flap = Math.sin(t * (o.rage ? 8 : 3));
+  shadow(g, 0, 2, 60, 8);
+  // tail with a spade tip
+  limb2(g, 36, -34 + idle, 54, -24, 68, -42 + Math.sin(t * 3) * 4, 9, p.dark);
+  poly(g, [68, -42 + Math.sin(t * 3) * 4, 82, -52, 76, -36, 82, -30], p.horn, 1.8);
+  // wing (behind the body): bat membrane on three finger bones
+  const wy = -92 + idle - flap * 7;
+  poly(g, [10, -76 + idle, 24, wy - 38, 40, wy - 22, 48, wy - 34, 54, wy - 6, 66, wy - 12, 40, -52 + idle], p.wing, 2.4);
+  g.strokeStyle = p.dark; g.lineWidth = 2; g.beginPath();
+  g.moveTo(14, -74 + idle); g.lineTo(24, wy - 38); g.moveTo(14, -74 + idle); g.lineTo(48, wy - 34); g.moveTo(14, -74 + idle); g.lineTo(66, wy - 12); g.stroke();
+  // hind legs + claws
+  limb2(g, 22, -40 + idle, 34, -22, 26, -3, 13, p.dark);
+  limb2(g, -8, -38 + idle, -2, -20, -14, -3, 13, p.body);
+  for (const fx0 of [-26, 12]) { poly(g, [fx0, -2, fx0 + 5, -9, fx0 + 9, -2], p.horn, 1.2); poly(g, [fx0 + 9, -2, fx0 + 14, -8, fx0 + 17, -2], p.horn, 1.2); }
+  // body, belly plates, dorsal spikes
+  blob(g, 6, -54 + idle, 46, 34, p.body, 3);
+  blob(g, -10, -46 + idle, 28, 22, p.belly, 1.8);
+  g.strokeStyle = p.dark; g.lineWidth = 1.6;
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-30 + i * 2, -58 + i * 9 + idle); g.lineTo(6 - i * 2, -58 + i * 9 + idle); g.stroke(); }
+  for (let i = 0; i < 5; i++) poly(g, [4 + i * 11, -86 + Math.abs(i - 2) * 4 + idle, 9 + i * 11, -98 + Math.abs(i - 2) * 4 + idle, 14 + i * 11, -84 + Math.abs(i - 2) * 4 + idle], p.horn, 1.4);
+  // chest ember core
+  const cc = o.rage ? '#ff3a3a' : p.fire;
+  glow(g, -10, -52 + idle, 11 + Math.sin(t * 5) * 1.5, cc, 0.4);
+  // neck + head with a hinged jaw (opens + glows while charging a volley)
+  limb2(g, -26, -66 + idle, -46, -86 + idle, -62, -78 + idle, 21, p.body);
+  const jaw = 3 + (o.tele || 0) * 9 + Math.max(0, Math.sin(t * 2.4)) * 2;
+  poly(g, [-60, -66 + idle, -92, -60 + idle + jaw, -98, -58 + idle + jaw, -62, -56 + idle + jaw * 0.4], p.dark, 2.2);
+  poly(g, [-58, -86 + idle, -78, -90 + idle, -100, -74 + idle, -98, -66 + idle, -62, -68 + idle], p.body, 2.6);
+  poly(g, [-70, -66 + idle, -64, -57 + idle + jaw * 0.4, -60, -66 + idle], '#fff', 1.1);
+  poly(g, [-86, -65 + idle, -83, -58 + idle + jaw * 0.6, -80, -65 + idle], '#fff', 1.1);
+  if (o.tele > 0) glow(g, -94, -62 + idle + jaw * 0.5, 5 + o.tele * 13, p.fire, 0.25 + 0.5 * o.tele);
+  poly(g, [-60, -88 + idle, -52, -112 + idle, -46, -90 + idle], p.horn, 1.8);
+  poly(g, [-70, -88 + idle, -68, -108 + idle, -58, -88 + idle], p.horn, 1.8);
+  const ec = o.rage ? '#ff3a3a' : p.eye;
+  glow(g, -76, -82 + idle, 6, ec, 0.4);
+  poly(g, [-86, -87 + idle, -68, -82 + idle, -74, -76 + idle], ec, 1.8);
+  blob(g, -96, -72 + idle, 1.8, 1.4, OL, 0);
+  if (o.flash > 0) { g.save(); g.globalAlpha = 0.6; blob(g, 6, -54 + idle, 46, 34, '#fff', 0); blob(g, -78, -78 + idle, 20, 12, '#fff', 0); g.restore(); }
 }
 
 function hpBar(g, x, y, w, h, ratio) {
@@ -1048,8 +1183,10 @@ export function drawTitans(g, W, H, view, fx, t) {
     if (fx.land <= 0) drawAura(g, L, b, pi, tele, t);
     g.translate(bx, by);
     if (rage) g.translate(Math.sin(t * 40) * 1.2, 0);
-    const bo = { flash: fx.bossFlash > 0 ? 1 : 0, rage, phase: pi };
-    if (pb.kind === 'mech') { g.translate(-16 * bu, 0); g.scale(-bu, bu); drawMechBoss(g, pb, t, bo); } else { g.scale(bu, bu); drawGiant(g, pb, t, bo); }
+    const bo = { flash: fx.bossFlash > 0 ? 1 : 0, rage, phase: pi, tele };
+    if (pb.kind === 'mech') { g.translate(-16 * bu, 0); g.scale(-bu, bu); drawMechBoss(g, pb, t, bo); }
+    else if (pb.kind === 'dragon') { g.scale(bu, bu); drawDragon(g, pb, t, bo); }
+    else { g.scale(bu, bu); drawGiant(g, pb, t, bo); }
     g.restore();
     if (fx.land <= 0) drawBossFx(g, L, s, b, fx, t, tele);
   }
@@ -1059,7 +1196,7 @@ export function drawTitans(g, W, H, view, fx, t) {
   if (s.allyLv >= 10) drawAlly(g, 'knight', hx, feetY - 30 * cu, cu * 0.7, face, t, 2);
   if (s.allyLv >= 1) drawAlly(g, 'archer', hx - 27 * cu, feetY - 10 * cu, cu * 0.74, face, t, 0);
   if (s.allyLv >= 5) drawAlly(g, 'mage', hx + 27 * cu, feetY - 10 * cu, cu * 0.74, face, t, 1);
-  const ek = cu * 0.8, fn = pe.kind === 'mechwolf' ? drawMechWolf : drawWolf;
+  const ek = cu * 0.8, fn = pe.kind === 'mechwolf' ? drawMechWolf : pe.kind === 'magma' ? drawMagma : drawWolf;
   for (const e of s.enemies) {
     const ex = e.x * W;
     fn(g, ex, feetY, ek, e.side === 'left' ? 1 : -1, t, e.id * 1.7, pe, fx.flash[e.id] > 0 ? 1 : 0);
@@ -1074,6 +1211,7 @@ export function drawTitans(g, W, H, view, fx, t) {
 
   drawProjectiles(g, L, s, b, fx, t, hx);
   drawEffects(g, L, s, fx, t, hx);
+  drawSkills(g, L, s, b, fx, t, hx);
   if (od || fx.over > 0) drawLightning(g, L, s, fx, t, hx);
   g.restore();
 
@@ -1087,6 +1225,7 @@ export function drawTitans(g, W, H, view, fx, t) {
   }
   if (view.hints && !s.over) drawHints(g, L, view, t);
   if (fx.hint && !s.over) drawNoEnergyHint(g, L, fx.hint, t);
+  if (view.empty && !s.over) drawEmptyPrompt(g, L, t);
   drawTopHud(g, L, s, b, fx, t);
   if (fx.banner) drawBanner(g, L, fx.banner);
 }
@@ -1191,6 +1330,24 @@ function drawProjectileBody(g, kind, spec, r, dir, t, id) {
     blob(g, 0, 0, r * 0.9, r * 0.9, spec.body, 2.2);
     g.strokeStyle = spec.ring; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, r * 0.62, t * 6 + id, t * 6 + id + 4); g.stroke();
     blob(g, 0, 0, r * 0.32, r * 0.32, spec.core, 0);
+  } else if (kind === 'fireball') {
+    g.rotate(ang + Math.sin(t * 14 + id) * 0.1);
+    const fl = r * (1.1 + 0.3 * Math.sin(t * 30 + id));
+    poly(g, [-r * 0.5, -r * 0.7, -r * 0.5 - fl, 0, -r * 0.5, r * 0.7], spec.dark, 1.4);
+    poly(g, [-r * 0.5, -r * 0.45, -r * 0.5 - fl * 0.7, 0, -r * 0.5, r * 0.45], spec.body, 0);
+    blob(g, 0, 0, r * 0.82, r * 0.82, spec.body, 2.2);
+    blob(g, r * 0.1, 0, r * 0.45, r * 0.45, spec.core, 0);
+  } else if (kind === 'shard') {
+    g.rotate(ang + Math.sin(t * 6 + id) * 0.25);
+    poly(g, [r * 1.35, 0, 0, -r * 0.7, -r * 0.95, 0, 0, r * 0.7], spec.body, 2.2);
+    poly(g, [r * 0.9, 0, 0, -r * 0.32, -r * 0.5, 0], spec.core, 0);
+    g.strokeStyle = spec.dark; g.lineWidth = 1.4; g.beginPath(); g.moveTo(r * 1.1, 0); g.lineTo(-r * 0.8, 0); g.stroke();
+  } else if (kind === 'boulder') {
+    g.rotate(t * 1.6 + id);
+    poly(g, [r * 1.05, -r * 0.2, r * 0.6, -r * 0.9, -r * 0.3, -r * 1.05, -r * 1.0, -r * 0.4, -r * 0.95, r * 0.5, -r * 0.2, r * 1.0, r * 0.7, r * 0.8], spec.body, 2.4);
+    g.strokeStyle = spec.spike; g.lineWidth = 2; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-r * 0.6, -r * 0.5); g.lineTo(-r * 0.1, -r * 0.05); g.lineTo(r * 0.4, -r * 0.5); g.moveTo(-r * 0.1, -r * 0.05); g.lineTo(-r * 0.3, r * 0.6); g.stroke();
+    g.lineCap = 'butt';
   } else { // rocket
     g.rotate(ang);
     const fl = r * (0.9 + 0.35 * Math.sin(t * 34 + id));
@@ -1204,12 +1361,14 @@ function drawProjectileBody(g, kind, spec, r, dir, t, id) {
   g.restore();
 }
 
+const PROJ_R_SMALL = 11, PROJ_R_BIG = 16; // 30% smaller than v3 (16 / 23)
+
 function drawProjectiles(g, L, s, b, fx, t, hx) {
   if (s.phase !== 'boss' || !s.projectiles) return;
   const { W, feetY, bu, ui } = L, pj = b.proj;
   const ps = Math.max(0.85, bu);
   for (const p of s.projectiles) {
-    const x = p.x * W, y = laneY(L, b, p.side, x, hx), dir = p.side === 'right' ? -1 : 1, r = (p.big ? 23 : 16) * ps;
+    const x = p.x * W, y = laneY(L, b, p.side, x, hx), dir = p.side === 'right' ? -1 : 1, r = (p.big ? PROJ_R_BIG : PROJ_R_SMALL) * ps;
     // ground marker: danger lane towards the hero + shadow under the shot
     g.globalAlpha = 0.2; g.fillStyle = pj.trail;
     g.fillRect(Math.min(x, hx), feetY + 3, Math.abs(x - hx), 3 * ui);
@@ -1235,17 +1394,17 @@ function drawProjectiles(g, L, s, b, fx, t, hx) {
     g.restore();
     // tap ring (pulses) so the target is obvious on a phone
     g.globalAlpha = 0.7 + 0.3 * Math.sin(t * 9 + p.id); g.strokeStyle = OL; g.lineWidth = 5;
-    ellipse(g, x, y, r * 1.5, r * 1.5); g.stroke();
+    ellipse(g, x, y, r * 1.6, r * 1.6); g.stroke();
     g.strokeStyle = '#fff'; g.lineWidth = 2.5;
-    ellipse(g, x, y, r * 1.5, r * 1.5); g.stroke();
+    ellipse(g, x, y, r * 1.6, r * 1.6); g.stroke();
     g.globalAlpha = 1;
     if (p.big) { // HP pips
-      for (let i = 0; i < BIG_HP; i++) { g.fillStyle = i < p.hp ? '#ffd23f' : '#3a2a5a'; g.fillRect(x - 8 + i * 9, y - r * 1.45 - 8, 7, 5); }
+      for (let i = 0; i < BIG_HP; i++) { g.fillStyle = i < p.hp ? '#ffd23f' : '#3a2a5a'; g.fillRect(x - 8 + i * 9, y - r * 1.6 - 8, 7, 5); }
     }
   }
   // pops (removed / cracked / hit)
   for (const pop of fx.pops) {
-    const q = pop.t / pop.life, x = pop.x * W, y = laneY(L, b, pop.side, x, hx), r = (pop.big ? 23 : 16) * ps;
+    const q = pop.t / pop.life, x = pop.x * W, y = laneY(L, b, pop.side, x, hx), r = (pop.big ? PROJ_R_BIG : PROJ_R_SMALL) * ps;
     const hit = pop.by === 'hit';
     g.globalAlpha = 1 - q;
     g.strokeStyle = hit ? '#ff9d1f' : pj.glow; g.lineWidth = (hit ? 6 : 4) * (1 - q) + 1;
@@ -1259,6 +1418,7 @@ function drawProjectiles(g, L, s, b, fx, t, hx) {
 
 function drawLightning(g, L, s, fx, t, hx) {
   const { W, feetY, groundTop } = L;
+  if (!(fx.over > 0)) return; // the small blue beam from the hero's head is gone; only the overdrive sky strike remains
   const seed = Math.floor(t * 24);
   const strong = fx.over > 0;
   g.lineJoin = 'round';
@@ -1274,6 +1434,96 @@ function drawLightning(g, L, s, fx, t, hx) {
     g.globalAlpha = 1; g.strokeStyle = '#fff'; g.lineWidth = strong ? 2.5 : 1.5; g.stroke();
   }
   if (strong) { g.globalAlpha = Math.min(0.35, fx.over * 0.5); g.fillStyle = '#bfe4ff'; g.fillRect(0, 0, W, groundTop); g.globalAlpha = 1; }
+}
+
+// sword skills: sword wave (far enemy), lunge, X cut (crit / boss), overhead smash (boss), parry (shots), whirlwind (every 9th tap)
+function drawSkills(g, L, s, b, fx, t, hx) {
+  const { W, feetY, cu, bu } = L;
+  const lerp = (a, z, k) => a + (z - a) * k;
+  for (const sk of fx.skills) {
+    const q = clamp(sk.t / sk.life, 0, 1), a = 1 - q * q;
+    let tx, ty, k = cu;
+    if (sk.kind === 'parry') { tx = sk.x * W; ty = laneY(L, b, sk.side, tx, hx); k = Math.max(0.85, bu); }
+    else if (sk.kind === 'whirl') { tx = hx; ty = feetY - 26 * cu; }
+    else if (sk.boss) { tx = sk.x * W - 34 * bu; ty = feetY - 70 * bu; k = bu; }
+    else { tx = sk.x * W; ty = feetY - 22 * cu; }
+    const dx = tx >= hx ? 1 : -1, hy = feetY - 30 * cu;
+    g.save();
+    g.lineCap = 'round';
+    if (sk.kind === 'wave') { // a crescent sword wave that flies off the blade and hits the far enemy
+      const e = ease(q), px = lerp(hx + dx * 14 * cu, tx, e), py = lerp(hy, ty, e), R = 17 * cu;
+      for (let i = 3; i >= 0; i--) {
+        const gx = px - dx * i * 9 * cu;
+        g.globalAlpha = a * (1 - i * 0.24);
+        g.save(); g.translate(gx, py); g.scale(dx, 1);
+        g.fillStyle = i ? '#7ac8ff' : '#e8f8ff';
+        g.beginPath(); g.arc(-R * 0.55, 0, R, -1.05, 1.05); g.arc(-R * 1.0, 0, R * 0.92, 1.05, -1.05, true); g.closePath(); g.fill();
+        g.restore();
+      }
+    } else if (sk.kind === 'thrust') { // lunge: a short tapered blade stab (never a long beam) + spark at the tip
+      const e = ease(Math.min(1, q * 1.8)), reach = Math.min(Math.abs(tx - hx) - 6 * cu, 64 * cu), x0 = hx + dx * 12 * cu;
+      const x1 = x0 + dx * Math.max(10 * cu, reach * e), yy = lerp(hy, ty, 0.5), wd = 6 * cu * (1 - q * 0.5);
+      g.globalAlpha = a;
+      poly(g, [x0, yy - wd, x1, yy, x0, yy + wd], '#fff3a0', 1.6);
+      g.strokeStyle = '#ffd23f'; g.lineWidth = 2;
+      for (const o of [-1, 1]) { g.beginPath(); g.moveTo(x0 - dx * 4 * cu, yy + o * wd * 1.5); g.lineTo(x0 + dx * 14 * cu, yy + o * wd * 1.5); g.stroke(); }
+      glow(g, x1, yy, 8 * cu, '#fff', 0.8 * (1 - q));
+    } else if (sk.kind === 'cross') { // X cut: two diagonal strokes in sequence
+      const Ln = (sk.crit ? 30 : 22) * k, c1 = sk.crit ? '#ff7a1a' : '#7ac8ff', c2 = sk.crit ? '#fff6b0' : '#ffffff';
+      const d1 = clamp(q * 3, 0, 1), d2 = clamp(q * 3 - 0.8, 0, 1);
+      g.globalAlpha = a;
+      for (const [d, sx0, sy0, sx1, sy1] of [[d1, -1, -1, 1, 1], [d2, 1, -1, -1, 1]]) {
+        if (d <= 0) continue;
+        const x1 = tx + sx0 * Ln, y1 = ty + sy0 * Ln, x2 = lerp(x1, tx + sx1 * Ln, d), y2 = lerp(y1, ty + sy1 * Ln, d);
+        g.strokeStyle = c1; g.lineWidth = 7 * k * (1 - q * 0.6); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+        g.strokeStyle = c2; g.lineWidth = 2.5 * k; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+      }
+    } else if (sk.kind === 'smash') { // overhead chop on the boss + ground shockwave and cracks
+      const drop = ease(clamp(q * 2.6, 0, 1)), top = ty - 80 * k * (1 - drop);
+      g.globalAlpha = a;
+      g.strokeStyle = '#ffd23f'; g.lineWidth = 9 * k * (1 - q * 0.5); g.beginPath(); g.moveTo(tx, top - 30 * k); g.lineTo(tx, top + 12 * k); g.stroke();
+      g.strokeStyle = '#fff'; g.lineWidth = 3 * k; g.beginPath(); g.moveTo(tx, top - 30 * k); g.lineTo(tx, top + 12 * k); g.stroke();
+      if (q > 0.25) {
+        const w = clamp((q - 0.25) / 0.75, 0, 1);
+        g.strokeStyle = '#ffe27a'; g.lineWidth = 4 * (1 - w) + 1;
+        g.beginPath(); g.ellipse(tx, feetY + 2, 12 + 62 * ease(w), 3 + 11 * ease(w), 0, 0, TAU); g.stroke();
+        g.strokeStyle = '#3a2a1a'; g.lineWidth = 2;
+        for (let i = 0; i < 4; i++) { const ang = (i - 1.5) * 0.7 + sk.seed * 0.3, rr0 = 10 + 50 * ease(w); g.beginPath(); g.moveTo(tx, feetY + 3); g.lineTo(tx + Math.sin(ang) * rr0 * 1.2, feetY + 3 + Math.abs(Math.cos(ang)) * 5 * (i % 2 ? 1 : -0.4)); g.stroke(); }
+      }
+    } else if (sk.kind === 'parry') { // blade clash on a shot: ring, burst, flash
+      const e = ease(q);
+      g.globalAlpha = a;
+      glow(g, tx, ty, (8 + 10 * (1 - q)) * k, '#fff3a0', 0.8 * (1 - q));
+      g.strokeStyle = '#fff'; g.lineWidth = 3 * (1 - q) + 1; g.beginPath(); g.arc(tx, ty, (8 + 18 * e) * k, 0, TAU); g.stroke();
+      g.strokeStyle = '#ffd23f'; g.lineWidth = 2;
+      for (let i = 0; i < 6; i++) { const ang = (i / 6) * TAU + sk.seed * 2, r0 = (10 + 6 * e) * k, r1 = (16 + 16 * e) * k; g.beginPath(); g.moveTo(tx + Math.cos(ang) * r0, ty + Math.sin(ang) * r0); g.lineTo(tx + Math.cos(ang) * r1, ty + Math.sin(ang) * r1); g.stroke(); }
+    } else if (sk.kind === 'whirl') { // whirlwind slash around the hero
+      const R = 34 * cu * (0.8 + 0.4 * q);
+      for (let i = 0; i < 3; i++) {
+        const an = q * TAU * 1.6 + (i / 3) * TAU;
+        g.globalAlpha = a;
+        g.strokeStyle = '#7ac8ff'; g.lineWidth = 7 * cu * (1 - q) + 1.5; g.beginPath(); g.arc(tx, ty, R, an, an + 1.15); g.stroke();
+        g.strokeStyle = '#fff'; g.lineWidth = 2.2; g.beginPath(); g.arc(tx, ty, R, an, an + 1.15); g.stroke();
+      }
+    }
+    g.restore();
+  }
+}
+
+// energy is 0: a persistent, bobbing prompt that points at the quiz panel below
+function drawEmptyPrompt(g, L, t) {
+  const { W, H, ui } = L;
+  const pulse = 0.5 + 0.5 * Math.sin(t * 6), bob = Math.sin(t * 7) * 2.5 * ui;
+  const label = '⚡ 에너지 없음! 아래 문제를 풀어요';
+  const w = measure(g, label, 12 * ui) + 26 * ui, h = 23 * ui, x = W / 2 - w / 2, y = H - 52 * ui;
+  g.globalAlpha = 0.9;
+  pill(g, x, y, w, h, `rgba(${120 + Math.round(60 * pulse)},20,44,.9)`, 'rgba(255,226,122,.55)');
+  g.globalAlpha = 1;
+  text(g, label, W / 2, y + h / 2 + 0.5, 12 * ui, '#ffe27a');
+  text(g, '▼', W / 2, y + h + 9 * ui + bob, 15 * ui, '#ffe27a');
+  g.globalAlpha = 0.25 + 0.3 * pulse; g.fillStyle = '#ff3a5a';
+  g.fillRect(0, H - 4, W, 4);
+  g.globalAlpha = 1;
 }
 
 function allyAt(L, s, from) {

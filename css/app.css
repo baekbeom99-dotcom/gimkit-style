@@ -451,7 +451,10 @@ body{background-color:#0c0820;
 .ti-up.nope{animation:ti-nope .3s linear}
 @keyframes ti-can{50%{filter:brightness(1.22)}}
 @keyframes ti-nope{20%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
-.ti-qwrap{flex:1 1 0;min-height:0}
+.ti-qwrap{flex:1 1 0;min-height:0;border-radius:12px}
+.ti-dock.ti-empty .ti-qwrap{animation:ti-need 0.9s ease-in-out infinite}
+@keyframes ti-need{0%,100%{box-shadow:0 0 0 2px rgba(255,226,122,.25)}50%{box-shadow:0 0 0 3px rgba(255,226,122,.95),0 0 14px 2px rgba(255,226,122,.55)}}
+@media (prefers-reduced-motion:reduce){.ti-dock.ti-empty .ti-qwrap{animation:none;box-shadow:0 0 0 3px rgba(255,226,122,.9)}}
 /* dock 안의 퀴즈 패널: 낮은 dock(220px)에서도 보기 버튼 48px 이상 + 문제가 겹치지 않게 */
 .ti-dock .ui-qp{gap:5px;padding:5px 8px 6px}
 .ti-dock .ui-qp-q{border-radius:12px;padding:2px 8px}
