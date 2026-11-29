@@ -506,12 +506,6 @@ body{background-color:#0c0820;
 .la-cp{font-size:13px;font-weight:900;color:#ffe27a;line-height:1.1}
 .la-eq{position:absolute;top:3px;right:3px;border:0;border-radius:8px;padding:2px 6px;background:#fff;color:#1b1340;font-family:inherit;font-weight:900;font-size:10.5px;cursor:pointer}
 .la-eq.on{background:#ffb02e}
-.la-posbar{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:5px;padding:3px 8px 2px}
-.la-poslbl{font-size:11.5px;font-weight:900;color:#ffe27a;white-space:nowrap}
-.la-posbtn{min-width:30px;height:28px;padding:0 6px;border:0;border-radius:8px;background:#3b2d86;color:#fff;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 0 #1b1340}
-.la-posbtn:active{transform:translateY(1px)}
-.la-posbtn.reset{background:#523ea8;color:#ffe27a}
-.la-posval{font-size:11px;font-weight:800;color:#cfc8f5;min-width:66px;text-align:center;font-variant-numeric:tabular-nums}
 .la-bottom{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:2px 8px 8px}
 .la-msg{flex:1 1 auto;min-width:0;text-align:center;font-size:12px;font-weight:800;color:#ffe27a;line-height:1.2}
 .la-go{flex:0 0 auto;min-height:48px;padding:0 16px;border:0;border-radius:14px;background:#1f9a4a;color:#fff;font-family:inherit;font-weight:900;font-size:17px;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 0 #0e5a28,inset 0 2px 0 rgba(255,255,255,.3);animation:ti-can 1s steps(2) infinite}

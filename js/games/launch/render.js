@@ -427,13 +427,6 @@ export function drawLaunch(g, w, h, view, fx, time = 0) {
     g.fillStyle = 'rgba(15,10,40,0.42)'; g.fillRect(0, 0, w, Math.round(h * 0.19));
     g.fillStyle = '#fff'; g.font = `bold ${Math.round(Math.max(15, w / 18))}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText(`🏆 최고 ${(view.save && view.save.best) || 0}m · 🚀 발사대 Lv.${padLv}${cpObj ? ` · ${cpObj.emoji} ${cpObj.name}` : ''}`, w / 2, h * 0.095);
-    if (cpObj) {
-      g.fillStyle = 'rgba(15,10,40,0.56)';
-      roundRect(g, w / 2 - 96, h - 26, 192, 20, 10); g.fill();
-      g.fillStyle = '#ffe27a';
-      g.font = `bold ${Math.round(Math.max(10.5, w / 32))}px sans-serif`;
-      g.fillText('✋ 드래그로 망토 위치 조절', w / 2, h - 16);
-    }
   }
 }
 
