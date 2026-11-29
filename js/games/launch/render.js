@@ -291,7 +291,8 @@ export function drawLaunch(g, w, h, view, fx, time = 0) {
   drawPad(g, cam, view, time);
   const A = ANIMALS[(view.save && view.save.animals.selected) || 'penguin'] || ANIMALS.penguin;
   const capeId = (view.save && view.save.capes && view.save.capes.selected) || null;
-  const size = Math.max(36, cam.scale(BACK) * 1.9);
+  const animalScale = A.id === 'dragon' ? 1.5 : 1;
+  const size = Math.max(36, cam.scale(BACK) * 1.9) * animalScale;
   const aSx = cam.sx(0, BACK), sy0 = cam.sy(0, BACK);
   if (sy0 < h + 20) {
     g.fillStyle = 'rgba(30,45,85,0.28)';
