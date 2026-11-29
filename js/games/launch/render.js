@@ -870,40 +870,40 @@ export const CAPE_STYLE = {
 // deg: 척추 방향(시계방향 도, 0=아래), flare: 하단 퍼짐 배율, curl: 회전/기류 휘어짐
 export const CAPE_FIT = {
   penguin: {
-    idle: { nx:  0.00, ny: -0.14, sw: 0.25, len: 0.42, deg:    0, flare: 1.75, curl:  0.00 },
-    fly:  { nx:  0.00, ny: -0.20, sw: 0.27, len: 0.44, deg:    0, flare: 2.05, curl:  0.00 },
-    spin: { nx: -0.09, ny:  0.06, sw: 0.21, len: 0.36, deg: -138, flare: 1.65, curl:  0.34 },
-    land: { nx: -0.02, ny: -0.14, sw: 0.23, len: 0.40, deg:    2, flare: 1.80, curl:  0.00 },
+    idle: { nx:  0.00, ny: -0.19, sw: 0.27, len: 0.45, deg:    0, flare: 1.78, curl:  0.00 },
+    fly:  { nx:  0.00, ny: -0.25, sw: 0.29, len: 0.47, deg:    0, flare: 2.08, curl:  0.00 },
+    spin: { nx: -0.12, ny:  0.09, sw: 0.23, len: 0.38, deg: -138, flare: 1.65, curl:  0.34 },
+    land: { nx: -0.02, ny: -0.19, sw: 0.25, len: 0.43, deg:    2, flare: 1.82, curl:  0.00 },
   },
   cat: {
-    idle: { nx:  0.00, ny: -0.09, sw: 0.19, len: 0.37, deg:    0, flare: 1.85, curl:  0.00 },
-    fly:  { nx:  0.09, ny: -0.09, sw: 0.17, len: 0.40, deg:   54, flare: 2.15, curl:  0.14 },
-    spin: { nx: -0.11, ny:  0.02, sw: 0.16, len: 0.29, deg: -105, flare: 1.55, curl:  0.38 },
-    land: { nx: -0.02, ny: -0.09, sw: 0.19, len: 0.36, deg:    4, flare: 1.85, curl:  0.00 },
+    idle: { nx:  0.00, ny: -0.14, sw: 0.21, len: 0.40, deg:    0, flare: 1.88, curl:  0.00 },
+    fly:  { nx:  0.13, ny: -0.12, sw: 0.19, len: 0.42, deg:   54, flare: 2.15, curl:  0.14 },
+    spin: { nx: -0.15, ny:  0.03, sw: 0.18, len: 0.31, deg: -105, flare: 1.55, curl:  0.38 },
+    land: { nx: -0.02, ny: -0.14, sw: 0.21, len: 0.39, deg:    4, flare: 1.88, curl:  0.00 },
   },
   bunny: {
-    idle: { nx:  0.00, ny:  0.04, sw: 0.15, len: 0.29, deg:    0, flare: 1.90, curl:  0.00 },
-    fly:  { nx:  0.03, ny:  0.02, sw: 0.15, len: 0.35, deg:   34, flare: 2.15, curl:  0.12 },
-    spin: { nx: -0.03, ny:  0.03, sw: 0.14, len: 0.26, deg: -132, flare: 1.55, curl: -0.34 },
-    land: { nx: -0.01, ny:  0.02, sw: 0.16, len: 0.30, deg:    0, flare: 1.85, curl:  0.00 },
+    idle: { nx:  0.00, ny: -0.01, sw: 0.17, len: 0.32, deg:    0, flare: 1.92, curl:  0.00 },
+    fly:  { nx:  0.06, ny: -0.02, sw: 0.17, len: 0.37, deg:   34, flare: 2.15, curl:  0.12 },
+    spin: { nx: -0.06, ny:  0.06, sw: 0.16, len: 0.28, deg: -132, flare: 1.55, curl: -0.34 },
+    land: { nx: -0.01, ny: -0.03, sw: 0.18, len: 0.33, deg:    0, flare: 1.88, curl:  0.00 },
   },
   fox: {
-    idle: { nx:  0.10, ny: -0.01, sw: 0.15, len: 0.32, deg:   14, flare: 1.85, curl:  0.08 },
-    fly:  { nx:  0.11, ny: -0.01, sw: 0.14, len: 0.37, deg:   76, flare: 2.25, curl:  0.12 },
-    spin: { nx: -0.11, ny:  0.03, sw: 0.15, len: 0.30, deg:  -65, flare: 1.60, curl:  0.36 },
-    land: { nx:  0.01, ny:  0.00, sw: 0.16, len: 0.33, deg:    0, flare: 1.85, curl:  0.00 },
+    idle: { nx:  0.11, ny: -0.06, sw: 0.17, len: 0.35, deg:   14, flare: 1.88, curl:  0.08 },
+    fly:  { nx:  0.15, ny: -0.03, sw: 0.16, len: 0.39, deg:   76, flare: 2.25, curl:  0.12 },
+    spin: { nx: -0.14, ny:  0.01, sw: 0.17, len: 0.32, deg:  -65, flare: 1.60, curl:  0.36 },
+    land: { nx:  0.01, ny: -0.05, sw: 0.18, len: 0.36, deg:    0, flare: 1.88, curl:  0.00 },
   },
   bear: {
-    idle: { nx:  0.00, ny: -0.11, sw: 0.23, len: 0.40, deg:    0, flare: 1.75, curl:  0.00 },
-    fly:  { nx:  0.08, ny: -0.06, sw: 0.20, len: 0.43, deg:   52, flare: 2.10, curl:  0.14 },
-    spin: { nx: -0.08, ny:  0.10, sw: 0.20, len: 0.35, deg: -140, flare: 1.60, curl:  0.34 },
-    land: { nx:  0.00, ny: -0.05, sw: 0.22, len: 0.36, deg:    0, flare: 1.80, curl:  0.00 },
+    idle: { nx:  0.00, ny: -0.16, sw: 0.25, len: 0.43, deg:    0, flare: 1.78, curl:  0.00 },
+    fly:  { nx:  0.12, ny: -0.09, sw: 0.22, len: 0.45, deg:   52, flare: 2.10, curl:  0.14 },
+    spin: { nx: -0.11, ny:  0.13, sw: 0.22, len: 0.37, deg: -140, flare: 1.60, curl:  0.34 },
+    land: { nx:  0.00, ny: -0.10, sw: 0.24, len: 0.39, deg:    0, flare: 1.82, curl:  0.00 },
   },
   dragon: {
-    idle: { nx:  0.00, ny: -0.12, sw: 0.15, len: 0.38, deg:    0, flare: 1.80, curl:  0.00 },
-    fly:  { nx: -0.06, ny: -0.06, sw: 0.14, len: 0.37, deg:  -42, flare: 2.15, curl: -0.14 },
-    spin: { nx: -0.16, ny:  0.03, sw: 0.14, len: 0.31, deg:  -74, flare: 1.60, curl:  0.34 },
-    land: { nx:  0.00, ny: -0.04, sw: 0.15, len: 0.32, deg:    0, flare: 1.80, curl:  0.00 },
+    idle: { nx:  0.00, ny: -0.17, sw: 0.17, len: 0.41, deg:    0, flare: 1.82, curl:  0.00 },
+    fly:  { nx: -0.09, ny: -0.09, sw: 0.16, len: 0.39, deg:  -42, flare: 2.15, curl: -0.14 },
+    spin: { nx: -0.19, ny:  0.02, sw: 0.16, len: 0.33, deg:  -74, flare: 1.60, curl:  0.34 },
+    land: { nx:  0.00, ny: -0.09, sw: 0.17, len: 0.35, deg:    0, flare: 1.82, curl:  0.00 },
   },
 };
 
@@ -926,7 +926,7 @@ function traceCapePath(g, L, R, hem, time, lenPx, inFlight) {
   const N = L.length - 1;
   g.beginPath();
   g.moveTo(L[0][0], L[0][1]);
-  g.quadraticCurveTo(0, lenPx * 0.085, R[0][0], R[0][1]);
+  g.quadraticCurveTo(0, lenPx * 0.04, R[0][0], R[0][1]);
   for (let i = 1; i <= N; i++) g.lineTo(R[i][0], R[i][1]);
 
   // 등급별 하단 실루엣 (R[N] -> L[N])
@@ -1152,7 +1152,7 @@ function drawCape(g, iw, ih, aid, flap, capeId, inFlight, pose = 'fly', time = 0
   g.lineCap = 'round';
   g.beginPath();
   g.moveTo(L[0][0], L[0][1]);
-  g.quadraticCurveTo(0, lenPx * 0.09, R[0][0], R[0][1]);
+  g.quadraticCurveTo(0, lenPx * 0.045, R[0][0], R[0][1]);
   g.stroke();
 
   const cr = Math.max(2.4, s * 0.042);
