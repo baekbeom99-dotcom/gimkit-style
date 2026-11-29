@@ -5,20 +5,20 @@ import { ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX, CAPE_OFFSET_LIMIT } from './save.js'
 // power: 발사 속도 배율, bounce: 바운스 반발, drag: 공기저항 배율(작을수록 멀리)
 export const ANIMALS = {
   penguin: { id: 'penguin', name: '펭귄', emoji: '🐧', cost: 0, power: 1.0, bounce: 0.45, drag: 1.0 },
-  cat: { id: 'cat', name: '고양이', emoji: '🐱', cost: 80, power: 1.08, bounce: 0.5, drag: 0.95 },
-  bunny: { id: 'bunny', name: '토끼', emoji: '🐰', cost: 220, power: 1.12, bounce: 0.7, drag: 0.95 },
-  fox: { id: 'fox', name: '여우', emoji: '🦊', cost: 600, power: 1.25, bounce: 0.55, drag: 0.85 },
-  bear: { id: 'bear', name: '곰', emoji: '🐻', cost: 1500, power: 1.45, bounce: 0.35, drag: 1.0 },
-  dragon: { id: 'dragon', name: '용', emoji: '🐲', cost: 4000, power: 1.7, bounce: 0.5, drag: 0.7 },
+  cat: { id: 'cat', name: '고양이', emoji: '🐱', cost: 250, power: 1.1, bounce: 0.5, drag: 0.94 },
+  bunny: { id: 'bunny', name: '토끼', emoji: '🐰', cost: 750, power: 1.18, bounce: 0.7, drag: 0.92 },
+  fox: { id: 'fox', name: '여우', emoji: '🦊', cost: 2000, power: 1.32, bounce: 0.55, drag: 0.84 },
+  bear: { id: 'bear', name: '곰', emoji: '🐻', cost: 5000, power: 1.52, bounce: 0.35, drag: 0.95 },
+  dragon: { id: 'dragon', name: '용', emoji: '🐲', cost: 12000, power: 1.8, bounce: 0.5, drag: 0.68 },
 };
 
 // 망토(아이템): 비쌀수록 가격이 오르고 글라이딩 성능(중력 감소 lift + 공기저항 감소 drag)도 상승한다.
 export const CAPES = {
-  cloth: { id: 'cloth', name: '무명 망토', emoji: '🧣', cost: 40, lift: 0.14, drag: 0.92, color: '#e22634', trim: '#ffd640', desc: '하강 -14% · 저항 -8%' },
-  silk: { id: 'silk', name: '비단 망토', emoji: '🪁', cost: 140, lift: 0.25, drag: 0.84, color: '#2b7fff', trim: '#fff1a8', desc: '하강 -25% · 저항 -16%' },
-  wind: { id: 'wind', name: '바람 망토', emoji: '🕊', cost: 380, lift: 0.36, drag: 0.75, color: '#27c27c', trim: '#e0fff2', desc: '하강 -36% · 저항 -25%' },
-  phoenix: { id: 'phoenix', name: '불꽃 망토', emoji: '🔥', cost: 900, lift: 0.46, drag: 0.66, color: '#ff6a1a', trim: '#ffe259', desc: '하강 -46% · 저항 -34%' },
-  cosmic: { id: 'cosmic', name: '전설 망토', emoji: '🌌', cost: 2200, lift: 0.56, drag: 0.56, color: '#8a3ffc', trim: '#7cf0ff', desc: '하강 -56% · 저항 -44%' },
+  cloth: { id: 'cloth', name: '무명 망토', emoji: '🧣', cost: 150, lift: 0.14, drag: 0.92, color: '#e22634', trim: '#ffd640', desc: '하강 -14% · 저항 -8%' },
+  silk: { id: 'silk', name: '비단 망토', emoji: '🪁', cost: 500, lift: 0.25, drag: 0.84, color: '#2b7fff', trim: '#fff1a8', desc: '하강 -25% · 저항 -16%' },
+  wind: { id: 'wind', name: '바람 망토', emoji: '🕊', cost: 1400, lift: 0.36, drag: 0.75, color: '#27c27c', trim: '#e0fff2', desc: '하강 -36% · 저항 -25%' },
+  phoenix: { id: 'phoenix', name: '불꽃 망토', emoji: '🔥', cost: 3500, lift: 0.46, drag: 0.66, color: '#ff6a1a', trim: '#ffe259', desc: '하강 -46% · 저항 -34%' },
+  cosmic: { id: 'cosmic', name: '전설 망토', emoji: '🌌', cost: 8500, lift: 0.56, drag: 0.56, color: '#8a3ffc', trim: '#7cf0ff', desc: '하강 -56% · 저항 -44%' },
 };
 export const ITEMS = CAPES;
 
@@ -110,11 +110,11 @@ export const mashMult = (taps) => 1 + MASH_MAX_BONUS * Math.min(1, Math.max(0, N
 export const THRUST_STEP = 2;
 export const thrustCount = (correct) => Math.floor(Math.max(0, Number(correct) || 0) / THRUST_STEP);
 export const LAUNCH_DEG = 12;          // 슈퍼맨처럼 낮고 앞으로 뻗는 고정 발사 벡터
-export const VX_MAX = 68;              // 재추진·링 가속 최대 속도 상한
-export const VY_MAX = 5;               // 아무리 세게 쏴도 너무 높게 솟지 않고 앞으로 뻗음
+export const VX_MAX = 64;              // 재추진·링 가속 최대 속도 상한
+export const VY_MAX = 4.2;             // 아무리 세게 쏴도 너무 높게 솟지 않고 앞으로 뻗음
 export const ROLL_SEC = 0.4;           // 착지 직전 회전 시간
-export const FLY_GRAVITY = 3.6;        // 기본 비행 중력
-export const THRUST_FIRST = 0.5, THRUST_GAP = 0.35, THRUST_DUR = 0.48, THRUST_ACC = 15, THRUST_KICK = 4.5, THRUST_LIFT = 0.35;
+export const FLY_GRAVITY = 4.5;        // 기본 비행 중력 (저레벨 비거리 과다 방지)
+export const THRUST_FIRST = 0.35, THRUST_GAP = 0.28, THRUST_DUR = 0.42, THRUST_ACC = 11.5, THRUST_KICK = 3.2, THRUST_LIFT = 0.38;
 
 // ---- 충전 ----
 export function createCharge(opts = {}) {
@@ -143,7 +143,7 @@ export function createCharge(opts = {}) {
 
 // ---- 비행 ----
 export const GRAVITY = 9.8;
-export const V_BASE = 8, V_PER_POWER = 3.2;
+export const V_BASE = 7.6, V_PER_POWER = 2.0;
 export const STOP_SPEED = 2.2, MAX_BOUNCES = 6, MAX_TIME = 90;
 export const launchSpeed = ({ power, mult, animal, padLv }) =>
   (V_BASE + V_PER_POWER * power) * mult * (ANIMALS[animal] ? ANIMALS[animal].power : 1) * (1 + POWER_PER_LEVEL * padLv);
@@ -199,11 +199,11 @@ export function createFlight({ power, mult = 1, angle = LAUNCH_DEG, thrusts = 0,
         f.spin = Math.min(1, 1 - Math.max(0, f.burn) / THRUST_DUR);
         if (f.burn <= 0) { f.burnWait = THRUST_GAP; f.spin = 0; }
       }
-      const drag = 0.03 * a.drag * cp.drag;
+      const drag = 0.05 * a.drag * cp.drag;
       f.vx += (f.wind - drag * f.vx) * dt;
       f.vy += (-g - drag * f.vy) * dt;
       // 망토 글라이딩 하강 속도 제한: 좋은 망토일수록 천천히 부드럽게 활공
-      const maxSink = -7.5 * (1 - cp.lift * 0.65);
+      const maxSink = -8.5 * (1 - cp.lift * 0.65);
       if (f.vy < maxSink) f.vy = maxSink;
       if (f.vx > VX_MAX) f.vx = Math.max(VX_MAX, f.vx - 40 * dt);
       f.x += f.vx * dt; f.y += f.vy * dt;

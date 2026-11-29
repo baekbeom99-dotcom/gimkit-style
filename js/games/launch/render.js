@@ -70,18 +70,28 @@ function blendedPalette(x) {
   };
 }
 
-// ---- AI 스프라이트 로더 (전 캐릭터 4모션 + 5종 망토 2프레임, 브라우저 전용 / Node 안전) ----
+// ---- AI 스프라이트 로더 & 프리로더 (4모션 사전 디코딩으로 전환 깜빡임 방지, Node 안전) ----
 const spriteCache = {};
+const POSE_IDS = ['idle', 'fly', 'spin', 'land'];
 function getSpriteImage(name) {
   if (typeof Image === 'undefined' || !name) return null;
   let img = spriteCache[name];
   if (!img) {
     img = new Image();
+    img.decoding = 'async';
     try { img.src = new URL(`../../../assets/launch/${name}.png`, import.meta.url).href; }
     catch { img.src = `assets/launch/${name}.png`; }
+    if (typeof img.decode === 'function') img.decode().catch(() => {});
     spriteCache[name] = img;
   }
   return img.complete && img.naturalWidth > 0 ? img : null;
+}
+export function preloadLaunchSprites(priorityAnimal = 'penguin') {
+  if (typeof Image === 'undefined') return;
+  const order = [priorityAnimal, ...Object.keys(ANIMALS).filter((id) => id !== priorityAnimal)];
+  for (const aid of order) {
+    for (const p of POSE_IDS) getSpriteImage(`${aid}-${p}`);
+  }
 }
 export function spritePoseFor(phase, f) {
   if (phase === 'landed') return 'land';
@@ -333,9 +343,12 @@ export function drawLaunch(g, w, h, view, fx, time = 0) {
     drawJetFlame(g, 0, sz * 0.34, sz * 0.62, time);
   }
 
-  // 캐릭터 4모션(출발전 idle / 공중 fly / 회전 spin / 착지 land): AI PNG 우선 + 캔버스 폴백
+  // 캐릭터 4모션(출발전 idle / 공중 fly / 회전 spin / 착지 land):
+  // 해당 모션이 아직 디코딩 중이면 같은 동물의 로드된 스프라이트를 우선 유지해 깜빡임(왔다갔다)을 방지
   const pose = spritePoseFor(phase, f);
-  const aiImg = getSpriteImage(`${A.id}-${pose}`);
+  const aiImg = getSpriteImage(`${A.id}-${pose}`)
+    || getSpriteImage(`${A.id}-fly`)
+    || getSpriteImage(`${A.id}-idle`);
   const kPose = pose === 'fly' ? 1.4 : pose === 'spin' ? 1.25 : 1.32;
   let drawW = sz * kPose, drawH = drawW;
   if (aiImg) {
@@ -528,9 +541,10 @@ function drawTrack(g, h, cam, pal) {
 // 키 큰 환경별 가로수/랜드마크 오브젝트: 가까이 빠르게 스쳐 지나가며 강한 속도감 제공
 function drawSideObjects(g, cam, ax) {
   const step = 13, first = Math.floor((cam.camX + 4) / step) * step + step;
-  for (let m = first + step * 22; m >= first; m -= step) {
+  for (let m = first + step * 20; m >= first; m -= step) {
     const d = cam.depth(m); if (d < 2) continue;
     const s = cam.scale(d);
+    if (s < 0.5) continue;
     const z = zoneAt(m);
     for (const side of [-1, 1]) {
       const lat = side * (5.6 + ((Math.abs(m) * 7) % 3) * 0.75);
@@ -550,14 +564,15 @@ function drawSideObjects(g, cam, ax) {
         if (Math.abs(m) % 3 === 0) { // 사막 오벨리스크 기둥
           g.fillStyle = '#c47b3a'; g.beginPath(); g.moveTo(x - cw, y); g.lineTo(x - cw * 0.6, y - th * 0.9); g.lineTo(x, y - th); g.lineTo(x + cw * 0.6, y - th * 0.9); g.lineTo(x + cw, y); g.closePath(); g.fill();
           g.fillStyle = '#ebb06b'; g.fillRect(x - cw * 0.2, y - th * 0.75, cw * 0.4, th * 0.7);
-        } else { // 거대 선인장
-          g.fillStyle = '#2d9c56'; roundRect(g, x - cw / 2, y - th, cw, th, cw * 0.45); g.fill();
-          g.fillStyle = '#4ad178'; g.fillRect(x - cw * 0.18, y - th * 0.92, cw * 0.2, th * 0.85);
+        } else { // 거대 선인장 (경량 직사각+원형 캡으로 사막 전환 프레임 드랍 방지)
           g.fillStyle = '#2d9c56';
-          roundRect(g, x - cw * 1.45, y - th * 0.72, cw * 1.0, cw * 0.65, cw * 0.3); g.fill();
-          roundRect(g, x - cw * 1.45, y - th * 0.92, cw * 0.65, th * 0.25, cw * 0.3); g.fill();
-          roundRect(g, x + cw * 0.45, y - th * 0.56, cw * 1.0, cw * 0.65, cw * 0.3); g.fill();
-          roundRect(g, x + cw * 0.8, y - th * 0.82, cw * 0.65, th * 0.32, cw * 0.3); g.fill();
+          g.fillRect(x - cw / 2, y - th + cw * 0.4, cw, th - cw * 0.4);
+          g.beginPath(); g.arc(x, y - th + cw * 0.4, cw * 0.5, 0, TAU); g.fill();
+          g.fillRect(x - cw * 1.45, y - th * 0.72, cw * 1.0, cw * 0.6);
+          g.fillRect(x - cw * 1.45, y - th * 0.92, cw * 0.62, th * 0.24);
+          g.fillRect(x + cw * 0.45, y - th * 0.56, cw * 1.0, cw * 0.6);
+          g.fillRect(x + cw * 0.83, y - th * 0.82, cw * 0.62, th * 0.30);
+          g.fillStyle = '#4ad178'; g.fillRect(x - cw * 0.18, y - th * 0.9, cw * 0.2, th * 0.82);
         }
       } else if (z.treeStyle === 'oak') {
         const tw = s * 2.8, th = s * 11.6;
@@ -1290,8 +1305,21 @@ function roundRect(g, x, y, w, h, r) {
   rr(g, x, y, w, h, r);
 }
 
+function parseRgb(col) {
+  if (typeof col !== 'string') return [0, 0, 0];
+  if (col[0] === '#' && col.length >= 7) {
+    return [parseInt(col.slice(1, 3), 16) || 0, parseInt(col.slice(3, 5), 16) || 0, parseInt(col.slice(5, 7), 16) || 0];
+  }
+  const m = col.match(/(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [0, 0, 0];
+}
 function mixHex(a, b, t) {
-  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
-  const c = pa.map((v, i) => Math.round(v + (pb[i] - v) * clamp(t, 0, 1)));
-  return `rgb(${c[0]},${c[1]},${c[2]})`;
+  const k = clamp(fin(t), 0, 1);
+  const pa = parseRgb(a), pb = parseRgb(b);
+  let out = '#';
+  for (let i = 0; i < 3; i++) {
+    const v = clamp(Math.round(pa[i] + (pb[i] - pa[i]) * k), 0, 255);
+    out += v.toString(16).padStart(2, '0');
+  }
+  return out;
 }

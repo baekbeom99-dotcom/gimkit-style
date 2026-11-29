@@ -12,7 +12,11 @@ function recorder() {
   const num = (v) => typeof v === 'number' && !Number.isFinite(v);
   const g = new Proxy({}, {
     get: (t, k) => {
-      if (k === 'createLinearGradient') return () => ({ addColorStop() {} });
+      if (k === 'createLinearGradient') return () => ({
+        addColorStop(stop, col) {
+          if (num(stop) || typeof col !== 'string' || col.includes('NaN')) bad.push(['addColorStop', [stop, col]]);
+        },
+      });
       if (k === 'measureText') return (s) => ({ width: String(s).length * 8 });
       if (k === 'save') return () => { depth++; };
       if (k === 'restore') return () => { depth--; minDepth = Math.min(minDepth, depth); };
@@ -93,8 +97,8 @@ test('draws every phase, zone, pad level, and cape without throwing, NaN, or unb
   assert.ok(flight.x > 0);
 });
 
-test('renders all 4 zones, all cape tiers, coins, and re-thrust booms cleanly', () => {
-  for (const x of [0, 270, 590, 960]) {
+test('renders all 4 zones, biome transition blends, all cape tiers, coins, and re-thrust booms cleanly', () => {
+  for (const x of [0, 225, 270, 525, 590, 875, 960, 1225]) {
     for (const cape of CAPE_IDS) {
       const save = defaultSave();
       save.capes = { owned: [cape], selected: cape };

@@ -6,7 +6,7 @@ import {
   createCharge, mashMult, MASH_PREP_SEC, MASH_SEC, thrustCount, createFlight, coinsFor,
 } from './logic.js';
 import { loadSave, writeSave, ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX } from './save.js';
-import { createFx, fxEvents, fxUpdate, fxPowerUp, powerLevel, POWER_STEP, drawLaunch, zoneAt, refreshCapeFitOverrides } from './render.js';
+import { createFx, fxEvents, fxUpdate, fxPowerUp, powerLevel, POWER_STEP, drawLaunch, zoneAt, refreshCapeFitOverrides, preloadLaunchSprites } from './render.js';
 import { mountQuizPanel } from '../../ui/quiz-panel.js';
 
 const MASH_HOLD = 0.8;
@@ -421,6 +421,7 @@ export default {
       start() {
         destroyed = false;
         refreshCapeFitOverrides();
+        preloadLaunchSprites(save.animals.selected);
         const h = ctx.hud;
         if (h) {
           if (h.setEnergyVisible) h.setEnergyVisible(false);
