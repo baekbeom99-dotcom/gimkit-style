@@ -80,8 +80,8 @@ export function buyUpgrade(save, kind) {
 }
 export const coinsFor = (distance, animalId) => Math.max(1, Math.round(Math.max(0, distance) * 0.5 * (1 + 0.05 * ANIMAL_IDS.indexOf(animalId))));
 
-// ---- 연타(충전 뒤 화면 연타 보너스) ----
-export const MASH_SEC = 3, MASH_CAP = 40, MASH_MAX_BONUS = 0.25;
+// ---- 연타(충전 뒤 3초 예고 카운트다운 후 화면 연타 보너스) ----
+export const MASH_PREP_SEC = 3, MASH_SEC = 3, MASH_CAP = 40, MASH_MAX_BONUS = 0.25;
 export const mashMult = (taps) => 1 + MASH_MAX_BONUS * Math.min(1, Math.max(0, Number(taps) || 0) / MASH_CAP);
 
 // ---- 추진력: 정답 THRUST_STEP개마다 공중 재추진 1회 ----

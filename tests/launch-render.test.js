@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createFx, fxEvents, fxUpdate, drawLaunch, ZONES, zoneAt, spritePoseFor } from '../js/games/launch/render.js';
+import { createFx, fxEvents, fxUpdate, drawLaunch, ZONES, zoneAt, spritePoseFor, CAPE_FIT, CAPE_META } from '../js/games/launch/render.js';
 import { createFlight, createCharge } from '../js/games/launch/logic.js';
-import { defaultSave, CAPE_IDS } from '../js/games/launch/save.js';
+import { defaultSave, ANIMAL_IDS, CAPE_IDS } from '../js/games/launch/save.js';
 
 const seeded = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 
@@ -42,6 +42,20 @@ test('spritePoseFor maps shop/charge/mash -> idle, flight -> fly/spin, landed ->
   assert.equal(spritePoseFor('landed', { burn: 0, roll: 1 }), 'land');
 });
 
+test('CAPE_FIT covers every animal and 4 poses, and CAPE_META covers all 5 capes', () => {
+  for (const aid of ANIMAL_IDS) {
+    assert.ok(CAPE_FIT[aid], aid);
+    for (const pose of ['idle', 'fly', 'spin', 'land']) {
+      const a = CAPE_FIT[aid][pose];
+      assert.ok(a && Number.isFinite(a.nx) && Number.isFinite(a.ny) && a.sw > 0 && a.len > 0 && Number.isFinite(a.deg));
+    }
+  }
+  for (const cid of CAPE_IDS) {
+    const m = CAPE_META[cid];
+    assert.ok(m && m.u1 > 0 && m.u2 > 0 && m.v > 0 && m.clasp > 0 && m.drop > 0);
+  }
+});
+
 test('draws every phase, zone, pad level, and cape without throwing, NaN, or unbalanced save/restore', () => {
   const save = defaultSave();
   save.animals.owned.push('dragon'); save.animals.selected = 'dragon';
@@ -52,7 +66,9 @@ test('draws every phase, zone, pad level, and cape without throwing, NaN, or unb
   const fx = createFx(seeded(1));
   for (const [w, h] of [[360, 320], [820, 500]]) {
     const { g, bad, depth, minDepth } = recorder();
-    const mash = { t: 0.4, taps: 7, mult: 1.05, done: false };
+    const mashPre = { prep: 2.2, t: 0, taps: 0, mult: 1, done: false };
+    const mash = { prep: 0, t: 0.4, taps: 7, mult: 1.05, done: false };
+    drawLaunch(g, w, h, { phase: 'mash', save, charge, flight, mash: mashPre }, fx, 0.2);
     for (const phase of ['shop', 'charge', 'mash', 'flight', 'landed']) {
       const view = { phase, save, charge, flight, mash, result: { distance: 123, record: true } };
       for (let i = 0; i < 40; i++) {

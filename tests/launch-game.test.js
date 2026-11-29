@@ -57,16 +57,23 @@ test('full loop: shop -> charge -> mash -> flight -> landed saves coins/best', (
   assert.equal(D().phase, 'charge');
   answer(dock, 0);
   assert.equal(D().charge.correct, 1); assert.equal(D().charge.points, 1);
-  run(game, 11);
+  run(game, 10.5);
   assert.equal(D().phase, 'mash');
-  for (let i = 0; i < 12; i++) dock.find('la-mashbtn')[0].dispatch('pointerdown', {});
-  assert.equal(D().mash.taps, 12);
+  assert.ok(D().mash.prep > 0);
   const mb = dock.find('la-mashbtn')[0];
-  run(game, 2.5);
+  assert.equal(mb.disabled, true);
+  mb.dispatch('pointerdown', {}); // 카운트다운 중 터치 입력 무시
+  assert.equal(D().mash.taps, 0);
+  run(game, 2.7);
+  assert.equal(D().mash.prep, 0);
+  assert.equal(mb.disabled, false);
+  for (let i = 0; i < 12; i++) mb.dispatch('pointerdown', {});
+  assert.equal(D().mash.taps, 12);
+  run(game, 3.0);
   assert.equal(D().mash.done, true);
   mb.dispatch('pointerdown', {});
   assert.equal(D().mash.taps, 12);
-  run(game, 1);
+  run(game, 0.9);
   assert.equal(D().phase, 'flight');
   run(game, 60);
   assert.equal(D().phase, 'landed');
@@ -117,7 +124,7 @@ test('more correct answers fly farther (same seed)', () => {
     const { game, dock, D } = setup();
     click(dock, 'la-go');
     for (let i = 0; i < n; i++) { answer(dock, 0); game.update(0.7); }
-    run(game, 12); run(game, 6); run(game, 80);
+    run(game, 12); run(game, 8); run(game, 80);
     return D().result.distance;
   };
   assert.ok(dist(6) > dist(0));
@@ -125,7 +132,7 @@ test('more correct answers fly farther (same seed)', () => {
 
 test('zero answers still flies and pays at least 1 coin', () => {
   const { game, dock, D } = setup();
-  click(dock, 'la-go'); run(game, 12); run(game, 6); run(game, 80);
+  click(dock, 'la-go'); run(game, 12); run(game, 8); run(game, 80);
   assert.equal(D().phase, 'landed'); assert.ok(D().result.coins >= 1);
 });
 

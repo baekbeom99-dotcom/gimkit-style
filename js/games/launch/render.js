@@ -1,6 +1,6 @@
 // 애니멀X(동물 발사) 캔버스 렌더. 상태는 view로 받는다: { phase:'shop'|'charge'|'mash'|'flight'|'landed', save, charge, flight, mash, result }
 import { rr, safeRadialGlow } from '../common/canvas-fx.js';
-import { ANIMALS, CAPES, THRUST_STEP, MASH_SEC, MASH_CAP } from './logic.js';
+import { ANIMALS, CAPES, THRUST_STEP, MASH_PREP_SEC, MASH_SEC, MASH_CAP } from './logic.js';
 
 const TAU = Math.PI * 2;
 const fin = (n, d = 0) => (Number.isFinite(n) ? n : d);
@@ -296,6 +296,10 @@ export function drawLaunch(g, w, h, view, fx, time = 0) {
     px += Math.sin(time * 30) * 2 * p;
     py -= Math.abs(Math.sin(time * 8)) * 5 * (0.3 + p);
     sz *= 1 + p * 0.22;
+  } else if (phase === 'mash' && view.mash) {
+    const pre = fin(view.mash.prep) > 0;
+    px += Math.sin(time * (pre ? 24 : 38)) * (pre ? 1.5 : 2.8);
+    py -= Math.abs(Math.sin(time * (pre ? 7 : 14))) * (pre ? 3.5 : 6);
   } else if (phase === 'shop') {
     const padLv = (view.save && view.save.pad && view.save.pad.power) || 0;
     py -= Math.abs(Math.sin(time * (2.4 + padLv * 0.25))) * (4 + Math.min(4, padLv * 0.35));
@@ -332,18 +336,19 @@ export function drawLaunch(g, w, h, view, fx, time = 0) {
   // 캐릭터 4모션(출발전 idle / 공중 fly / 회전 spin / 착지 land): AI PNG 우선 + 캔버스 폴백
   const pose = spritePoseFor(phase, f);
   const aiImg = getSpriteImage(`${A.id}-${pose}`);
+  const kPose = pose === 'fly' ? 1.4 : pose === 'spin' ? 1.25 : 1.32;
+  let drawW = sz * kPose, drawH = drawW;
   if (aiImg) {
-    const kPose = pose === 'fly' ? 1.4 : pose === 'spin' ? 1.25 : 1.32;
-    const iw = sz * kPose, ih = iw * (aiImg.naturalHeight / aiImg.naturalWidth);
-    g.drawImage(aiImg, -iw / 2, -ih / 2, iw, ih);
+    drawH = drawW * (aiImg.naturalHeight / aiImg.naturalWidth);
+    g.drawImage(aiImg, -drawW / 2, -drawH / 2, drawW, drawH);
   } else {
     drawAnimalBack(g, A.id, sz * 1.1, phase === 'flight' ? time * 14 : time * 3, inFlight);
   }
 
-  // 장착한 망토 (AI 2프레임 펄럭임 + 등급별 오라)
+  // 장착한 망토 (캐릭터·모션별 목/등 앵커에 칼라 고정 + 2프레임 자연스러운 펄럭임)
   if (capeId && (inFlight || phase === 'shop' || phase === 'charge' || phase === 'mash')) {
     const burning = !!(f && f.burn > 0);
-    drawCape(g, sz, inFlight ? time * (burning ? 28 : 16) : time * 3.5, capeId, inFlight, pose, time, burning);
+    drawCape(g, drawW, drawH, A.id, inFlight ? time * (burning ? 28 : 16) : time * 3.5, capeId, inFlight, pose, time, burning);
   }
   g.restore();
 
@@ -398,7 +403,7 @@ export function drawLaunch(g, w, h, view, fx, time = 0) {
     g.fillStyle = `rgba(255,255,255,${(0.35 * (1 - fx.up.t / 0.35)).toFixed(3)})`; g.fillRect(0, 0, w, h);
   }
   if (phase === 'charge' && view.charge) drawPowerGauge(g, w, h, view.charge);
-  if (phase === 'mash' && view.mash) drawMashGauge(g, w, h, view.mash);
+  if (phase === 'mash' && view.mash) drawMashGauge(g, w, h, view.mash, time);
   if (inFlight) drawFlightHud(g, w, h, f, phase, view, zone);
   if (phase === 'shop') {
     const padLv = (view.save && view.save.pad && view.save.pad.power) || 0;
@@ -749,71 +754,157 @@ function drawPowerGauge(g, w, h, c) {
   if (c.combo >= 3) { g.font = `bold ${Math.round(Math.max(16, w / 18))}px sans-serif`; g.fillStyle = '#ffd23f'; g.fillText(`🔥 ${c.combo}연속!`, w / 2, by + bh + 66); }
 }
 
-function drawMashGauge(g, w, h, m) {
+function drawMashGauge(g, w, h, m, time = 0) {
+  const prep = Math.max(0, fin(m.prep));
+  if (prep > 0) {
+    const sec = Math.max(1, Math.ceil(prep));
+    const frac = 1 - (prep - Math.floor(prep));
+    const pulse = 1 + Math.sin(frac * Math.PI) * 0.12;
+    g.save();
+    g.fillStyle = 'rgba(12,8,34,0.62)';
+    g.fillRect(0, 0, w, Math.round(h * 0.44));
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#ffe27a';
+    g.font = `bold ${Math.round(Math.max(14, w / 22))}px sans-serif`;
+    g.fillText('📢 충전 완료! 곧 터치 연타가 시작돼요!', w / 2, h * 0.085);
+    g.fillStyle = '#ffffff';
+    g.font = `bold ${Math.round(Math.max(12, w / 26))}px sans-serif`;
+    g.fillText('👇 아래 버튼을 누를 손가락 준비!', w / 2, h * 0.155);
+
+    const cx = w / 2, cy = h * 0.30, cr = Math.max(24, Math.min(w, h) * 0.095);
+    safeRadialGlow(g, cx, cy, cr * 1.9, 'rgba(255,190,60,0.45)', 'rgba(255,190,60,0)');
+    g.fillStyle = 'rgba(27,19,64,0.88)';
+    g.beginPath(); g.arc(cx, cy, cr, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.22)'; g.lineWidth = Math.max(3, cr * 0.15);
+    g.beginPath(); g.arc(cx, cy, cr, 0, TAU); g.stroke();
+    g.strokeStyle = '#ffd23f'; g.lineCap = 'round';
+    g.beginPath();
+    g.arc(cx, cy, cr, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(prep / Math.max(1, MASH_PREP_SEC), 0, 1));
+    g.stroke();
+    g.lineCap = 'butt';
+    g.fillStyle = '#ffd23f';
+    g.font = `900 ${Math.round(cr * 1.2 * pulse)}px sans-serif`;
+    g.fillText(String(sec), cx, cy + 2);
+    g.restore();
+    return;
+  }
+
   const bw = w * 0.78, bh = Math.max(16, h * 0.07), bx = (w - bw) / 2, by = h * 0.2;
   const k = Math.min(1, Math.max(0, fin(m.taps) / MASH_CAP));
-  g.fillStyle = 'rgba(0,0,0,0.38)'; g.fillRect(0, Math.max(0, by - h * 0.12), w, h * 0.3);
+  g.fillStyle = 'rgba(0,0,0,0.42)'; g.fillRect(0, Math.max(0, by - h * 0.12), w, h * 0.3);
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
   g.font = `bold ${Math.round(Math.max(16, w / 15))}px sans-serif`;
-  g.fillText(m.done ? `🔥 연타 ${m.taps}번! 속도 ×${fin(m.mult, 1).toFixed(2)}` : '화면을 연타! 👆👆👆', w / 2, by - h * 0.05);
+  g.fillText(m.done ? `🔥 연타 ${m.taps}번! 속도 ×${fin(m.mult, 1).toFixed(2)}` : '🔥 지금 마구 연타! 👆👆👆', w / 2, by - h * 0.05);
   g.fillStyle = 'rgba(255,255,255,0.25)'; roundRect(g, bx, by, bw, bh, bh / 2); g.fill();
   if (k > 0) { g.fillStyle = k >= 1 ? '#ffd23f' : '#ff9a3c'; roundRect(g, bx, by, Math.max(bh, bw * k), bh, bh / 2); g.fill(); }
   g.font = `bold ${Math.round(Math.max(12, w / 26))}px sans-serif`; g.fillStyle = '#fff';
   g.fillText(`${m.taps}번 · ${Math.max(0, MASH_SEC - fin(m.t)).toFixed(1)}초`, w / 2, by + bh + h * 0.045);
 }
 
-// 등급별 AI 망토(2프레임 자연스러운 펄럭임 + 오라 + 캔버스 폴백)
-function drawCape(g, s, flap, capeId, inFlight, pose = 'fly', time = 0, burning = false) {
+// 망토 이미지별 양쪽 금빛 버클 중앙(u1/u2, v), 버클 폭(clasp), 드레이프 길이(drop) (0..1 정규화 좌표)
+export const CAPE_META = {
+  cloth:   { u1: 0.72, u2: 0.27,  v: 0.085, clasp: 0.26, drop: 0.85 },
+  phoenix: { u1: 0.72, u2: 0.27,  v: 0.085, clasp: 0.26, drop: 0.85 },
+  silk:    { u1: 0.76, u2: 0.285, v: 0.125, clasp: 0.23, drop: 0.80 },
+  wind:    { u1: 0.76, u2: 0.285, v: 0.125, clasp: 0.23, drop: 0.80 },
+  cosmic:  { u1: 0.76, u2: 0.285, v: 0.125, clasp: 0.23, drop: 0.80 },
+};
+
+// 캐릭터·모션별 목/어깨 뒤(nx, ny: -0.5..+0.5), 어깨 폭(sw), 망토 길이(len), 회전각(deg, 시계방향)
+export const CAPE_FIT = {
+  penguin: {
+    idle: { nx:  0.00, ny: -0.14, sw: 0.25, len: 0.42, deg:    0 },
+    fly:  { nx:  0.00, ny: -0.21, sw: 0.26, len: 0.44, deg:    0 },
+    spin: { nx: -0.09, ny:  0.06, sw: 0.21, len: 0.36, deg: -138 },
+    land: { nx: -0.02, ny: -0.14, sw: 0.23, len: 0.41, deg:    2 },
+  },
+  cat: {
+    idle: { nx:  0.00, ny: -0.09, sw: 0.19, len: 0.37, deg:    0 },
+    fly:  { nx:  0.09, ny: -0.09, sw: 0.17, len: 0.39, deg:   54 },
+    spin: { nx: -0.11, ny:  0.02, sw: 0.16, len: 0.28, deg: -105 },
+    land: { nx: -0.02, ny: -0.09, sw: 0.19, len: 0.37, deg:    4 },
+  },
+  bunny: {
+    idle: { nx:  0.00, ny:  0.04, sw: 0.15, len: 0.30, deg:    0 },
+    fly:  { nx:  0.03, ny:  0.02, sw: 0.15, len: 0.34, deg:   34 },
+    spin: { nx: -0.03, ny:  0.03, sw: 0.14, len: 0.25, deg: -132 },
+    land: { nx: -0.01, ny:  0.02, sw: 0.16, len: 0.31, deg:    0 },
+  },
+  fox: {
+    idle: { nx:  0.10, ny: -0.01, sw: 0.15, len: 0.32, deg:   14 },
+    fly:  { nx:  0.11, ny: -0.01, sw: 0.14, len: 0.36, deg:   76 },
+    spin: { nx: -0.11, ny:  0.03, sw: 0.15, len: 0.31, deg:  -65 },
+    land: { nx:  0.01, ny:  0.00, sw: 0.16, len: 0.34, deg:    0 },
+  },
+  bear: {
+    idle: { nx:  0.00, ny: -0.11, sw: 0.23, len: 0.40, deg:    0 },
+    fly:  { nx:  0.08, ny: -0.06, sw: 0.20, len: 0.42, deg:   52 },
+    spin: { nx: -0.08, ny:  0.10, sw: 0.20, len: 0.36, deg: -140 },
+    land: { nx:  0.00, ny: -0.05, sw: 0.22, len: 0.37, deg:    0 },
+  },
+  dragon: {
+    idle: { nx:  0.00, ny: -0.12, sw: 0.15, len: 0.38, deg:    0 },
+    fly:  { nx: -0.06, ny: -0.06, sw: 0.14, len: 0.36, deg:  -42 },
+    spin: { nx: -0.16, ny:  0.03, sw: 0.14, len: 0.32, deg:  -74 },
+    land: { nx:  0.00, ny: -0.04, sw: 0.15, len: 0.32, deg:    0 },
+  },
+};
+
+// 등급별 AI 망토(캐릭터 목 앵커 고정 + 2프레임 펄럭임 + 오라 + 캔버스 폴백)
+function drawCape(g, iw, ih, aid, flap, capeId, inFlight, pose = 'fly', time = 0, burning = false) {
   const c = CAPES[capeId] || CAPES.cloth;
+  const anc = (CAPE_FIT[aid] && CAPE_FIT[aid][pose]) || CAPE_FIT.penguin.idle;
+  const meta = CAPE_META[capeId] || CAPE_META.cloth;
   const frame = inFlight ? (Math.floor(time * (burning ? 14 : 9)) % 2) + 1 : 1;
   const capeImg = getSpriteImage(`cape-${capeId}-${frame}`);
+  const s = Math.min(iw, ih);
+
+  g.save();
+  g.translate(anc.nx * iw, anc.ny * ih);
+  g.rotate((anc.deg * Math.PI) / 180);
+  if (capeId === 'cosmic' || capeId === 'phoenix') {
+    safeRadialGlow(g, 0, s * 0.22, s * 0.65, c.trim, 'rgba(0,0,0,0)');
+  }
   if (capeImg) {
-    g.save();
-    if (capeId === 'cosmic' || capeId === 'phoenix') {
-      safeRadialGlow(g, 0, s * 0.15, s * 0.7, c.trim, 'rgba(0,0,0,0)');
-    }
-    const waveX = 1 + (inFlight ? 0.09 : 0.03) * Math.sin(flap);
-    const waveY = 1 + (inFlight ? 0.05 : 0.02) * Math.cos(flap * 1.1);
-    const skew = inFlight ? 0.08 * Math.sin(flap * 0.8) : 0.02 * Math.sin(flap);
-    const kW = pose === 'spin' ? 0.92 : inFlight ? 1.16 : 0.98;
-    const cw = s * kW, ch = cw * (capeImg.naturalHeight / capeImg.naturalWidth);
-    g.translate(0, pose === 'idle' ? -s * 0.08 : -s * 0.02);
+    const waveX = 1 + (inFlight ? 0.06 : 0.025) * Math.sin(flap);
+    const waveY = 1 + (inFlight ? 0.04 : 0.015) * Math.cos(flap * 1.1);
+    const skew = (inFlight ? 0.06 : 0.02) * Math.sin(flap * 0.8);
+    const u = frame === 1 ? meta.u1 : meta.u2;
+    const cw = (anc.sw / meta.clasp) * iw;
+    const ch = (anc.len / meta.drop) * ih;
     g.transform(waveX, skew, 0, waveY, 0, 0);
-    if (pose === 'spin') g.globalAlpha = 0.82;
-    g.drawImage(capeImg, -cw / 2, -ch * 0.18, cw, ch);
+    if (pose === 'spin') g.globalAlpha = 0.88;
+    g.drawImage(capeImg, -u * cw, -meta.v * ch, cw, ch);
     g.restore();
     return;
   }
-  const wv = Math.sin(flap) * s * (inFlight ? 0.09 : 0.03);
-  const flare = inFlight ? 0.62 : 0.42;
-  const drop = inFlight ? 0.68 : 0.44;
-  g.save();
-  if (capeId === 'cosmic' || capeId === 'phoenix') {
-    safeRadialGlow(g, 0, s * 0.25, s * 0.65, c.trim, 'rgba(0,0,0,0)');
-  }
+  const wv = Math.sin(flap) * s * (inFlight ? 0.08 : 0.03);
+  const halfShoulder = iw * anc.sw * 0.55;
+  const flare = Math.max(halfShoulder * 1.5, iw * anc.sw * (inFlight ? 1.45 : 1.15));
+  const drop = ih * anc.len;
   g.fillStyle = c.color;
   g.strokeStyle = c.trim;
-  g.lineWidth = Math.max(1.5, s * 0.045);
+  g.lineWidth = Math.max(1.5, s * 0.04);
   g.beginPath();
-  g.moveTo(-s * 0.26, -s * 0.12);
-  g.lineTo(s * 0.26, -s * 0.12);
-  g.quadraticCurveTo(s * (flare - 0.08) + wv, s * 0.25, s * flare + wv, s * drop);
+  g.moveTo(-halfShoulder, 0);
+  g.lineTo(halfShoulder, 0);
+  g.quadraticCurveTo(flare * 0.85 + wv, drop * 0.5, flare + wv, drop);
   if (capeId === 'phoenix') {
-    g.lineTo(s * 0.2 + wv * 0.4, s * (drop - 0.14));
-    g.lineTo(0, s * (drop + 0.08));
-    g.lineTo(-s * 0.2 - wv * 0.4, s * (drop - 0.14));
+    g.lineTo(flare * 0.45 + wv * 0.4, drop * 0.82);
+    g.lineTo(0, drop * 1.06);
+    g.lineTo(-flare * 0.45 - wv * 0.4, drop * 0.82);
   }
-  g.lineTo(-s * flare - wv, s * drop);
-  g.quadraticCurveTo(-s * (flare - 0.08) - wv, s * 0.25, -s * 0.26, -s * 0.12);
+  g.lineTo(-flare - wv, drop);
+  g.quadraticCurveTo(-flare * 0.85 - wv, drop * 0.5, -halfShoulder, 0);
   g.closePath();
   g.fill();
   g.stroke();
   g.fillStyle = c.trim;
-  g.beginPath(); g.arc(-s * 0.22, -s * 0.11, s * 0.055, 0, TAU); g.arc(s * 0.22, -s * 0.11, s * 0.055, 0, TAU); g.fill();
+  g.beginPath(); g.arc(-halfShoulder * 0.85, 0, s * 0.04, 0, TAU); g.arc(halfShoulder * 0.85, 0, s * 0.04, 0, TAU); g.fill();
   if (capeId === 'cosmic') {
     g.fillStyle = '#ffffff';
-    for (const [dx, dy] of [[-0.18, 0.22], [0.16, 0.34], [0, 0.46]]) {
-      g.beginPath(); g.arc(dx * s, dy * s, s * 0.032, 0, TAU); g.fill();
+    for (const [dx, dy] of [[-0.35, 0.38], [0.32, 0.54], [0, 0.72]]) {
+      g.beginPath(); g.arc(dx * flare, dy * drop, s * 0.026, 0, TAU); g.fill();
     }
   }
   g.restore();

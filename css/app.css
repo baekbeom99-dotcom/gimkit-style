@@ -541,8 +541,10 @@ body{background-color:#0c0820;
 .la-aim,.la-mash{align-items:center;justify-content:center;gap:8px;padding:8px}
 .la-aimtip{font-size:12px;font-weight:800;color:#d9d2ff;text-align:center}
 .la-mashbtn,.la-aimbtn{width:min(86%,320px);min-height:64px;border:0;border-radius:18px;background:#ff7a1a;color:#fff;font-family:inherit;font-weight:900;font-size:24px;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 #8a3c06,inset 0 2px 0 rgba(255,255,255,.3)}
+.la-mashbtn.prep{background:#3b2d86;color:#ffe27a;box-shadow:0 4px 0 #1b1340,0 0 0 2px #ffd23f;cursor:not-allowed;opacity:.92}
+.la-mashbtn.live{background:linear-gradient(180deg,#ff9a3c,#ff6210);box-shadow:0 5px 0 #8a3c06,0 0 0 3px #ffe27a,inset 0 2px 0 rgba(255,255,255,.35)}
 .la-mashbtn:active:not(:disabled),.la-aimbtn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #8a3c06}
-.la-mashbtn:disabled,.la-aimbtn:disabled{opacity:.5}
+.la-mashbtn:disabled:not(.prep),.la-aimbtn:disabled{opacity:.5}
 .la-fly .la-flyrow{padding:6px}
 .la-fly .la-fbtn{min-height:52px}
 .la-result .la-rtitle{font-size:24px}

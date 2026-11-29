@@ -2,7 +2,7 @@
 // 로직은 logic.js(순수) / 저장은 save.js / 그리기는 render.js. 이 파일은 단계 전환, dock(DOM), 퀴즈 연결만 한다.
 import {
   ANIMALS, CAPES, buyAnimal, selectAnimal, buyCape, selectCape, buyUpgrade, upgradeCost, chargeSeconds,
-  createCharge, mashMult, MASH_SEC, thrustCount, createFlight, coinsFor,
+  createCharge, mashMult, MASH_PREP_SEC, MASH_SEC, thrustCount, createFlight, coinsFor,
 } from './logic.js';
 import { loadSave, writeSave, ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX } from './save.js';
 import { createFx, fxEvents, fxUpdate, fxPowerUp, powerLevel, POWER_STEP, drawLaunch, zoneAt } from './render.js';
@@ -200,31 +200,63 @@ export default {
       const lv = powerLevel(charge);
       i.textContent = `맞힌 문제 ${charge.correct}개 · 🔥 ${charge.combo}연속${lv ? ` · 🔥재추진 ×${lv}` : ''}`;
     }
+    function refreshMashUi() {
+      if (!dockEl || !mash) return;
+      const tip = dockEl.mashTip, b = dockEl.mashBtn;
+      if (mash.prep > 0) {
+        const sec = Math.max(1, Math.ceil(mash.prep));
+        if (tip) tip.textContent = `📢 예고: ${sec}초 후 아래 버튼을 마구 연타하세요!`;
+        if (b) {
+          b.disabled = true;
+          b.className = 'la-mashbtn prep';
+          b.textContent = `⏳ 준비! ${sec}초`;
+        }
+        return;
+      }
+      if (mash.done) {
+        if (tip) tip.textContent = `🚀 총 ${mash.taps}번 연타! 발사 준비 완료!`;
+        if (b) {
+          b.disabled = true;
+          b.className = 'la-mashbtn';
+          b.textContent = `🔥 ${mash.taps}번 완료!`;
+        }
+        return;
+      }
+      if (tip) tip.textContent = `🔥 지금! ${MASH_SEC}초 동안 마구 누르세요!`;
+      if (b) {
+        b.disabled = false;
+        b.className = 'la-mashbtn live';
+        b.textContent = mash.taps > 0 ? `👆 연타! (${mash.taps}번)` : '👆 지금 연타!';
+      }
+    }
     function toMash() {
       phase = 'mash';
-      mash = { t: 0, taps: 0, mult: 1, done: false, hold: 0 };
+      mash = { prep: MASH_PREP_SEC, t: 0, taps: 0, mult: 1, done: false, hold: 0 };
       const root = mountDock('la-mash');
       if (root) {
-        root.append(el('div', 'la-aimtip', `${MASH_SEC}초 동안 마구 눌러요! 많이 누를수록 빨리 날아가요`));
-        const b = btn('la-mashbtn', '👆 연타!', () => {}, '연타');
+        const tip = el('div', 'la-aimtip', '');
+        const b = btn('la-mashbtn prep', '', () => {}, '연타');
         b.addEventListener('pointerdown', (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); tapMash(); });
         b.addEventListener('keydown', (ev) => { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); tapMash(); } });
+        dockEl.mashTip = tip;
         dockEl.mashBtn = b;
-        root.appendChild(b);
+        root.append(tip, b);
+        refreshMashUi();
       }
-      sfx('magic');
+      sfx('step');
     }
     function tapMash() {
-      if (!mash || mash.done || phase !== 'mash' || destroyed) return;
+      if (!mash || mash.prep > 0 || mash.done || phase !== 'mash' || destroyed) return;
       mash.taps += 1;
       mash.mult = mashMult(mash.taps);
       if (mash.taps % 5 === 0) sfx('step');
       fx.shake = Math.max(fx.shake, 0.08);
+      refreshMashUi();
     }
     function endMash() {
       if (!mash || mash.done) return;
       mash.done = true;
-      if (dockEl && dockEl.mashBtn) dockEl.mashBtn.disabled = true;
+      refreshMashUi();
       sfx(mash.taps >= 20 ? 'clear' : 'correct');
     }
 
@@ -323,7 +355,19 @@ export default {
           if (Math.ceil(charge.timeLeft) !== before && charge.timeLeft > 0 && charge.timeLeft <= 3) sfx('step');
           if (charge.done) toMash();
         } else if (phase === 'mash' && mash) {
-          if (!mash.done) { mash.t += dt; if (mash.t >= MASH_SEC) endMash(); }
+          if (mash.prep > 0) {
+            const before = Math.ceil(mash.prep);
+            mash.prep = Math.max(0, mash.prep - dt);
+            const after = Math.ceil(mash.prep);
+            if (mash.prep <= 0) {
+              sfx('magic');
+              fx.shake = Math.max(fx.shake, 0.2);
+              refreshMashUi();
+            } else if (after !== before) {
+              sfx('step');
+              refreshMashUi();
+            }
+          } else if (!mash.done) { mash.t += dt; if (mash.t >= MASH_SEC) endMash(); }
           else { mash.hold += dt; if (mash.hold >= MASH_HOLD) startFlight(); }
         } else if ((phase === 'flight' || phase === 'landed') && flight) {
           if (phase === 'flight') {
