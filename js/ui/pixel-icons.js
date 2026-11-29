@@ -659,7 +659,37 @@ function paintTitans() {
   return p;
 }
 
-const ART = { jump: paintJump, stairs: paintStairs, tower2d: paintTower2d, stack3d: paintStack3d, obby: paintObby, titans: paintTitans };
+// 64x48 animal launch: pad at left, a penguin soaring up-right with a speed trail, rings and clouds
+function paintLaunch() {
+  const p = new Painter(64, 48);
+  p.gradient(0, 40, ['#6fc3ff', '#9ad7ff', '#d3f0ff', '#eaf8ff']);
+  cloud(p, 12, 9, 0.6); cloud(p, 48, 6, 0.5);
+  p.rect(0, 41, 64, 7, '#8a5a2b'); p.rect(0, 41, 64, 3, '#52c24a'); p.rect(0, 41, 64, 1, '#9aee6a'); p.rect(0, 40, 64, 1, '#1c3a14');
+  const pad = p.sprite();
+  pad.rect(3, 36, 14, 5, '#7a8296'); pad.rect(6, 33, 8, 3, '#4a5166'); pad.rect(3, 36, 14, 1, '#c9d2e8');
+  pad.outline('#1f1238');
+  p.blit(pad);
+  [[30, 20], [44, 12]].forEach(([x, y]) => {
+    const r = p.sprite();
+    r.ellipse(x, y, 3, 6, '#ffd23f'); r.ellipse(x, y, 1.4, 4, '#9ad7ff');
+    r.outline('#1f1238');
+    p.blit(r);
+  });
+  p.line(10, 32, 20, 26, '#ffffff'); p.line(11, 34, 22, 27, '#e0f2ff'); p.line(8, 31, 16, 27, '#ffffff');
+  const b = p.sprite();
+  const cx = 38, cy = 22;
+  b.ellipse(cx, cy, 6, 7, '#2b3a67'); b.ellipse(cx + 1, cy + 1, 3.6, 5, '#ffffff');
+  b.ellipse(cx + 2, cy - 5, 3.6, 3.4, '#2b3a67');
+  b.rect(cx + 3, cy - 5, 2, 2, '#ffffff'); b.set(cx + 4, cy - 5, '#1b1340');
+  b.poly([[cx + 5, cy - 3], [cx + 9, cy - 2], [cx + 5, cy - 1]], '#ff9a3c');
+  b.poly([[cx - 5, cy], [cx - 10, cy - 3], [cx - 6, cy + 3]], '#2b3a67');
+  b.rect(cx - 2, cy + 6, 3, 1, '#ff9a3c'); b.rect(cx + 2, cy + 6, 3, 1, '#ff9a3c');
+  b.outline('#1b1340');
+  p.blit(b);
+  return p;
+}
+
+const ART = { jump: paintJump, stairs: paintStairs, tower2d: paintTower2d, stack3d: paintStack3d, obby: paintObby, titans: paintTitans, launch: paintLaunch };
 
 function paintToCanvas(p, name, opts) {
   const cv = document.createElement('canvas');

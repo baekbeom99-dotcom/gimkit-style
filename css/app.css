@@ -484,3 +484,64 @@ body{background-color:#0c0820;
   .px-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .px-tile-name{font-size:15px}
 }
+
+/* ---- 동물 발사 dock (js/games/launch/index.js): 상점(탭 + 가로 카드) / 충전(정보 띠 + 퀴즈) / 비행(아이템 버튼) / 결과 ---- */
+.la-dock{height:100%;display:flex;flex-direction:column;color:#fff;font-family:inherit;min-height:0}
+.la-top{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 8px 2px}
+.la-coins{flex:0 0 auto;padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.14);color:#ffe27a;font-weight:900;font-size:15px;white-space:nowrap}
+.la-tabs{flex:1 1 auto;display:flex;gap:4px;min-width:0}
+.la-tab{flex:1 1 0;min-width:0;border:0;border-radius:10px;padding:7px 2px;background:#3b2d86;color:#fff;font-family:inherit;font-weight:800;font-size:13px;white-space:nowrap;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 0 #1b1340}
+.la-tab.on{background:#ffb02e;color:#1b1340}
+.la-cards{flex:1 1 0;min-height:0;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:4px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.la-cards::-webkit-scrollbar{display:none}
+.la-card{position:relative;flex:0 0 auto;width:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 4px 5px;border:0;border-radius:12px;background:#2e2470;color:#fff;font-family:inherit;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 #1b1340,inset 0 2px 0 rgba(255,255,255,.12);opacity:.7}
+.la-card.can,.la-card.owned,.la-card.sel{opacity:1}
+.la-card.sel{background:#1f9a4a;box-shadow:0 3px 0 #0e5a28,inset 0 2px 0 rgba(255,255,255,.3)}
+.la-card.can:not(.owned):not(.sel){background:#3b2d86;box-shadow:0 3px 0 #1b1340,0 0 0 2px #ffe27a}
+.la-card:active{transform:translateY(2px)}
+.la-emo{font-size:30px;line-height:1.1}
+.la-ct{font-size:13px;font-weight:900;line-height:1.1;white-space:nowrap}
+.la-cs{font-size:10.5px;line-height:1.15;color:#d9d2ff;text-align:center;min-height:24px}
+.la-cp{font-size:13px;font-weight:900;color:#ffe27a;line-height:1.1}
+.la-eq{position:absolute;top:3px;right:3px;border:0;border-radius:8px;padding:2px 6px;background:#fff;color:#1b1340;font-family:inherit;font-weight:900;font-size:10.5px;cursor:pointer}
+.la-eq.on{background:#ffb02e}
+.la-bottom{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:2px 8px 8px}
+.la-msg{flex:1 1 auto;min-width:0;text-align:center;font-size:12px;font-weight:800;color:#ffe27a;line-height:1.2}
+.la-go{flex:0 0 auto;min-height:48px;padding:0 16px;border:0;border-radius:14px;background:#1f9a4a;color:#fff;font-family:inherit;font-weight:900;font-size:17px;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 0 #0e5a28,inset 0 2px 0 rgba(255,255,255,.3);animation:ti-can 1s steps(2) infinite}
+.la-go:active{transform:translateY(3px);box-shadow:0 1px 0 #0e5a28}
+.la-quit{flex:0 0 auto;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:#3b2d86;color:#fff;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 #1b1340}
+.la-info{flex:0 0 auto;text-align:center;font-size:13px;font-weight:900;padding:4px 8px 0;color:#ffe27a}
+.la-qwrap{flex:1 1 0;min-height:0;border-radius:12px}
+.la-dock .ui-qp{gap:5px;padding:5px 8px 6px}
+.la-dock .ui-qp-q{border-radius:12px;padding:2px 8px}
+.la-dock .ui-qp .ui-choice{min-height:48px;font-size:clamp(18px,5.4vw,24px);padding:2px 14px}
+.la-dock .ui-qp .ui-qp-choices{gap:6px}
+.la-dock.la-wait .ui-qp{opacity:.45;pointer-events:none}
+.la-flyrow{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px}
+.la-fbtn{flex:1 1 0;max-width:210px;min-height:64px;border:0;border-radius:16px;background:#ff7a1a;color:#fff;font-family:inherit;font-weight:900;font-size:17px;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 #8a3c06,inset 0 2px 0 rgba(255,255,255,.3)}
+.la-fbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #8a3c06}
+.la-fbtn.used,.la-fbtn:disabled{opacity:.4;box-shadow:none}
+.la-tip{font-size:16px;font-weight:800;color:#d9d2ff}
+.la-result{align-items:center;justify-content:center;gap:10px;padding:8px}
+.la-rcard{text-align:center;display:flex;flex-direction:column;gap:3px}
+.la-rtitle{font-size:28px;font-weight:900;color:#fff}
+.la-rline{font-size:15px;font-weight:800;color:#ffe27a}
+.la-rbtns{display:flex;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){.la-go{animation:none}}
+
+/* 동물 발사: 충전 중 문제/보기 영역을 좁혀 위쪽 게임 화면을 넓게 */
+.la-charge .la-info{padding:2px 8px 0;font-size:12px}
+.la-charge .ui-qp{gap:4px;padding:3px 8px 5px}
+.la-charge .ui-qp-q{font-size:26px;padding:0 8px;border-radius:10px}
+.la-charge .ui-qp-q .ui-q-word{font-size:22px}
+.la-charge .ui-qp .ui-qp-choices{gap:5px}
+.la-charge .ui-qp .ui-choice{min-height:40px;font-size:clamp(16px,4.8vw,21px);padding:0 12px}
+.la-charge .ui-qp .ui-choice .ui-shape{font-size:10px}
+.la-aim,.la-mash{align-items:center;justify-content:center;gap:8px;padding:8px}
+.la-aimtip{font-size:12px;font-weight:800;color:#d9d2ff;text-align:center}
+.la-mashbtn,.la-aimbtn{width:min(86%,320px);min-height:64px;border:0;border-radius:18px;background:#ff7a1a;color:#fff;font-family:inherit;font-weight:900;font-size:24px;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 #8a3c06,inset 0 2px 0 rgba(255,255,255,.3)}
+.la-mashbtn:active:not(:disabled),.la-aimbtn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #8a3c06}
+.la-mashbtn:disabled,.la-aimbtn:disabled{opacity:.5}
+.la-fly .la-flyrow{padding:6px}
+.la-fly .la-fbtn{min-height:52px}
+.la-result .la-rtitle{font-size:24px}
