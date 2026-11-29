@@ -123,6 +123,13 @@ test('flight objects: ring speeds up, coin box gives coins; events drain', () =>
   const b = createFlight({ power: 6, rng: seeded(5) }); b.objects.length = 0;
   b.objects.push({ kind: 'box', x: b.x + 1, y: b.y + 1, r: 3, used: false });
   b.update(0.05); assert.ok(b.bonusCoins >= 10);
+  // 동전 크기 축소 및 링 빈도수 감소 확인
+  const s = createFlight({ power: 8, cape: 'cosmic', rng: seeded(9) });
+  for (let i = 0; i < 600 && !s.landed; i++) s.update(1 / 30);
+  const rings = s.objects.filter((o) => o.kind === 'ring');
+  const coins = s.objects.filter((o) => o.kind === 'box');
+  assert.ok(coins.length > rings.length, `coins(${coins.length}) > rings(${rings.length})`);
+  assert.ok(coins.every((o) => o.r <= 1.2));
 });
 
 test('coinsFor is at least 1 and grows with distance', () => {

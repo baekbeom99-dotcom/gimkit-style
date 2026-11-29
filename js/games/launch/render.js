@@ -590,17 +590,17 @@ function drawObject(g, cam, o, time) {
   } else if (!o.used) {
     const cy = y + Math.sin(time * 3.5 + o.x) * r * 0.14;
     const spin = Math.max(0.24, Math.abs(Math.cos(time * 4.5 + o.x)));
-    const rx = r * 0.88 * spin, ry = r * 0.88;
-    safeRadialGlow(g, x, cy, r * 1.4, 'rgba(255,220,70,0.42)', 'rgba(255,220,70,0)');
+    const rx = r * 0.72 * spin, ry = r * 0.72;
+    safeRadialGlow(g, x, cy, r * 1.15, 'rgba(255,220,70,0.4)', 'rgba(255,220,70,0)');
     g.fillStyle = '#e08e00';
-    g.beginPath(); g.ellipse(x + r * 0.08 * (1 - spin), cy, rx, ry, 0, 0, TAU); g.fill();
+    g.beginPath(); g.ellipse(x + r * 0.06 * (1 - spin), cy, rx, ry, 0, 0, TAU); g.fill();
     g.fillStyle = '#ffd63f';
-    g.strokeStyle = '#7a4500'; g.lineWidth = Math.max(1.2, r * 0.12);
+    g.strokeStyle = '#7a4500'; g.lineWidth = Math.max(1, r * 0.12);
     g.beginPath(); g.ellipse(x, cy, rx, ry, 0, 0, TAU); g.fill(); g.stroke();
     g.fillStyle = '#fff5a8';
     g.beginPath(); g.ellipse(x - rx * 0.25, cy - ry * 0.25, rx * 0.35, ry * 0.35, 0, 0, TAU); g.fill();
     g.fillStyle = '#b86800';
-    g.fillRect(x - rx * 0.14, cy - ry * 0.42, Math.max(1.5, rx * 0.28), ry * 0.84);
+    g.fillRect(x - rx * 0.14, cy - ry * 0.42, Math.max(1.2, rx * 0.28), ry * 0.84);
   }
 }
 

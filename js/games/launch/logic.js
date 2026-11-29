@@ -126,14 +126,15 @@ export const STOP_SPEED = 2.2, MAX_BOUNCES = 6, MAX_TIME = 90;
 export const launchSpeed = ({ power, mult, animal, padLv }) =>
   (V_BASE + V_PER_POWER * power) * mult * (ANIMALS[animal] ? ANIMALS[animal].power : 1) * (1 + POWER_PER_LEVEL * padLv);
 
-// 비행 중 개체: ring(통과하면 가속) / box(수집 코인).
+// 비행 중 개체: ring(통과하면 가속, 낮은 빈도) / box(작은 수집 코인).
+export const RING_RATE = 0.22, COIN_RADIUS = 1.05;
 function spawnObjects(rng, fromX, toX, out) {
   let x = fromX;
   while (x < toX) {
-    x += 18 + rng() * 26;
+    x += 22 + rng() * 28;
     const r = rng();
-    const kind = r < 0.56 ? 'ring' : 'box';
-    out.push({ kind, x, y: 1.4 + rng() * 5.5, r: kind === 'box' ? 1.8 : 2.4, used: false });
+    const kind = r < RING_RATE ? 'ring' : 'box';
+    out.push({ kind, x, y: 1.4 + rng() * 5.5, r: kind === 'box' ? COIN_RADIUS : 2.4, used: false });
   }
   return x;
 }

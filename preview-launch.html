@@ -175,8 +175,8 @@ function makeZoneScene(startX, animalId, capeId, burnMode) {
   f.x = startX; f.y = 4.2; f.vx = 42; f.vy = 1.2;
   f.objects = [
     { kind: 'ring', x: startX + 20, y: 4.5, r: 2.4, used: false },
-    { kind: 'box', x: startX + 34, y: 4.2, r: 1.8, used: false },
-    { kind: 'box', x: startX + 52, y: 5.0, r: 1.8, used: false },
+    { kind: 'box', x: startX + 34, y: 4.2, r: 1.05, used: false },
+    { kind: 'box', x: startX + 52, y: 5.0, r: 1.05, used: false },
   ];
   const fx = createFx(seeded(7));
   if (burnMode) { f.burn = 0.4; f.spin = 0.35; }
