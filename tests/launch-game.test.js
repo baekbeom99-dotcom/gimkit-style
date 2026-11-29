@@ -57,7 +57,7 @@ test('full loop: shop -> charge -> mash -> flight -> landed saves coins/best', (
   assert.equal(D().phase, 'charge');
   answer(dock, 0);
   assert.equal(D().charge.correct, 1); assert.equal(D().charge.points, 1);
-  run(game, 10.5);
+  run(game, 15.5);
   assert.equal(D().phase, 'mash');
   assert.ok(D().mash.prep > 0);
   const mb = dock.find('la-mashbtn')[0];
@@ -125,7 +125,7 @@ test('more correct answers fly farther (same seed)', () => {
     const { game, dock, D } = setup();
     click(dock, 'la-go');
     for (let i = 0; i < n; i++) { answer(dock, 0); game.update(0.7); }
-    run(game, 12); run(game, 8); run(game, 80);
+    run(game, 17); run(game, 8); run(game, 80);
     return D().result.distance;
   };
   assert.ok(dist(6) > dist(0));
@@ -133,7 +133,7 @@ test('more correct answers fly farther (same seed)', () => {
 
 test('zero answers still flies and pays at least 1 coin', () => {
   const { game, dock, D } = setup();
-  click(dock, 'la-go'); run(game, 12); run(game, 8); run(game, 80);
+  click(dock, 'la-go'); run(game, 17); run(game, 8); run(game, 80);
   assert.equal(D().phase, 'landed'); assert.ok(D().result.coins >= 1);
 });
 

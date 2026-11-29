@@ -4,12 +4,12 @@ import { ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX, CAPE_OFFSET_LIMIT } from './save.js'
 // ---- 데이터 ----
 // power: 발사 속도 배율, bounce: 바운스 반발, drag: 공기저항 배율(작을수록 멀리)
 export const ANIMALS = {
-  penguin: { id: 'penguin', name: '펭귄', emoji: '🐧', cost: 0, power: 1.0, bounce: 0.45, drag: 1.0 },
-  cat: { id: 'cat', name: '고양이', emoji: '🐱', cost: 250, power: 1.1, bounce: 0.5, drag: 0.94 },
-  bunny: { id: 'bunny', name: '토끼', emoji: '🐰', cost: 750, power: 1.18, bounce: 0.7, drag: 0.92 },
-  fox: { id: 'fox', name: '여우', emoji: '🦊', cost: 2000, power: 1.32, bounce: 0.55, drag: 0.84 },
-  bear: { id: 'bear', name: '곰', emoji: '🐻', cost: 5000, power: 1.52, bounce: 0.35, drag: 0.95 },
-  dragon: { id: 'dragon', name: '용', emoji: '🐲', cost: 12000, power: 1.8, bounce: 0.5, drag: 0.68 },
+  penguin: { id: 'penguin', name: '펭귄', emoji: '🐧', cost: 0, power: 1.0, bounce: 0.45, drag: 1.0, lift: 0.00 },
+  cat: { id: 'cat', name: '고양이', emoji: '🐱', cost: 250, power: 1.25, bounce: 0.5, drag: 0.90, lift: 0.05 },
+  bunny: { id: 'bunny', name: '토끼', emoji: '🐰', cost: 750, power: 1.5, bounce: 0.7, drag: 0.82, lift: 0.10 },
+  fox: { id: 'fox', name: '여우', emoji: '🦊', cost: 2000, power: 1.85, bounce: 0.55, drag: 0.72, lift: 0.16 },
+  bear: { id: 'bear', name: '곰', emoji: '🐻', cost: 5000, power: 2.25, bounce: 0.35, drag: 0.64, lift: 0.22 },
+  dragon: { id: 'dragon', name: '용', emoji: '🐲', cost: 12000, power: 2.8, bounce: 0.5, drag: 0.50, lift: 0.30 },
 };
 
 // 망토(아이템): 비쌀수록 가격이 오르고 글라이딩 성능(중력 감소 lift + 공기저항 감소 drag)도 상승한다.
@@ -22,7 +22,7 @@ export const CAPES = {
 };
 export const ITEMS = CAPES;
 
-export const CHARGE_BASE_SEC = 10;
+export const CHARGE_BASE_SEC = 15;
 export const CHARGE_TIME_STEP = 1;     // 시간 업그레이드 1단계당 +1초
 export const POWER_PER_LEVEL = 0.10;   // 발사대 초기 발사강도 1단계당 +10%
 export const BASE_POINT = 1;           // 정답 1개 = 1파워
@@ -110,7 +110,7 @@ export const mashMult = (taps) => 1 + MASH_MAX_BONUS * Math.min(1, Math.max(0, N
 export const THRUST_STEP = 2;
 export const thrustCount = (correct) => Math.floor(Math.max(0, Number(correct) || 0) / THRUST_STEP);
 export const LAUNCH_DEG = 12;          // 슈퍼맨처럼 낮고 앞으로 뻗는 고정 발사 벡터
-export const VX_MAX = 64;              // 재추진·링 가속 최대 속도 상한
+export const VX_MAX = 85;              // 재추진·링·강력한 동물 가속 최대 속도 상한
 export const VY_MAX = 4.2;             // 아무리 세게 쏴도 너무 높게 솟지 않고 앞으로 뻗음
 export const ROLL_SEC = 0.4;           // 착지 직전 회전 시간
 export const FLY_GRAVITY = 4.5;        // 기본 비행 중력 (저레벨 비거리 과다 방지)
@@ -168,8 +168,10 @@ export function createFlight({ power, mult = 1, angle = LAUNCH_DEG, thrusts = 0,
   const v0 = launchSpeed({ power, mult, animal, padLv });
   const events = [];
   const land = () => { f.y = 0; f.roll = 1; f.spin = 0; f.vx = f.vy = 0; f.landed = true; f.distance = Math.max(0, Math.floor(f.x)); events.push({ type: 'land', distance: f.distance }); };
+  const vyCap = VY_MAX * (1 + Math.max(0, a.power - 1) * 0.22);
+  const totalLift = Math.min(0.76, cp.lift + (a.lift || 0));
   const f = {
-    x: 0, y: 0.01, vx: v0 * Math.cos(rad), vy: Math.min(VY_MAX, v0 * Math.sin(rad)), v0, t: 0, bounces: 0, maxY: 0, roll: 0, spin: 0,
+    x: 0, y: 0.01, vx: v0 * Math.cos(rad), vy: Math.min(vyCap, v0 * Math.sin(rad)), v0, t: 0, bounces: 0, maxY: 0, roll: 0, spin: 0,
     wind: (rng() * 2 - 1) * 2.2, objects: [], landed: false, distance: 0, bonusCoins: 0, cape: cp.id,
     thrustsLeft: Math.max(0, Math.floor(Number(thrusts) || 0)), thrustsUsed: 0, burn: 0, burnWait: THRUST_FIRST,
     _gen: 0,
@@ -179,7 +181,7 @@ export function createFlight({ power, mult = 1, angle = LAUNCH_DEG, thrusts = 0,
       f.t += dt;
       if (f._gen < f.x + 120) f._gen = spawnObjects(rng, Math.max(f._gen, 40), f.x + 220, f.objects);
       const baseG = f.burn > 0 ? FLY_GRAVITY * (1 - THRUST_LIFT) : FLY_GRAVITY;
-      const g = baseG * (1 - cp.lift);
+      const g = baseG * (1 - totalLift);
       // 공중 재추진: 전방 속도 킥 + 빠른 360도 배럴롤 회전
       if (f.burn <= 0 && f.thrustsLeft > 0 && f.y > 0.3) {
         f.burnWait -= dt;
@@ -203,7 +205,7 @@ export function createFlight({ power, mult = 1, angle = LAUNCH_DEG, thrusts = 0,
       f.vx += (f.wind - drag * f.vx) * dt;
       f.vy += (-g - drag * f.vy) * dt;
       // 망토 글라이딩 하강 속도 제한: 좋은 망토일수록 천천히 부드럽게 활공
-      const maxSink = -8.5 * (1 - cp.lift * 0.65);
+      const maxSink = -8.5 * (1 - totalLift * 0.65);
       if (f.vy < maxSink) f.vy = maxSink;
       if (f.vx > VX_MAX) f.vx = Math.max(VX_MAX, f.vx - 40 * dt);
       f.x += f.vx * dt; f.y += f.vy * dt;
