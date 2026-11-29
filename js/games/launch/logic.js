@@ -1,5 +1,5 @@
 // 동물 발사 순수 로직: 데이터 / 경제 / 충전 / 망토 글라이딩 / 비행 물리. DOM·캔버스 없음(테스트 가능).
-import { ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX } from './save.js';
+import { ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX, CAPE_OFFSET_LIMIT } from './save.js';
 
 // ---- 데이터 ----
 // power: 발사 속도 배율, bounce: 바운스 반발, drag: 공기저항 배율(작을수록 멀리)
@@ -70,6 +70,28 @@ export function selectCape(save, id) {
   if (!CAPE_IDS.includes(id) || !save.capes.owned.includes(id)) return false;
   save.capes.selected = save.capes.selected === id ? null : id;
   return true;
+}
+export function getCapeOffset(save, animalId) {
+  const o = save && save.capeOffset && save.capeOffset[animalId];
+  return {
+    dx: o && Number.isFinite(o.dx) ? o.dx : 0,
+    dy: o && Number.isFinite(o.dy) ? o.dy : 0,
+  };
+}
+export function nudgeCapeOffset(save, animalId, ddx, ddy) {
+  if (!save || !ANIMAL_IDS.includes(animalId)) return { dx: 0, dy: 0 };
+  if (!save.capeOffset || typeof save.capeOffset !== 'object') save.capeOffset = {};
+  const cur = getCapeOffset(save, animalId);
+  const clamp = (v) => Math.round(Math.max(-CAPE_OFFSET_LIMIT, Math.min(CAPE_OFFSET_LIMIT, v)) * 1000) / 1000;
+  const dx = clamp(cur.dx + (Number(ddx) || 0));
+  const dy = clamp(cur.dy + (Number(ddy) || 0));
+  if (dx === 0 && dy === 0) delete save.capeOffset[animalId];
+  else save.capeOffset[animalId] = { dx, dy };
+  return { dx, dy };
+}
+export function resetCapeOffset(save, animalId) {
+  if (save && save.capeOffset && animalId in save.capeOffset) delete save.capeOffset[animalId];
+  return { dx: 0, dy: 0 };
 }
 export function buyUpgrade(save, kind) {
   if (kind !== 'power' && kind !== 'time') return false;

@@ -345,10 +345,11 @@ export function drawLaunch(g, w, h, view, fx, time = 0) {
     drawAnimalBack(g, A.id, sz * 1.1, phase === 'flight' ? time * 14 : time * 3, inFlight);
   }
 
-  // 장착한 망토 (캐릭터·모션별 목/등 앵커에 칼라 고정 + 2프레임 자연스러운 펄럭임)
+  // 장착한 망토 (캐릭터·모션별 목/등 앵커 + 사용자 커스텀 오프셋 + 실시간 물리 천 리본)
   if (capeId && (inFlight || phase === 'shop' || phase === 'charge' || phase === 'mash')) {
     const burning = !!(f && f.burn > 0);
-    drawCape(g, drawW, drawH, A.id, inFlight ? time * (burning ? 28 : 16) : time * 3.5, capeId, inFlight, pose, time, burning);
+    const customOff = view.save && view.save.capeOffset && view.save.capeOffset[A.id];
+    drawCape(g, drawW, drawH, A.id, inFlight ? time * (burning ? 28 : 16) : time * 3.5, capeId, inFlight, pose, time, burning, customOff);
   }
   g.restore();
 
@@ -412,6 +413,13 @@ export function drawLaunch(g, w, h, view, fx, time = 0) {
     g.fillStyle = 'rgba(15,10,40,0.42)'; g.fillRect(0, 0, w, Math.round(h * 0.19));
     g.fillStyle = '#fff'; g.font = `bold ${Math.round(Math.max(15, w / 18))}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText(`🏆 최고 ${(view.save && view.save.best) || 0}m · 🚀 발사대 Lv.${padLv}${cpObj ? ` · ${cpObj.emoji} ${cpObj.name}` : ''}`, w / 2, h * 0.095);
+    if (cpObj) {
+      g.fillStyle = 'rgba(15,10,40,0.56)';
+      roundRect(g, w / 2 - 96, h - 26, 192, 20, 10); g.fill();
+      g.fillStyle = '#ffe27a';
+      g.font = `bold ${Math.round(Math.max(10.5, w / 32))}px sans-serif`;
+      g.fillText('✋ 드래그로 망토 위치 조절', w / 2, h - 16);
+    }
   }
 }
 
@@ -973,7 +981,7 @@ function traceCapePath(g, L, R, hem, time, lenPx, inFlight) {
 }
 
 // 등급별 실시간 물리 천 망토 (다관절 리본 + 입체 주름 음영 + 등급별 이펙트/버클)
-function drawCape(g, iw, ih, aid, flap, capeId, inFlight, pose = 'fly', time = 0, burning = false) {
+function drawCape(g, iw, ih, aid, flap, capeId, inFlight, pose = 'fly', time = 0, burning = false, customOff = null) {
   const st = CAPE_STYLE[capeId] || CAPE_STYLE.cloth;
   const anc = (CAPE_FIT[aid] && CAPE_FIT[aid][pose]) || CAPE_FIT.penguin.idle;
   const s = Math.min(iw, ih);
@@ -1001,9 +1009,15 @@ function drawCape(g, iw, ih, aid, flap, capeId, inFlight, pose = 'fly', time = 0
   }
   const interp = (i, u) => [L[i][0] + (R[i][0] - L[i][0]) * u, L[i][1] + (R[i][1] - L[i][1]) * u];
 
+  const cdx = customOff && Number.isFinite(customOff.dx) ? customOff.dx : 0;
+  const cdy = customOff && Number.isFinite(customOff.dy) ? customOff.dy : 0;
+  const rad = (anc.deg * Math.PI) / 180;
+  const ox = cdx * Math.cos(rad) - cdy * Math.sin(rad);
+  const oy = cdx * Math.sin(rad) + cdy * Math.cos(rad);
+
   g.save();
-  g.translate(anc.nx * iw, anc.ny * ih);
-  g.rotate((anc.deg * Math.PI) / 180);
+  g.translate((anc.nx + ox) * iw, (anc.ny + oy) * ih);
+  g.rotate(rad);
 
   // 1. 등급별 오라 글로우
   if (st.glow) {

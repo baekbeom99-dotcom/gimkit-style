@@ -108,6 +108,14 @@ test('shop capes tab shows only capes and buying/equipping persists', () => {
   assert.deepEqual(D().save.capes.owned, ['cloth']);
   assert.equal(D().save.capes.selected, 'cloth');
   assert.equal(JSON.parse(store.get(SAVE_KEY)).capes.selected, 'cloth');
+  // 장착 후 위치 조절 바(◀ ▲ ▼ ▶ ↺) 표시 및 저장/초기화 확인
+  const posBtns = dock.find('la-posbtn');
+  assert.equal(posBtns.length, 5);
+  posBtns[1].dispatch('click', {}); // ▲ 위로 (-0.02)
+  assert.equal(D().save.capeOffset.penguin.dy, -0.02);
+  assert.equal(JSON.parse(store.get(SAVE_KEY)).capeOffset.penguin.dy, -0.02);
+  posBtns[4].dispatch('click', {}); // ↺ 초기화
+  assert.equal(D().save.capeOffset.penguin, undefined);
 });
 
 test('upgrading pad power triggers flashy prep celebration', () => {

@@ -6,12 +6,14 @@ export const CAPE_IDS = ['cloth', 'silk', 'wind', 'phoenix', 'cosmic'];
 export const ITEM_IDS = CAPE_IDS;
 export const UPGRADE_MAX = { power: 10, time: 5 };
 export const EQUIP_SLOTS = 1;
+export const CAPE_OFFSET_LIMIT = 0.35;
 
 export function defaultSave() {
   return {
     v: 2, coins: 0, best: 0,
     animals: { owned: [FIRST_ANIMAL], selected: FIRST_ANIMAL },
     capes: { owned: [], selected: null },
+    capeOffset: {},
     pad: { power: 0, time: 0 },
   };
 }
@@ -19,6 +21,11 @@ export function defaultSave() {
 const nat = (n, max = 1e9) => {
   const v = Math.floor(Number(n));
   return Number.isFinite(v) && v > 0 ? Math.min(v, max) : 0;
+};
+const clampOff = (n) => {
+  const v = Number(n);
+  if (!Number.isFinite(v)) return 0;
+  return Math.round(Math.max(-CAPE_OFFSET_LIMIT, Math.min(CAPE_OFFSET_LIMIT, v)) * 1000) / 1000;
 };
 
 export function sanitizeSave(raw) {
@@ -34,6 +41,14 @@ export function sanitizeSave(raw) {
   const ownedCapes = Array.isArray(cp.owned) ? cp.owned.filter((id) => CAPE_IDS.includes(id)) : [];
   s.capes.owned = [...new Set(ownedCapes)];
   s.capes.selected = s.capes.owned.includes(cp.selected) ? cp.selected : null;
+  if (raw.capeOffset && typeof raw.capeOffset === 'object') {
+    for (const id of ANIMAL_IDS) {
+      const o = raw.capeOffset[id];
+      if (!o || typeof o !== 'object') continue;
+      const dx = clampOff(o.dx), dy = clampOff(o.dy);
+      if (dx !== 0 || dy !== 0) s.capeOffset[id] = { dx, dy };
+    }
+  }
   const p = raw.pad && typeof raw.pad === 'object' ? raw.pad : {};
   s.pad.power = Math.min(nat(p.power), UPGRADE_MAX.power);
   s.pad.time = Math.min(nat(p.time), UPGRADE_MAX.time);

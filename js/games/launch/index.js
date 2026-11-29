@@ -2,6 +2,7 @@
 // 로직은 logic.js(순수) / 저장은 save.js / 그리기는 render.js. 이 파일은 단계 전환, dock(DOM), 퀴즈 연결만 한다.
 import {
   ANIMALS, CAPES, buyAnimal, selectAnimal, buyCape, selectCape, buyUpgrade, upgradeCost, chargeSeconds,
+  getCapeOffset, nudgeCapeOffset, resetCapeOffset,
   createCharge, mashMult, MASH_PREP_SEC, MASH_SEC, thrustCount, createFlight, coinsFor,
 } from './logic.js';
 import { loadSave, writeSave, ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX } from './save.js';
@@ -81,12 +82,62 @@ export default {
       return dockEl;
     }
 
-    // ---- 상점
+    // ---- 상점 & 망토 위치 직접 조절(드래그 + 미세조정 버튼)
     function say(t) { flash = t; }
     const equipText = () => {
       const cp = save.capes && save.capes.selected && CAPES[save.capes.selected];
       return cp ? `장착: ${cp.emoji} ${cp.name} (${cp.desc})` : '망토를 사서 글라이딩을 강화해요';
     };
+    const posText = () => {
+      const o = getCapeOffset(save, save.animals.selected);
+      const sx = Math.round(o.dx * 100), sy = Math.round(o.dy * 100);
+      return `X${sx >= 0 ? '+' : ''}${sx} · Y${sy >= 0 ? '+' : ''}${sy}`;
+    };
+    const refreshPosVal = () => {
+      if (dockEl && dockEl.posVal) dockEl.posVal.textContent = posText();
+    };
+    const syncCanvasCursor = () => {
+      const cv = g && g.canvas;
+      if (!cv || !cv.style) return;
+      cv.style.cursor = (phase === 'shop' && save.capes && save.capes.selected) ? (drag ? 'grabbing' : 'grab') : '';
+    };
+    let drag = null;
+    const canvasEl = g && g.canvas && typeof g.canvas.addEventListener === 'function' ? g.canvas : null;
+    const onCanvasDown = (ev) => {
+      if (destroyed || phase !== 'shop' || !(save.capes && save.capes.selected)) return;
+      if (ev.preventDefault) ev.preventDefault();
+      drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };
+      if (canvasEl.setPointerCapture && ev.pointerId != null) {
+        try { canvasEl.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
+      }
+      syncCanvasCursor();
+    };
+    const onCanvasMove = (ev) => {
+      if (!drag || destroyed || phase !== 'shop') return;
+      if (drag.id != null && ev.pointerId != null && ev.pointerId !== drag.id) return;
+      const rect = canvasEl.getBoundingClientRect ? canvasEl.getBoundingClientRect() : { height: 320 };
+      const unit = Math.max(70, (rect.height || 320) * 0.36);
+      const ddx = (ev.clientX - drag.x) / unit;
+      const ddy = (ev.clientY - drag.y) / unit;
+      drag.x = ev.clientX;
+      drag.y = ev.clientY;
+      nudgeCapeOffset(save, save.animals.selected, ddx, ddy);
+      refreshPosVal();
+    };
+    const onCanvasUp = (ev) => {
+      if (!drag) return;
+      if (drag.id != null && ev && ev.pointerId != null && ev.pointerId !== drag.id) return;
+      drag = null;
+      persist();
+      syncCanvasCursor();
+    };
+    if (canvasEl) {
+      canvasEl.addEventListener('pointerdown', onCanvasDown);
+      canvasEl.addEventListener('pointermove', onCanvasMove);
+      canvasEl.addEventListener('pointerup', onCanvasUp);
+      canvasEl.addEventListener('pointercancel', onCanvasUp);
+    }
+
     function buildShop() {
       const root = mountDock('la-shop');
       if (!root) return;
@@ -102,12 +153,41 @@ export default {
       if (tab === 'animals') ANIMAL_IDS.forEach((id) => cards.appendChild(animalCard(id)));
       else if (tab === 'upgrades') ['power', 'time'].forEach((k) => cards.appendChild(upgradeCard(k)));
       else CAPE_IDS.forEach((id) => cards.appendChild(capeCard(id)));
+      root.append(top, cards);
+      if (tab === 'capes' && save.capes && save.capes.selected) {
+        const bar = el('div', 'la-posbar');
+        const step = (dx, dy) => () => {
+          nudgeCapeOffset(save, save.animals.selected, dx, dy);
+          persist();
+          sfx('step');
+          refreshPosVal();
+        };
+        const reset = () => {
+          resetCapeOffset(save, save.animals.selected);
+          persist();
+          sfx('step');
+          refreshPosVal();
+        };
+        const val = el('span', 'la-posval', posText());
+        dockEl.posVal = val;
+        bar.append(
+          el('span', 'la-poslbl', '✋ 위치'),
+          btn('la-posbtn', '◀', step(-0.02, 0), '망토 왼쪽으로'),
+          btn('la-posbtn', '▲', step(0, -0.02), '망토 위로'),
+          btn('la-posbtn', '▼', step(0, 0.02), '망토 아래로'),
+          btn('la-posbtn', '▶', step(0.02, 0), '망토 오른쪽으로'),
+          btn('la-posbtn reset', '↺', reset, '망토 위치 초기화'),
+          val,
+        );
+        root.appendChild(bar);
+      }
       const bottom = el('div', 'la-bottom');
       const msg = el('div', 'la-msg', flash || equipText());
       const go = btn('la-go', '🚀 충전 시작!', startCharge, '충전 시작');
       const quit = btn('la-quit', '끝내기', finish, '끝내기');
       bottom.append(quit, msg, go);
-      root.append(top, cards, bottom);
+      root.appendChild(bottom);
+      syncCanvasCursor();
     }
     function card(cls, icon, title, sub, price, can, onClick) {
       const c = btn('la-card ' + cls + (can ? ' can' : ''), '', onClick);
@@ -172,9 +252,11 @@ export default {
     // ---- 충전
     function startCharge() {
       if (destroyed || phase !== 'shop') return;
+      drag = null;
       charge = createCharge({ save });
       persist();
       phase = 'charge';
+      syncCanvasCursor();
       const root = mountDock('la-charge');
       if (root) {
         const info = el('div', 'la-info');
@@ -397,6 +479,14 @@ export default {
       resize() { if (!destroyed) applyDockHeight(false); },
       destroy() {
         destroyed = true;
+        drag = null;
+        if (canvasEl) {
+          canvasEl.removeEventListener('pointerdown', onCanvasDown);
+          canvasEl.removeEventListener('pointermove', onCanvasMove);
+          canvasEl.removeEventListener('pointerup', onCanvasUp);
+          canvasEl.removeEventListener('pointercancel', onCanvasUp);
+          if (canvasEl.style) canvasEl.style.cursor = '';
+        }
         if (panel) panel.destroy();
         panel = null;
         if (ctx.dock && ctx.dock.replaceChildren) ctx.dock.replaceChildren();
