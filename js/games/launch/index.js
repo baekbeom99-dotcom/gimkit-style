@@ -1,15 +1,14 @@
-// 동물 발사: 충전(문제 풀이) -> 연타 -> 자동 비행(아이템으로 개입) -> 코인으로 성장. 진행은 이 기기에만 저장.
+// 애니멀X (동물 발사): 충전(문제 풀이) -> 연타 -> 슈퍼맨 비행(구간별 환경·망토 글라이딩·공중 재추진) -> 코인으로 성장.
 // 로직은 logic.js(순수) / 저장은 save.js / 그리기는 render.js. 이 파일은 단계 전환, dock(DOM), 퀴즈 연결만 한다.
 import {
-  ANIMALS, ITEMS, buyAnimal, selectAnimal, buyUpgrade, buyItem, toggleEquip, upgradeCost, chargeSeconds,
+  ANIMALS, CAPES, buyAnimal, selectAnimal, buyCape, selectCape, buyUpgrade, upgradeCost, chargeSeconds,
   createCharge, mashMult, MASH_SEC, thrustCount, createFlight, coinsFor,
 } from './logic.js';
-import { loadSave, writeSave, ANIMAL_IDS, ITEM_IDS, UPGRADE_MAX } from './save.js';
-import { createFx, fxEvents, fxUpdate, fxPowerUp, powerLevel, POWER_STEP, drawLaunch } from './render.js';
+import { loadSave, writeSave, ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX } from './save.js';
+import { createFx, fxEvents, fxUpdate, fxPowerUp, powerLevel, POWER_STEP, drawLaunch, zoneAt } from './render.js';
 import { mountQuizPanel } from '../../ui/quiz-panel.js';
 
 const MASH_HOLD = 0.8;
-// 단계별 dock 높이: 상점은 카드가 필요해 크고, 충전/비행은 위 게임 화면을 최대한 넓게 쓰도록 작게
 const DOCK = { shop: [0.4, 240, 380], charge: [0.25, 176, 250], mash: [0.2, 128, 190], fly: [0.18, 110, 170], result: [0.24, 150, 230] };
 
 export function dockHeightFor(viewportH, scale = 1, kind = 'shop') {
@@ -35,7 +34,7 @@ function btn(cls, text, onClick, label) {
 
 export default {
   id: 'launch',
-  title: '동물 발사',
+  title: '애니멀X',
   icon: '🚀',
   controls: 'none',
   fullscreen: false,
@@ -83,15 +82,18 @@ export default {
     }
 
     // ---- 상점
-    const itemCount = (id) => save.items[id] || 0;
     function say(t) { flash = t; }
+    const equipText = () => {
+      const cp = save.capes && save.capes.selected && CAPES[save.capes.selected];
+      return cp ? `장착: ${cp.emoji} ${cp.name} (${cp.desc})` : '망토를 사서 글라이딩을 강화해요';
+    };
     function buildShop() {
       const root = mountDock('la-shop');
       if (!root) return;
       const top = el('div', 'la-top');
       top.append(el('div', 'la-coins', `🪙 ${save.coins}`));
       const tabs = el('div', 'la-tabs');
-      [['animals', '🐾 동물'], ['upgrades', '⚙ 강화'], ['items', '🎒 아이템']].forEach(([id, label]) => {
+      [['animals', '🐾 동물'], ['upgrades', '⚙ 발사대'], ['capes', '🦸 망토']].forEach(([id, label]) => {
         const b = btn('la-tab' + (tab === id ? ' on' : ''), label, () => { tab = id; flash = ''; buildShop(); });
         tabs.appendChild(b);
       });
@@ -99,7 +101,7 @@ export default {
       const cards = el('div', 'la-cards');
       if (tab === 'animals') ANIMAL_IDS.forEach((id) => cards.appendChild(animalCard(id)));
       else if (tab === 'upgrades') ['power', 'time'].forEach((k) => cards.appendChild(upgradeCard(k)));
-      else ITEM_IDS.forEach((id) => cards.appendChild(itemCard(id)));
+      else CAPE_IDS.forEach((id) => cards.appendChild(capeCard(id)));
       const bottom = el('div', 'la-bottom');
       const msg = el('div', 'la-msg', flash || equipText());
       const go = btn('la-go', '🚀 충전 시작!', startCharge, '충전 시작');
@@ -107,7 +109,6 @@ export default {
       bottom.append(quit, msg, go);
       root.append(top, cards, bottom);
     }
-    const equipText = () => (save.equipped.length ? `장착: ${save.equipped.map((id) => ITEMS[id].emoji).join(' ')}` : '아이템을 사서 장착해요');
     function card(cls, emoji, title, sub, price, can, onClick) {
       const c = btn('la-card ' + cls + (can ? ' can' : ''), '', onClick);
       c.append(el('div', 'la-emo', emoji), el('div', 'la-ct', title), el('div', 'la-cs', sub), el('div', 'la-cp', price));
@@ -123,29 +124,40 @@ export default {
     }
     function upgradeCard(kind) {
       const lv = save.pad[kind], max = UPGRADE_MAX[kind], full = lv >= max, cost = upgradeCost(kind, lv);
-      const title = kind === 'power' ? '발사대 파워' : '충전 시간';
-      const sub = kind === 'power' ? `Lv.${lv} · +${lv * 8}%` : `Lv.${lv} · ${chargeSeconds(save)}초`;
-      return card(full ? 'owned' : '', kind === 'power' ? '💥' : '⏱', title, sub, full ? 'MAX' : `🪙${cost}`, !full && save.coins >= cost, () => {
-        if (buyUpgrade(save, kind)) { sfx('correct'); say(`${title} 레벨 업!`); } else { sfx('wrong'); say(full ? '최고 레벨이에요' : '코인이 부족해요'); }
+      const title = kind === 'power' ? '초기 발사강도' : '충전 시간';
+      const sub = kind === 'power' ? `Lv.${lv} · +${lv * 10}%` : `Lv.${lv} · ${chargeSeconds(save)}초`;
+      return card(full ? 'owned' : '', kind === 'power' ? '🚀' : '⏱', title, sub, full ? 'MAX' : `🪙${cost}`, !full && save.coins >= cost, () => {
+        if (buyUpgrade(save, kind)) {
+          sfx('clear');
+          say(`${title} Lv.${save.pad[kind]}!`);
+          if (kind === 'power') fxPowerUp(fx, save.pad.power, `🚀 발사대 Lv.${save.pad.power}!`);
+        } else {
+          sfx('wrong');
+          say(full ? '최고 레벨이에요' : '코인이 부족해요');
+        }
         persist(); setScore(); buildShop();
       });
     }
-    function itemCard(id) {
-      const it = ITEMS[id], n = itemCount(id), eq = save.equipped.includes(id);
-      const sub = `${it.desc}${it.kind === 'fly' ? ' (비행 중)' : ''}`;
-      const c = card(eq ? 'sel' : '', it.emoji, `${it.name} ×${n}`, sub, `🪙${it.cost}`, save.coins >= it.cost, () => {
-        if (buyItem(save, id)) { sfx('correct'); say(`${it.name} 구매!`); } else { sfx('wrong'); say(save.coins < it.cost ? '코인이 부족해요' : '더 살 수 없어요'); }
+    function capeCard(id) {
+      const cp = CAPES[id];
+      const owned = save.capes && save.capes.owned.includes(id);
+      const sel = save.capes && save.capes.selected === id;
+      const price = sel ? '장착됨' : owned ? '장착' : `🪙${cp.cost}`;
+      return card(sel ? 'sel' : owned ? 'owned' : '', cp.emoji, cp.name, cp.desc, price, owned || save.coins >= cp.cost, () => {
+        if (owned) {
+          selectCape(save, id);
+          sfx('step');
+          say(save.capes.selected === id ? `${cp.name} 장착!` : `${cp.name} 해제`);
+        } else if (buyCape(save, id)) {
+          sfx('clear');
+          say(`${cp.name} 획득·장착!`);
+          fxPowerUp(fx, CAPE_IDS.indexOf(id) + 2, `${cp.emoji} ${cp.name}!`);
+        } else {
+          sfx('wrong');
+          say('코인이 부족해요');
+        }
         persist(); setScore(); buildShop();
       });
-      if (n > 0) {
-        const e = btn('la-eq' + (eq ? ' on' : ''), eq ? '장착됨' : '장착', (ev) => {
-          if (ev && ev.stopPropagation) ev.stopPropagation();
-          if (toggleEquip(save, id)) sfx('step'); else { sfx('wrong'); say('장착은 2개까지예요'); }
-          persist(); buildShop();
-        });
-        c.appendChild(e);
-      }
-      return c;
     }
 
     // ---- 충전
@@ -177,7 +189,7 @@ export default {
       if (!dockEl || !dockEl.info || !charge) return;
       const i = dockEl.info;
       const lv = powerLevel(charge);
-      i.textContent = `맞힌 문제 ${charge.correct}개 · 🔥 ${charge.combo}연속${lv ? ` · 🔥추진 ×${lv}` : ''}${charge.shield ? ' · 🛡' : ''}`;
+      i.textContent = `맞힌 문제 ${charge.correct}개 · 🔥 ${charge.combo}연속${lv ? ` · 🔥재추진 ×${lv}` : ''}`;
     }
     function toMash() {
       phase = 'mash';
@@ -186,7 +198,6 @@ export default {
       if (root) {
         root.append(el('div', 'la-aimtip', `${MASH_SEC}초 동안 마구 눌러요! 많이 누를수록 빨리 날아가요`));
         const b = btn('la-mashbtn', '👆 연타!', () => {}, '연타');
-        // click보다 빠른 pointerdown으로 센다(빠른 연타에서 누락 방지)
         b.addEventListener('pointerdown', (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); tapMash(); });
         b.addEventListener('keydown', (ev) => { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); tapMash(); } });
         dockEl.mashBtn = b;
@@ -211,28 +222,34 @@ export default {
     // ---- 비행
     function startFlight() {
       phase = 'flight';
-      flight = createFlight({ power: charge.power, mult: mash.mult, thrusts: thrustCount(charge.correct), animal: save.animals.selected, padLv: save.pad.power, rng: ctx.rng });
+      const capeId = save.capes && save.capes.selected;
+      flight = createFlight({
+        power: charge.power,
+        mult: mash.mult,
+        thrusts: thrustCount(charge.correct),
+        animal: save.animals.selected,
+        padLv: save.pad.power,
+        cape: capeId,
+        rng: ctx.rng,
+      });
       fx.trail.length = 0;
+      fx.booms.length = 0;
       sfx('jump');
       const root = mountDock('la-fly');
       if (!root) return;
       const row = el('div', 'la-flyrow');
-      const flyItems = save.equipped.filter((id) => ITEMS[id] && ITEMS[id].kind === 'fly' && itemCount(id) > 0);
-      if (!flyItems.length) row.appendChild(el('div', 'la-tip', '날아가는 모습을 구경해요! 🎬'));
-      flyItems.forEach((id) => {
-        const b = btn('la-fbtn', `${ITEMS[id].emoji} ${ITEMS[id].name}  ×${itemCount(id)}`, () => useFlyItem(id, b), ITEMS[id].name);
-        row.appendChild(b);
-      });
+      const tip = el('div', 'la-tip', '');
+      dockEl.flyTip = tip;
+      row.appendChild(tip);
       root.appendChild(row);
+      refreshFlyBar();
     }
-    function useFlyItem(id, b) {
-      if (!flight || phase !== 'flight' || destroyed) return;
-      if (!flight.useItem(id)) { sfx('wrong'); return; }
-      save.items[id] = Math.max(0, itemCount(id) - 1);
-      if (!save.items[id]) { delete save.items[id]; save.equipped = save.equipped.filter((x) => x !== id); }
-      persist();
-      if (b) { b.disabled = true; b.classList.add('used'); }
-      sfx('magic');
+    function refreshFlyBar() {
+      if (!dockEl || !dockEl.flyTip || !flight) return;
+      const cp = flight.cape && CAPES[flight.cape];
+      const z = zoneAt(flight.x);
+      const thr = flight.thrustsLeft + (flight.burn > 0 ? 1 : 0);
+      dockEl.flyTip.textContent = `${z.icon} ${z.name} · ${cp ? `${cp.emoji} ${cp.name} 글라이딩` : '맨몸 비행'}${thr > 0 ? ` · 🔥재추진 ×${thr}` : ''}`;
     }
     function onLanded() {
       phase = 'landed';
@@ -250,8 +267,8 @@ export default {
         const card1 = el('div', 'la-rcard');
         card1.append(
           el('div', 'la-rtitle', `${d}m 비행!`),
-          el('div', 'la-rline', `🪙 +${gain}${flight.bonusCoins ? ` (🎁 ${flight.bonusCoins} 포함)` : ''}`),
-          el('div', 'la-rline', `정답 ${charge ? charge.correct : 0}개 · 연타 ${result.taps}번 · 🔥추진 ${result.thrusts}회${record ? ' · 🏆 신기록!' : ''}`),
+          el('div', 'la-rline', `🪙 +${gain}${flight.bonusCoins ? ` (🪙 보너스 +${flight.bonusCoins})` : ''}`),
+          el('div', 'la-rline', `정답 ${charge ? charge.correct : 0}개 · 연타 ${result.taps}번 · 🔥재추진 ${result.thrusts}회${record ? ' · 🏆 신기록!' : ''}`),
         );
         const row = el('div', 'la-rbtns');
         row.append(btn('la-quit', '끝내기', finish, '끝내기'), btn('la-go', '🔁 다시 도전', toShop, '다시 도전'));
@@ -262,7 +279,7 @@ export default {
     function toShop() {
       if (destroyed || phase !== 'landed') return;
       phase = 'shop'; flight = null; result = null; charge = null; mash = null; flash = '';
-      fx.trail.length = 0;
+      fx.trail.length = 0; fx.booms.length = 0;
       setScore();
       buildShop();
     }
@@ -304,7 +321,15 @@ export default {
             flight.update(dt);
             view.flight = flight;
             const evs = flight.drainEvents();
-            if (evs.length) { fxEvents(fx, evs, view); for (const e of evs) { if (e.type === 'ring' || e.type === 'box') sfx('correct'); else if (e.type === 'hit') sfx('hit'); } }
+            if (evs.length) {
+              fxEvents(fx, evs, view);
+              for (const e of evs) {
+                if (e.type === 'ring' || e.type === 'box') sfx('correct');
+                else if (e.type === 'thrust') sfx('magic');
+                else if (e.type === 'hit') sfx('hit');
+              }
+            }
+            refreshFlyBar();
             if (flight.landed) onLanded();
           }
         }

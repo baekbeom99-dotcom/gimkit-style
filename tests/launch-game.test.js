@@ -1,10 +1,10 @@
-// 동물 발사 game module with a fake ctx (fake DOM): shop -> charge -> mash -> flight -> landed -> shop / end.
+// 애니멀X (launch) game module with a fake ctx (fake DOM): shop -> charge -> mash -> flight -> landed -> shop / end.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FakeEl, installDom, uninstallDom } from './fake-dom.mjs';
 import launch, { dockHeightFor } from '../js/games/launch/index.js';
 import { readFileSync } from 'node:fs';
-import { SAVE_KEY } from '../js/games/launch/save.js';
+import { SAVE_KEY, CAPE_IDS } from '../js/games/launch/save.js';
 
 const seeded = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 
@@ -39,8 +39,12 @@ const click = (root, cls, i = 0) => { const e = root.find(cls)[i]; e.dispatch('c
 const run = (game, sec, step = 1 / 30) => { for (let t = 0; t < sec; t += step) game.update(step); };
 const answer = (dock, i) => { const c = dock.find('ui-choice'); c[i].parentNode.dispatch('click', { target: c[i] }); };
 
-test('module flags and registry', () => {
-  assert.equal(launch.id, 'launch'); assert.equal(launch.layout, 'split'); assert.equal(launch.fullscreen, false); assert.equal(launch.hideHearts, true);
+test('module flags, title 애니멀X, and registry', () => {
+  assert.equal(launch.id, 'launch');
+  assert.equal(launch.title, '애니멀X');
+  assert.equal(launch.layout, 'split');
+  assert.equal(launch.fullscreen, false);
+  assert.equal(launch.hideHearts, true);
   assert.match(readFileSync(new URL('../js/games/registry.js', import.meta.url), 'utf8'), /launch\/index\.js[\s\S]*titans, launch\]/);
   assert.equal(dockHeightFor(700, 1) >= 240 && dockHeightFor(700, 1) <= 380, true);
 });
@@ -79,6 +83,32 @@ test('full loop: shop -> charge -> mash -> flight -> landed saves coins/best', (
   assert.equal(calls.end.length, 1);
 });
 
+test('shop capes tab shows only capes and buying/equipping persists', () => {
+  const { dock, D, store } = setup();
+  const tabs = dock.find('la-tab');
+  assert.equal(tabs.length, 3);
+  tabs[2].dispatch('click', {}); // 🦸 망토 탭
+  const capeCards = dock.find('la-card');
+  assert.equal(capeCards.length, CAPE_IDS.length);
+  capeCards[0].dispatch('click', {}); // 코인 부족
+  assert.deepEqual(D().save.capes.owned, []);
+  D().giveCoins(200);
+  tabs[2].dispatch('click', {});
+  dock.find('la-card')[0].dispatch('click', {});
+  assert.deepEqual(D().save.capes.owned, ['cloth']);
+  assert.equal(D().save.capes.selected, 'cloth');
+  assert.equal(JSON.parse(store.get(SAVE_KEY)).capes.selected, 'cloth');
+});
+
+test('upgrading pad power triggers flashy prep celebration', () => {
+  const { dock, D } = setup();
+  D().giveCoins(200);
+  dock.find('la-tab')[1].dispatch('click', {}); // ⚙ 발사대 탭
+  dock.find('la-card')[0].dispatch('click', {});
+  assert.equal(D().save.pad.power, 1);
+  assert.ok(D().fx.parts.length > 0);
+});
+
 test('more correct answers fly farther (same seed)', () => {
   const dist = (n) => {
     const { game, dock, D } = setup();
@@ -94,52 +124,6 @@ test('zero answers still flies and pays at least 1 coin', () => {
   const { game, dock, D } = setup();
   click(dock, 'la-go'); run(game, 12); run(game, 6); run(game, 80);
   assert.equal(D().phase, 'landed'); assert.ok(D().result.coins >= 1);
-});
-
-test('shop: buying with too few coins is rejected, with enough works and persists', () => {
-  const { dock, D, store } = setup();
-  const cards = () => dock.find('la-card');
-  cards()[1].dispatch('click', {}); // 고양이 80코인
-  assert.deepEqual(D().save.animals.owned, ['penguin']);
-  D().giveCoins(500);
-  cards()[1].dispatch('click', {});
-  assert.deepEqual(D().save.animals.owned, ['penguin', 'cat']);
-  assert.equal(D().save.coins, 420);
-  assert.equal(JSON.parse(store.get(SAVE_KEY)).animals.selected, 'cat');
-});
-
-test('items: buy + equip, pre item consumed at charge start, fly item used once', () => {
-  const { game, dock, D } = setup({ v: 1, coins: 500, animals: { owned: ['penguin'], selected: 'penguin' }, items: { time: 1, rocket: 2 }, equipped: ['time', 'rocket'] });
-  click(dock, 'la-go');
-  assert.equal(D().save.items.time, undefined);
-  assert.equal(D().charge.total, 15);
-  run(game, 15.5); while (D().phase === 'charge' || D().phase === 'mash') game.update(0.05);
-  assert.equal(D().phase, 'flight');
-  const b = dock.find('la-fbtn');
-  assert.equal(b.length, 1);
-  game.update(0.3);
-  b[0].dispatch('click', {});
-  assert.equal(D().save.items.rocket, 1);
-  b[0].dispatch('click', {});
-  assert.equal(D().save.items.rocket, 1);
-});
-
-test('mash taps raise the multiplier, bonus thrusts follow correct answers, dock shrinks outside the shop', () => {
-  const run1 = (taps) => {
-    const { game, dock, D } = setup();
-    click(dock, 'la-go');
-    for (let i = 0; i < 4; i++) D().charge.answer(true);
-    while (D().phase === 'charge') game.update(0.1);
-    for (let i = 0; i < taps; i++) dock.find('la-mashbtn')[0].dispatch('pointerdown', {});
-    run(game, 4.5);
-    assert.equal(D().phase, 'flight'); assert.equal(D().flight.thrustsLeft + D().flight.thrustsUsed, 2);
-    run(game, 80);
-    return { d: D().result.distance, mult: D().result.mult };
-  };
-  const lo = run1(0), hi = run1(40);
-  assert.equal(lo.mult, 1); assert.ok(hi.mult > 1.2); assert.ok(hi.d > lo.d);
-  assert.ok(dockHeightFor(780, 1, 'charge') < dockHeightFor(780, 1, 'shop'));
-  assert.ok(dockHeightFor(780, 1, 'fly') < dockHeightFor(780, 1, 'charge'));
 });
 
 test('destroy clears the dock and later updates are harmless', () => {

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사부작스쿨 — 애니멀X 시각·AI 스프라이트 미리보기</title>
+<style>
+  :root {
+    --bg: #130d2e;
+    --surface: #211850;
+    --border: rgba(255,255,255,0.14);
+    --text: #f5f3ff;
+    --muted: #c2b9ea;
+    --accent: #ffd23f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    padding: 20px 16px 36px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  h1 { margin: 0; font-size: 24px; font-weight: 900; color: var(--accent); }
+  .sub { margin: 0; font-size: 14px; color: var(--muted); }
+  .hero-ai {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hero-ai img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    background: radial-gradient(circle, rgba(124,240,255,0.22), rgba(15,10,40,0.65));
+    border-radius: 14px;
+    padding: 8px;
+  }
+  .hero-ai h2 { margin: 0 0 6px; font-size: 17px; color: var(--accent); }
+  .hero-ai p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card h2 { margin: 0; font-size: 15px; font-weight: 800; }
+  canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 360 / 320;
+    border-radius: 10px;
+    display: block;
+    background: #0b0620;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>애니멀X — 환경·발사대·AI 비행 스프라이트 미리보기</h1>
+    <p class="sub">설원·사막·초원·정글 + 강화 발사대 + AI 슈퍼맨 펭귄(테스트용 1종) + 망토 + 코인</p>
+  </header>
+  <section class="hero-ai">
+    <img src="./assets/launch/penguin-fly.png" alt="테스트용 AI 펭귄 슈퍼맨 비행 스프라이트">
+    <div>
+      <h2>테스트용 AI 스프라이트: 펭귄 (뒷모습 슈퍼맨 비행 자세)</h2>
+      <p>투명 배경 RGBA (`240×256`)로 배경 제거 후 적용했습니다.<br>장착한 망토 등급(무명·비단·바람·불꽃·전설)은 이 위로 동적으로 펄럭이게 합성됩니다.</p>
+    </div>
+  </section>
+  <div class="grid">
+    <section class="card"><h2>❄ 설원 · Lv.0 vs Lv.10 발사대 (준비)</h2><canvas id="c0" width="360" height="320"></canvas></section>
+    <section class="card"><h2>🏜 사막 · AI 펭귄 + 불꽃 망토 + 코인</h2><canvas id="c1" width="360" height="320"></canvas></section>
+    <section class="card"><h2>🌿 초원 · 공중 재추진 회전 + 속도선</h2><canvas id="c2" width="360" height="320"></canvas></section>
+    <section class="card"><h2>🌴 정글 · 전설 망토 + 거대 야자수 가로수</h2><canvas id="c3" width="360" height="320"></canvas></section>
+  </div>
+</div>
+<script type="module">
+import { createFlight, createCharge } from './js/games/launch/logic.js';
+import { createFx, fxEvents, fxUpdate, drawLaunch } from './js/games/launch/render.js';
+import { defaultSave } from './js/games/launch/save.js';
+
+const seeded = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+
+function makePrep() {
+  const save = defaultSave();
+  save.pad.power = 10;
+  save.capes = { owned: ['cosmic'], selected: 'cosmic' };
+  const fx = createFx(seeded(1));
+  return { view: { phase: 'shop', save }, fx, mode: 'prep' };
+}
+
+function makeZoneScene(startX, capeId, burnMode) {
+  const save = defaultSave();
+  save.capes = { owned: [capeId], selected: capeId };
+  const f = createFlight({ power: 10, thrusts: 4, animal: 'penguin', padLv: 10, cape: capeId, rng: seeded(5 + Math.round(startX)) });
+  f.x = startX;
+  f.y = 4.2;
+  f.vx = 42;
+  f.vy = 1.2;
+  f.objects = [
+    { kind: 'ring', x: startX + 20, y: 4.5, r: 2.4, used: false },
+    { kind: 'box', x: startX + 34, y: 4.2, r: 1.8, used: false },
+    { kind: 'box', x: startX + 52, y: 5.0, r: 1.8, used: false },
+  ];
+  const fx = createFx(seeded(7));
+  if (burnMode) { f.burn = 0.4; f.spin = 0.35; }
+  return { view: { phase: 'flight', save, flight: f }, fx, mode: 'fly', baseX: startX };
+}
+
+const cards = [
+  { el: document.getElementById('c0'), ...makePrep() },
+  { el: document.getElementById('c1'), ...makeZoneScene(290, 'phoenix', false) },
+  { el: document.getElementById('c2'), ...makeZoneScene(610, 'wind', true) },
+  { el: document.getElementById('c3'), ...makeZoneScene(950, 'cosmic', false) },
+];
+
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  const t = now / 1000;
+  for (const c of cards) {
+    if (c.mode === 'fly') {
+      const f = c.view.flight;
+      f.x += f.vx * dt;
+      if (f.x > c.baseX + 80) f.x = c.baseX;
+      f.y = 4.0 + Math.sin(t * 2) * 0.8;
+      for (const o of f.objects) o.x = f.x + 18 + (o.r === 2.4 ? 4 : 18);
+      if (c.baseX === 610) { f.burn = 0.4; f.spin = (t * 2.1) % 1; }
+    }
+    fxUpdate(c.fx, dt, c.view);
+    drawLaunch(c.el.getContext('2d'), 360, 320, c.view, c.fx, t);
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

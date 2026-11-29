@@ -15,24 +15,26 @@ test('writeSave never throws and reports failure', () => {
   assert.equal(writeSave(defaultSave(), { setItem() { throw new Error('full'); } }), false);
 });
 
-test('round trip keeps data', () => {
+test('round trip keeps data including selected cape', () => {
   const s = defaultSave();
   s.coins = 123; s.best = 456; s.animals.owned.push('cat'); s.animals.selected = 'cat';
-  s.pad.power = 3; s.items = { time: 2, jump: 1 }; s.equipped = ['time', 'jump'];
+  s.capes.owned.push('silk'); s.capes.selected = 'silk';
+  s.pad.power = 3; s.pad.time = 2;
   const st = mem();
   assert.equal(writeSave(s, st), true);
   assert.deepEqual(loadSave(st), s);
 });
 
-test('sanitize clamps garbage', () => {
+test('sanitize clamps garbage and ignores legacy items cleanly', () => {
   const s = sanitizeSave({
     coins: -5, best: 'abc', animals: { owned: ['dragon', 'ghost'], selected: 'cat' },
-    pad: { power: 99, time: -1 }, items: { time: 1000, nope: 3, jump: 'x' }, equipped: ['time', 'time', 'jump', 'rocket'],
+    capes: { owned: ['silk', 'fake', 'silk'], selected: 'phoenix' },
+    pad: { power: 99, time: -1 }, items: { time: 5 }, equipped: ['time'],
   });
   assert.equal(s.coins, 0); assert.equal(s.best, 0);
   assert.deepEqual(s.animals.owned, ['penguin', 'dragon']);
   assert.equal(s.animals.selected, 'penguin');
+  assert.deepEqual(s.capes.owned, ['silk']);
+  assert.equal(s.capes.selected, null);
   assert.equal(s.pad.power, 10); assert.equal(s.pad.time, 0);
-  assert.deepEqual(s.items, { time: 99 });
-  assert.deepEqual(s.equipped, ['time', 'jump']);
 });

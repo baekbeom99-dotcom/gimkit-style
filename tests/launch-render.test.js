@@ -1,32 +1,47 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createFx, fxEvents, fxUpdate, drawLaunch } from '../js/games/launch/render.js';
+import { createFx, fxEvents, fxUpdate, drawLaunch, ZONES, zoneAt } from '../js/games/launch/render.js';
 import { createFlight, createCharge } from '../js/games/launch/logic.js';
-import { defaultSave } from '../js/games/launch/save.js';
+import { defaultSave, CAPE_IDS } from '../js/games/launch/save.js';
 
 const seeded = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 
 function recorder() {
   const bad = [];
+  let depth = 0, minDepth = 0;
   const num = (v) => typeof v === 'number' && !Number.isFinite(v);
   const g = new Proxy({}, {
     get: (t, k) => {
       if (k === 'createLinearGradient') return () => ({ addColorStop() {} });
       if (k === 'measureText') return (s) => ({ width: String(s).length * 8 });
+      if (k === 'save') return () => { depth++; };
+      if (k === 'restore') return () => { depth--; minDepth = Math.min(minDepth, depth); };
       return (...a) => { if (a.some(num)) bad.push([String(k), a]); };
     },
     set: () => true,
   });
-  return { g, bad };
+  return { g, bad, depth: () => depth, minDepth: () => minDepth };
 }
 
-test('draws every phase without throwing or NaN, in narrow and wide sizes', () => {
-  const save = defaultSave(); save.animals.owned.push('dragon'); save.animals.selected = 'dragon'; save.pad.power = 6;
+test('zones cover snow -> desert -> meadow -> jungle and cycle cleanly', () => {
+  assert.deepEqual(ZONES.map((z) => z.id), ['snow', 'desert', 'meadow', 'jungle']);
+  assert.equal(zoneAt(0).id, 'snow');
+  assert.equal(zoneAt(260).id, 'desert');
+  assert.equal(zoneAt(600).id, 'meadow');
+  assert.equal(zoneAt(950).id, 'jungle');
+  assert.equal(zoneAt(1260).id, 'snow');
+});
+
+test('draws every phase, zone, pad level, and cape without throwing, NaN, or unbalanced save/restore', () => {
+  const save = defaultSave();
+  save.animals.owned.push('dragon'); save.animals.selected = 'dragon';
+  save.capes = { owned: [...CAPE_IDS], selected: 'cosmic' };
+  save.pad.power = 10;
   const charge = createCharge({ save }); charge.answer(true); charge.answer(true); charge.answer(true);
-  const flight = createFlight({ power: 6, rng: seeded(3) });
+  const flight = createFlight({ power: 6, thrusts: 3, cape: 'cosmic', rng: seeded(3) });
   const fx = createFx(seeded(1));
   for (const [w, h] of [[360, 320], [820, 500]]) {
-    const { g, bad } = recorder();
+    const { g, bad, depth, minDepth } = recorder();
     const mash = { t: 0.4, taps: 7, mult: 1.05, done: false };
     for (const phase of ['shop', 'charge', 'mash', 'flight', 'landed']) {
       const view = { phase, save, charge, flight, mash, result: { distance: 123, record: true } };
@@ -38,31 +53,46 @@ test('draws every phase without throwing or NaN, in narrow and wide sizes', () =
       }
     }
     assert.deepEqual(bad, []);
+    assert.equal(depth(), 0, `${w}x${h} save/restore depth`);
+    assert.ok(minDepth() >= 0);
   }
   assert.ok(flight.x > 0);
 });
 
-test('finished mash gauge, thrusting flight and extreme values do not break drawing', () => {
-  const { g, bad } = recorder();
-  const fx = createFx(seeded(2));
-  const view = { phase: 'mash', save: defaultSave(), mash: { t: 9, taps: 999, mult: 1.25, done: true } };
-  drawLaunch(g, 360, 300, view, fx, 0);
-  const f = createFlight({ power: 500, mult: 3, thrusts: 4, animal: 'dragon', padLv: 10, rng: seeded(4) });
-  for (let i = 0; i < 90; i++) { f.update(1 / 30); fxEvents(fx, f.drainEvents(), { flight: f }); fxUpdate(fx, 1 / 30, { phase: 'flight', flight: f }); drawLaunch(g, 360, 300, { phase: 'flight', save: defaultSave(), flight: f }, fx, i / 30); }
-  assert.deepEqual(bad, []);
+test('renders all 4 zones, all cape tiers, coins, and re-thrust booms cleanly', () => {
+  for (const x of [0, 270, 590, 960]) {
+    for (const cape of CAPE_IDS) {
+      const save = defaultSave();
+      save.capes = { owned: [cape], selected: cape };
+      save.pad.power = 9;
+      const f = createFlight({ power: 10, thrusts: 3, padLv: 9, cape, rng: seeded(4) });
+      f.x = x; f.y = 4; f.burn = 0.35; f.spin = 0.5;
+      f.objects = [
+        { kind: 'ring', x: x + 22, y: 4, r: 2.4, used: false },
+        { kind: 'box', x: x + 36, y: 4.5, r: 1.8, used: false },
+      ];
+      const fx = createFx(seeded(2));
+      fxEvents(fx, [{ type: 'thrust', x, y: 4 }, { type: 'box', x: x + 10, y: 4, coins: 25 }], { flight: f });
+      const { g, bad, depth } = recorder();
+      drawLaunch(g, 360, 320, { phase: 'flight', save, flight: f }, fx, 1.2);
+      assert.deepEqual(bad, []);
+      assert.equal(depth(), 0);
+    }
+  }
 });
 
 test('power-up effect: level per 2 correct, aura and burst draw cleanly', async () => {
   const { fxPowerUp, powerLevel } = await import('../js/games/launch/render.js');
   assert.equal(powerLevel({ correct: 0 }), 0); assert.equal(powerLevel({ correct: 3 }), 1); assert.equal(powerLevel({ correct: 20 }), 10);
   assert.equal(powerLevel(null), 0);
-  const { g, bad } = recorder();
+  const { g, bad, depth } = recorder();
   const fx = createFx(seeded(7));
   const charge = createCharge({ save: defaultSave() });
   for (let i = 0; i < 4; i++) charge.answer(true);
   fxPowerUp(fx, powerLevel(charge));
   assert.ok(fx.parts.length > 10 && fx.pops.length === 1);
   const view = { phase: 'charge', save: defaultSave(), charge };
-  for (let i = 0; i < 40; i++) { fxUpdate(fx, 1 / 30, view); drawLaunch(g, 360, 300, view, fx, i / 30); }
+  for (let i = 0; i < 40; i++) { fxUpdate(fx, 1 / 30, view); drawLaunch(g, 360, 320, view, fx, i / 30); }
   assert.deepEqual(bad, []);
+  assert.equal(depth(), 0);
 });

@@ -659,31 +659,37 @@ function paintTitans() {
   return p;
 }
 
-// 64x48 animal launch: pad at left, a penguin soaring up-right with a speed trail, rings and clouds
+// 64x48 애니멀X (animal launch): golden pad, superman penguin with red cape soaring through coins & speed rings
 function paintLaunch() {
   const p = new Painter(64, 48);
-  p.gradient(0, 40, ['#6fc3ff', '#9ad7ff', '#d3f0ff', '#eaf8ff']);
+  p.gradient(0, 40, ['#4aa8ff', '#8cd4ff', '#d3f0ff', '#fff3d6']);
   cloud(p, 12, 9, 0.6); cloud(p, 48, 6, 0.5);
   p.rect(0, 41, 64, 7, '#8a5a2b'); p.rect(0, 41, 64, 3, '#52c24a'); p.rect(0, 41, 64, 1, '#9aee6a'); p.rect(0, 40, 64, 1, '#1c3a14');
+  // glowing gold-trimmed launchpad
   const pad = p.sprite();
-  pad.rect(3, 36, 14, 5, '#7a8296'); pad.rect(6, 33, 8, 3, '#4a5166'); pad.rect(3, 36, 14, 1, '#c9d2e8');
+  pad.rect(2, 36, 15, 5, '#59678a'); pad.rect(5, 33, 9, 3, '#3b2d86'); pad.rect(2, 36, 15, 2, '#ffd23f');
+  pad.set(3, 33, '#7cf0ff'); pad.set(15, 33, '#7cf0ff');
   pad.outline('#1f1238');
   p.blit(pad);
-  [[30, 20], [44, 12]].forEach(([x, y]) => {
-    const r = p.sprite();
-    r.ellipse(x, y, 3, 6, '#ffd23f'); r.ellipse(x, y, 1.4, 4, '#9ad7ff');
-    r.outline('#1f1238');
-    p.blit(r);
-  });
-  p.line(10, 32, 20, 26, '#ffffff'); p.line(11, 34, 22, 27, '#e0f2ff'); p.line(8, 31, 16, 27, '#ffffff');
+  // gold coin & speed ring
+  const coin = p.sprite();
+  coin.ellipse(52, 12, 3.5, 3.5, '#ffd23f'); coin.set(51, 11, '#fff8c2'); coin.rect(52, 11, 1, 3, '#b86800');
+  coin.outline('#1f1238'); p.blit(coin);
+  const ring = p.sprite();
+  ring.ellipse(29, 21, 3, 6, '#ffd23f'); ring.ellipse(29, 21, 1.4, 4, '#9ad7ff');
+  ring.outline('#1f1238'); p.blit(ring);
+  // thrust speed lines
+  p.line(10, 32, 22, 26, '#ff9a3c'); p.line(12, 34, 24, 28, '#fff5b0'); p.line(9, 30, 18, 26, '#ffffff');
+  // superman penguin with red cape
   const b = p.sprite();
   const cx = 38, cy = 22;
-  b.ellipse(cx, cy, 6, 7, '#2b3a67'); b.ellipse(cx + 1, cy + 1, 3.6, 5, '#ffffff');
-  b.ellipse(cx + 2, cy - 5, 3.6, 3.4, '#2b3a67');
+  b.poly([[cx - 4, cy - 2], [cx - 12, cy + 1], [cx - 10, cy + 5], [cx - 2, cy + 2]], '#e22634');
+  b.ellipse(cx, cy, 5.5, 6.2, '#26356b'); b.ellipse(cx + 1, cy + 1, 3.2, 4.5, '#ffffff');
+  b.ellipse(cx + 2, cy - 5, 3.5, 3.2, '#1d2850');
   b.rect(cx + 3, cy - 5, 2, 2, '#ffffff'); b.set(cx + 4, cy - 5, '#1b1340');
   b.poly([[cx + 5, cy - 3], [cx + 9, cy - 2], [cx + 5, cy - 1]], '#ff9a3c');
-  b.poly([[cx - 5, cy], [cx - 10, cy - 3], [cx - 6, cy + 3]], '#2b3a67');
-  b.rect(cx - 2, cy + 6, 3, 1, '#ff9a3c'); b.rect(cx + 2, cy + 6, 3, 1, '#ff9a3c');
+  b.poly([[cx + 2, cy - 3], [cx + 9, cy - 7], [cx + 5, cy - 1]], '#26356b');
+  b.rect(cx - 4, cy + 5, 3, 2, '#ff9a3c'); b.rect(cx + 1, cy + 5, 3, 2, '#ff9a3c');
   b.outline('#1b1340');
   p.blit(b);
   return p;
