@@ -152,7 +152,7 @@ export default {
       const owned = save.capes && save.capes.owned.includes(id);
       const sel = save.capes && save.capes.selected === id;
       const price = sel ? '장착됨' : owned ? '장착' : `🪙${cp.cost}`;
-      return card(sel ? 'sel' : owned ? 'owned' : '', { img: `assets/launch/cape-${id}-1.png` }, cp.name, cp.desc, price, owned || save.coins >= cp.cost, () => {
+      return card(sel ? 'sel' : owned ? 'owned' : '', { img: `assets/launch/cape-${id}.svg` }, cp.name, cp.desc, price, owned || save.coins >= cp.cost, () => {
         if (owned) {
           selectCape(save, id);
           sfx('step');

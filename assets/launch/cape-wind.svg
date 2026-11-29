@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="wind-title">
+  <title id="wind-title">바람 망토</title>
+  <defs>
+    <linearGradient id="wind-body" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#6ef2b8"/>
+      <stop offset="50%" stop-color="#1cb87a"/>
+      <stop offset="100%" stop-color="#0d6e52"/>
+    </linearGradient>
+    <linearGradient id="wind-feather" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#e8fff6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#6ef2b8" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="wind-silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#8bb8c9"/>
+    </linearGradient>
+  </defs>
+  <g id="wind-trails" fill="none" stroke="#c8fff0" stroke-linecap="round">
+    <path d="M6 34 Q14 29 19 33" stroke-width="1.8" opacity="0.85"/>
+    <path d="M47 28 Q55 24 59 27" stroke-width="1.8" opacity="0.8"/>
+    <path d="M4 42 Q10 40 14 43" stroke-width="1.3" opacity="0.65"/>
+  </g>
+  <g id="cape-fabric">
+    <path d="M22 11 C27 14.5 37 14.5 42 11 C47 22 54 34 57 46 C50 47 45 45 43 55 C37 51 34 46 32 44 C30 46 27 51 21 55 C19 45 14 47 7 46 C10 34 17 22 22 11 Z"
+      fill="url(#wind-body)" stroke="#1b1340" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M24 14 C20 25 14 35 10 43 C15 44 19 43 22 47 C24 37 27 25 30 15 Z" fill="url(#wind-feather)"/>
+    <path d="M32 15 L32 42" fill="none" stroke="#0c5c44" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+    <path d="M10 43.5 C15 44.2 19 43.5 22 50.5 M54 43.5 C49 44.2 45 43.5 42 50.5" fill="none" stroke="#e4fff5" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <g id="cape-collar">
+    <path d="M21 11.5 Q32 16 43 11.5" fill="none" stroke="#e4fff5" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M16 10 L23 11.5 L20 15 Z" fill="url(#wind-silver)" stroke="#1b1340" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M48 10 L41 11.5 L44 15 Z" fill="url(#wind-silver)" stroke="#1b1340" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="22" cy="11.8" r="2.6" fill="url(#wind-silver)" stroke="#1b1340" stroke-width="1.5"/>
+    <circle cx="42" cy="11.8" r="2.6" fill="url(#wind-silver)" stroke="#1b1340" stroke-width="1.5"/>
+  </g>
+</svg>

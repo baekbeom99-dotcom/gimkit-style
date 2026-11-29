@@ -801,112 +801,382 @@ function drawMashGauge(g, w, h, m, time = 0) {
   g.fillText(`${m.taps}번 · ${Math.max(0, MASH_SEC - fin(m.t)).toFixed(1)}초`, w / 2, by + bh + h * 0.045);
 }
 
-// 망토 이미지별 양쪽 금빛 버클 중앙(u1/u2, v), 버클 폭(clasp), 드레이프 길이(drop) (0..1 정규화 좌표)
-export const CAPE_META = {
-  cloth:   { u1: 0.72, u2: 0.27,  v: 0.085, clasp: 0.26, drop: 0.85 },
-  phoenix: { u1: 0.72, u2: 0.27,  v: 0.085, clasp: 0.26, drop: 0.85 },
-  silk:    { u1: 0.76, u2: 0.285, v: 0.125, clasp: 0.23, drop: 0.80 },
-  wind:    { u1: 0.76, u2: 0.285, v: 0.125, clasp: 0.23, drop: 0.80 },
-  cosmic:  { u1: 0.76, u2: 0.285, v: 0.125, clasp: 0.23, drop: 0.80 },
+// 등급별 물리 천 망토 팔레트·실루엣·버클 스타일
+export const CAPE_STYLE = {
+  cloth: {
+    grad: ['#f2444e', '#d41e2e', '#8f101e'],
+    foldDark: 'rgba(110,12,24,0.52)',
+    foldLight: 'rgba(255,150,155,0.42)',
+    trim: '#ffd25a',
+    outline: '#1b1340',
+    clasp: 'round',
+    claspFill: '#ffd25a',
+    claspGem: '#fff8d6',
+    hem: 'cloth',
+    glow: null,
+  },
+  silk: {
+    grad: ['#56b0ff', '#1d64e8', '#0f358f'],
+    foldDark: 'rgba(10,32,96,0.5)',
+    foldLight: 'rgba(210,238,255,0.58)',
+    trim: '#ffd24a',
+    outline: '#1b1340',
+    clasp: 'brooch',
+    claspFill: '#ffd24a',
+    claspGem: '#56b0ff',
+    hem: 'silk',
+    glow: null,
+  },
+  wind: {
+    grad: ['#76f5be', '#1cb87a', '#0c6b4f'],
+    foldDark: 'rgba(9,78,56,0.48)',
+    foldLight: 'rgba(232,255,246,0.62)',
+    trim: '#e4fff5',
+    outline: '#142b2e',
+    clasp: 'wing',
+    claspFill: '#e8f7ff',
+    claspGem: '#76f5be',
+    hem: 'wind',
+    glow: 'rgba(118,245,190,0.42)',
+  },
+  phoenix: {
+    grad: ['#c9182b', '#ff5e1a', '#ffd94a'],
+    foldDark: 'rgba(138,16,24,0.46)',
+    foldLight: 'rgba(255,244,160,0.66)',
+    trim: '#ffe86b',
+    outline: '#240c1a',
+    clasp: 'brooch',
+    claspFill: '#ffd23f',
+    claspGem: '#ff2a3c',
+    hem: 'phoenix',
+    glow: 'rgba(255,155,40,0.55)',
+  },
+  cosmic: {
+    grad: ['#22145e', '#6228d4', '#26c6f7'],
+    foldDark: 'rgba(18,10,54,0.55)',
+    foldLight: 'rgba(255,136,225,0.48)',
+    trim: '#7cf0ff',
+    outline: '#120933',
+    clasp: 'diamond',
+    claspFill: '#7cf0ff',
+    claspGem: '#ffffff',
+    hem: 'cosmic',
+    glow: 'rgba(138,63,252,0.58)',
+  },
 };
 
-// 캐릭터·모션별 목/어깨 뒤(nx, ny: -0.5..+0.5), 어깨 폭(sw), 망토 길이(len), 회전각(deg, 시계방향)
+// 캐릭터 6종 × 4모션 자세 분석 앵커:
+// nx, ny: 목 뒤 중앙(-0.5..+0.5), sw: 양 어깨 버클 폭(iw 비율), len: 천 길이(ih 비율),
+// deg: 척추 방향(시계방향 도, 0=아래), flare: 하단 퍼짐 배율, curl: 회전/기류 휘어짐
 export const CAPE_FIT = {
   penguin: {
-    idle: { nx:  0.00, ny: -0.14, sw: 0.25, len: 0.42, deg:    0 },
-    fly:  { nx:  0.00, ny: -0.21, sw: 0.26, len: 0.44, deg:    0 },
-    spin: { nx: -0.09, ny:  0.06, sw: 0.21, len: 0.36, deg: -138 },
-    land: { nx: -0.02, ny: -0.14, sw: 0.23, len: 0.41, deg:    2 },
+    idle: { nx:  0.00, ny: -0.14, sw: 0.25, len: 0.42, deg:    0, flare: 1.75, curl:  0.00 },
+    fly:  { nx:  0.00, ny: -0.20, sw: 0.27, len: 0.44, deg:    0, flare: 2.05, curl:  0.00 },
+    spin: { nx: -0.09, ny:  0.06, sw: 0.21, len: 0.36, deg: -138, flare: 1.65, curl:  0.34 },
+    land: { nx: -0.02, ny: -0.14, sw: 0.23, len: 0.40, deg:    2, flare: 1.80, curl:  0.00 },
   },
   cat: {
-    idle: { nx:  0.00, ny: -0.09, sw: 0.19, len: 0.37, deg:    0 },
-    fly:  { nx:  0.09, ny: -0.09, sw: 0.17, len: 0.39, deg:   54 },
-    spin: { nx: -0.11, ny:  0.02, sw: 0.16, len: 0.28, deg: -105 },
-    land: { nx: -0.02, ny: -0.09, sw: 0.19, len: 0.37, deg:    4 },
+    idle: { nx:  0.00, ny: -0.09, sw: 0.19, len: 0.37, deg:    0, flare: 1.85, curl:  0.00 },
+    fly:  { nx:  0.09, ny: -0.09, sw: 0.17, len: 0.40, deg:   54, flare: 2.15, curl:  0.14 },
+    spin: { nx: -0.11, ny:  0.02, sw: 0.16, len: 0.29, deg: -105, flare: 1.55, curl:  0.38 },
+    land: { nx: -0.02, ny: -0.09, sw: 0.19, len: 0.36, deg:    4, flare: 1.85, curl:  0.00 },
   },
   bunny: {
-    idle: { nx:  0.00, ny:  0.04, sw: 0.15, len: 0.30, deg:    0 },
-    fly:  { nx:  0.03, ny:  0.02, sw: 0.15, len: 0.34, deg:   34 },
-    spin: { nx: -0.03, ny:  0.03, sw: 0.14, len: 0.25, deg: -132 },
-    land: { nx: -0.01, ny:  0.02, sw: 0.16, len: 0.31, deg:    0 },
+    idle: { nx:  0.00, ny:  0.04, sw: 0.15, len: 0.29, deg:    0, flare: 1.90, curl:  0.00 },
+    fly:  { nx:  0.03, ny:  0.02, sw: 0.15, len: 0.35, deg:   34, flare: 2.15, curl:  0.12 },
+    spin: { nx: -0.03, ny:  0.03, sw: 0.14, len: 0.26, deg: -132, flare: 1.55, curl: -0.34 },
+    land: { nx: -0.01, ny:  0.02, sw: 0.16, len: 0.30, deg:    0, flare: 1.85, curl:  0.00 },
   },
   fox: {
-    idle: { nx:  0.10, ny: -0.01, sw: 0.15, len: 0.32, deg:   14 },
-    fly:  { nx:  0.11, ny: -0.01, sw: 0.14, len: 0.36, deg:   76 },
-    spin: { nx: -0.11, ny:  0.03, sw: 0.15, len: 0.31, deg:  -65 },
-    land: { nx:  0.01, ny:  0.00, sw: 0.16, len: 0.34, deg:    0 },
+    idle: { nx:  0.10, ny: -0.01, sw: 0.15, len: 0.32, deg:   14, flare: 1.85, curl:  0.08 },
+    fly:  { nx:  0.11, ny: -0.01, sw: 0.14, len: 0.37, deg:   76, flare: 2.25, curl:  0.12 },
+    spin: { nx: -0.11, ny:  0.03, sw: 0.15, len: 0.30, deg:  -65, flare: 1.60, curl:  0.36 },
+    land: { nx:  0.01, ny:  0.00, sw: 0.16, len: 0.33, deg:    0, flare: 1.85, curl:  0.00 },
   },
   bear: {
-    idle: { nx:  0.00, ny: -0.11, sw: 0.23, len: 0.40, deg:    0 },
-    fly:  { nx:  0.08, ny: -0.06, sw: 0.20, len: 0.42, deg:   52 },
-    spin: { nx: -0.08, ny:  0.10, sw: 0.20, len: 0.36, deg: -140 },
-    land: { nx:  0.00, ny: -0.05, sw: 0.22, len: 0.37, deg:    0 },
+    idle: { nx:  0.00, ny: -0.11, sw: 0.23, len: 0.40, deg:    0, flare: 1.75, curl:  0.00 },
+    fly:  { nx:  0.08, ny: -0.06, sw: 0.20, len: 0.43, deg:   52, flare: 2.10, curl:  0.14 },
+    spin: { nx: -0.08, ny:  0.10, sw: 0.20, len: 0.35, deg: -140, flare: 1.60, curl:  0.34 },
+    land: { nx:  0.00, ny: -0.05, sw: 0.22, len: 0.36, deg:    0, flare: 1.80, curl:  0.00 },
   },
   dragon: {
-    idle: { nx:  0.00, ny: -0.12, sw: 0.15, len: 0.38, deg:    0 },
-    fly:  { nx: -0.06, ny: -0.06, sw: 0.14, len: 0.36, deg:  -42 },
-    spin: { nx: -0.16, ny:  0.03, sw: 0.14, len: 0.32, deg:  -74 },
-    land: { nx:  0.00, ny: -0.04, sw: 0.15, len: 0.32, deg:    0 },
+    idle: { nx:  0.00, ny: -0.12, sw: 0.15, len: 0.38, deg:    0, flare: 1.80, curl:  0.00 },
+    fly:  { nx: -0.06, ny: -0.06, sw: 0.14, len: 0.37, deg:  -42, flare: 2.15, curl: -0.14 },
+    spin: { nx: -0.16, ny:  0.03, sw: 0.14, len: 0.31, deg:  -74, flare: 1.60, curl:  0.34 },
+    land: { nx:  0.00, ny: -0.04, sw: 0.15, len: 0.32, deg:    0, flare: 1.80, curl:  0.00 },
   },
 };
 
-// 등급별 AI 망토(캐릭터 목 앵커 고정 + 2프레임 펄럭임 + 오라 + 캔버스 폴백)
+function drawStar4(g, x, y, r, color) {
+  g.fillStyle = color;
+  g.beginPath();
+  g.moveTo(x, y - r);
+  g.lineTo(x + r * 0.32, y - r * 0.32);
+  g.lineTo(x + r, y);
+  g.lineTo(x + r * 0.32, y + r * 0.32);
+  g.lineTo(x, y + r);
+  g.lineTo(x - r * 0.32, y + r * 0.32);
+  g.lineTo(x - r, y);
+  g.lineTo(x - r * 0.32, y - r * 0.32);
+  g.closePath();
+  g.fill();
+}
+
+function traceCapePath(g, L, R, hem, time, lenPx, inFlight) {
+  const N = L.length - 1;
+  g.beginPath();
+  g.moveTo(L[0][0], L[0][1]);
+  g.quadraticCurveTo(0, lenPx * 0.085, R[0][0], R[0][1]);
+  for (let i = 1; i <= N; i++) g.lineTo(R[i][0], R[i][1]);
+
+  // 등급별 하단 실루엣 (R[N] -> L[N])
+  const rx = R[N][0], ry = R[N][1], lx = L[N][0], ly = L[N][1];
+  const mx = (rx + lx) * 0.5, my = (ry + ly) * 0.5;
+  const span = Math.hypot(rx - lx, ry - ly);
+  const amp = inFlight ? 1 : 0.45;
+  if (hem === 'wind') {
+    // 바람 망토: 중앙 V-노치 + 양쪽 깃털 제비꼬리
+    const notch = lenPx * 0.2;
+    const tip = lenPx * 0.12 * amp;
+    g.lineTo(rx - (rx - mx) * 0.22, ry + tip);
+    g.quadraticCurveTo(mx + (rx - mx) * 0.22, my - notch * 0.3, mx, my - notch);
+    g.quadraticCurveTo(mx - (mx - lx) * 0.22, my - notch * 0.3, lx + (mx - lx) * 0.22, ly + tip);
+    g.lineTo(lx, ly);
+  } else if (hem === 'phoenix') {
+    // 불꽃 망토: 일렁이는 5갈래 화염 혀
+    const tips = 5;
+    for (let k = 1; k <= tips; k++) {
+      const f0 = (k - 0.5) / tips, f1 = k / tips;
+      const flicker = (0.09 + 0.09 * Math.sin(time * (inFlight ? 22 : 9) + k * 2.1)) * lenPx;
+      const vx = rx + (lx - rx) * f0, vy = ry + (ly - ry) * f0 + flicker * (k === 3 ? 1.55 : 1);
+      const nx = rx + (lx - rx) * f1, ny = ry + (ly - ry) * f1 - (k < tips ? lenPx * 0.08 : 0);
+      g.lineTo(vx, vy);
+      g.lineTo(nx, ny);
+    }
+  } else if (hem === 'cosmic') {
+    // 전설 망토: 중앙이 길게 뻗는 로열 스타 테일
+    g.quadraticCurveTo(mx + (rx - mx) * 0.45, my - lenPx * 0.04, mx, my + lenPx * (0.16 + 0.04 * amp));
+    g.quadraticCurveTo(mx - (mx - lx) * 0.45, my - lenPx * 0.04, lx, ly);
+  } else if (hem === 'silk') {
+    // 비단 망토: 우아한 2단 스캘럽 물결
+    g.quadraticCurveTo(mx + (rx - mx) * 0.5, my + lenPx * 0.07, mx, my + lenPx * 0.09);
+    g.quadraticCurveTo(mx - (mx - lx) * 0.5, my + lenPx * 0.07, lx, ly);
+  } else {
+    // 무명 망토: 자연스러운 부드러운 주름 곡선
+    const w1 = Math.sin(time * 8) * span * 0.04;
+    g.quadraticCurveTo(mx + (rx - mx) * 0.45, my + lenPx * 0.06 + w1, mx, my + lenPx * 0.03);
+    g.quadraticCurveTo(mx - (mx - lx) * 0.45, my + lenPx * 0.06 - w1, lx, ly);
+  }
+
+  for (let i = N - 1; i >= 0; i--) g.lineTo(L[i][0], L[i][1]);
+  g.closePath();
+}
+
+// 등급별 실시간 물리 천 망토 (다관절 리본 + 입체 주름 음영 + 등급별 이펙트/버클)
 function drawCape(g, iw, ih, aid, flap, capeId, inFlight, pose = 'fly', time = 0, burning = false) {
-  const c = CAPES[capeId] || CAPES.cloth;
+  const st = CAPE_STYLE[capeId] || CAPE_STYLE.cloth;
   const anc = (CAPE_FIT[aid] && CAPE_FIT[aid][pose]) || CAPE_FIT.penguin.idle;
-  const meta = CAPE_META[capeId] || CAPE_META.cloth;
-  const frame = inFlight ? (Math.floor(time * (burning ? 14 : 9)) % 2) + 1 : 1;
-  const capeImg = getSpriteImage(`cape-${capeId}-${frame}`);
   const s = Math.min(iw, ih);
+  const halfShoulder = Math.max(4, iw * anc.sw * 0.5);
+  const lenPx = Math.max(10, ih * anc.len * (burning ? 1.16 : inFlight ? 1.08 : 1));
+  const flare = anc.flare * (burning ? 1.12 : 1);
+  const phase = inFlight ? time * (burning ? 24 : 15) : time * 3.8;
+  const waveAmp = lenPx * (burning ? 0.22 : inFlight ? 0.16 : 0.065);
+  const curl = anc.curl + (inFlight ? Math.sin(time * 2.6) * 0.08 : 0.03 * Math.sin(time * 1.9));
+
+  // 다관절 천 메쉬(N=8) 계산: t=0 어깨 완전 고정 -> t=1 끝단으로 갈수록 진행파 증폭
+  const N = 8;
+  const L = [], R = [], C = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    const amp = t * t;
+    const primary = Math.sin(phase - t * 4.4);
+    const secondary = Math.sin(phase * 1.72 - t * 7.6 + 1.1);
+    const cx = (primary * 0.72 + secondary * 0.28) * waveAmp * amp + curl * lenPx * amp;
+    const hw = halfShoulder * (1 + (flare - 1) * Math.pow(t, 0.84)) * (1 + 0.06 * Math.sin(phase * 1.25 - t * 5.0) * t);
+    const cy = lenPx * t + Math.sin(phase * 1.1 - t * 4.8) * lenPx * 0.022 * t;
+    L.push([cx - hw, cy]);
+    R.push([cx + hw, cy]);
+    C.push([cx, cy]);
+  }
+  const interp = (i, u) => [L[i][0] + (R[i][0] - L[i][0]) * u, L[i][1] + (R[i][1] - L[i][1]) * u];
 
   g.save();
   g.translate(anc.nx * iw, anc.ny * ih);
   g.rotate((anc.deg * Math.PI) / 180);
-  if (capeId === 'cosmic' || capeId === 'phoenix') {
-    safeRadialGlow(g, 0, s * 0.22, s * 0.65, c.trim, 'rgba(0,0,0,0)');
+
+  // 1. 등급별 오라 글로우
+  if (st.glow) {
+    const glowR = lenPx * (burning ? 1.15 : 0.9);
+    safeRadialGlow(g, C[4][0], C[4][1], glowR, st.glow, 'rgba(0,0,0,0)');
   }
-  if (capeImg) {
-    const waveX = 1 + (inFlight ? 0.06 : 0.025) * Math.sin(flap);
-    const waveY = 1 + (inFlight ? 0.04 : 0.015) * Math.cos(flap * 1.1);
-    const skew = (inFlight ? 0.06 : 0.02) * Math.sin(flap * 0.8);
-    const u = frame === 1 ? meta.u1 : meta.u2;
-    const cw = (anc.sw / meta.clasp) * iw;
-    const ch = (anc.len / meta.drop) * ih;
-    g.transform(waveX, skew, 0, waveY, 0, 0);
-    if (pose === 'spin') g.globalAlpha = 0.88;
-    g.drawImage(capeImg, -u * cw, -meta.v * ch, cw, ch);
-    g.restore();
-    return;
-  }
-  const wv = Math.sin(flap) * s * (inFlight ? 0.08 : 0.03);
-  const halfShoulder = iw * anc.sw * 0.55;
-  const flare = Math.max(halfShoulder * 1.5, iw * anc.sw * (inFlight ? 1.45 : 1.15));
-  const drop = ih * anc.len;
-  g.fillStyle = c.color;
-  g.strokeStyle = c.trim;
-  g.lineWidth = Math.max(1.5, s * 0.04);
-  g.beginPath();
-  g.moveTo(-halfShoulder, 0);
-  g.lineTo(halfShoulder, 0);
-  g.quadraticCurveTo(flare * 0.85 + wv, drop * 0.5, flare + wv, drop);
-  if (capeId === 'phoenix') {
-    g.lineTo(flare * 0.45 + wv * 0.4, drop * 0.82);
-    g.lineTo(0, drop * 1.06);
-    g.lineTo(-flare * 0.45 - wv * 0.4, drop * 0.82);
-  }
-  g.lineTo(-flare - wv, drop);
-  g.quadraticCurveTo(-flare * 0.85 - wv, drop * 0.5, -halfShoulder, 0);
-  g.closePath();
+
+  // 2. 캐릭터 등에 드리우는 부드러운 그림자
+  g.save();
+  g.translate(0, Math.max(1.5, s * 0.025));
+  g.fillStyle = 'rgba(12,8,34,0.32)';
+  traceCapePath(g, L, R, st.hem, time, lenPx, inFlight);
   g.fill();
-  g.stroke();
-  g.fillStyle = c.trim;
-  g.beginPath(); g.arc(-halfShoulder * 0.85, 0, s * 0.04, 0, TAU); g.arc(halfShoulder * 0.85, 0, s * 0.04, 0, TAU); g.fill();
-  if (capeId === 'cosmic') {
-    g.fillStyle = '#ffffff';
-    for (const [dx, dy] of [[-0.35, 0.38], [0.32, 0.54], [0, 0.72]]) {
-      g.beginPath(); g.arc(dx * flare, dy * drop, s * 0.026, 0, TAU); g.fill();
-    }
+  g.restore();
+
+  // 3. 메인 천 그라데이션 채우기
+  const grad = g.createLinearGradient(0, 0, C[N][0] * 0.4, lenPx * 1.08);
+  grad.addColorStop(0, st.grad[0]);
+  grad.addColorStop(0.55, st.grad[1]);
+  grad.addColorStop(1, st.grad[2]);
+  traceCapePath(g, L, R, st.hem, time, lenPx, inFlight);
+  g.fillStyle = grad;
+  g.fill();
+
+  // 4. 동적 입체 주름(하이라이트 리본 + 어두운 골)
+  g.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const [x, y] = interp(i, 0.22);
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
   }
+  for (let i = N; i >= 0; i--) {
+    const [x, y] = interp(i, 0.46);
+    g.lineTo(x, y);
+  }
+  g.closePath();
+  g.fillStyle = st.foldLight;
+  g.fill();
+
+  g.strokeStyle = st.foldDark;
+  g.lineWidth = Math.max(1.1, s * 0.018);
+  g.lineCap = 'round';
+  for (const u of [0.32, 0.66]) {
+    g.beginPath();
+    for (let i = 1; i <= N - 1; i++) {
+      const [x, y] = interp(i, u);
+      if (i === 1) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+
+  // 5. 등급별 디테일 문양 & 테두리 장식
+  if (capeId === 'cloth') {
+    g.strokeStyle = st.trim;
+    g.lineWidth = Math.max(1.1, s * 0.018);
+    if (g.setLineDash) g.setLineDash([Math.max(2, s * 0.03), Math.max(2, s * 0.025)]);
+    g.beginPath();
+    g.moveTo(L[N - 1][0], L[N - 1][1]);
+    g.quadraticCurveTo(C[N - 1][0], C[N - 1][1] + lenPx * 0.04, R[N - 1][0], R[N - 1][1]);
+    g.stroke();
+    if (g.setLineDash) g.setLineDash([]);
+  } else if (capeId === 'silk') {
+    g.strokeStyle = st.trim;
+    g.lineWidth = Math.max(1.6, s * 0.026);
+    g.beginPath();
+    g.moveTo(L[1][0], L[1][1]);
+    for (let i = 2; i <= N; i++) g.lineTo(L[i][0], L[i][1]);
+    g.quadraticCurveTo(C[N][0], C[N][1] + lenPx * 0.08, R[N][0], R[N][1]);
+    for (let i = N - 1; i >= 1; i--) g.lineTo(R[i][0], R[i][1]);
+    g.stroke();
+  } else if (capeId === 'wind') {
+    // 바람 깃털 테두리 + 흐르는 기류 리본 2줄
+    g.strokeStyle = st.trim;
+    g.lineWidth = Math.max(1.4, s * 0.022);
+    g.beginPath();
+    g.moveTo(L[N][0], L[N][1]); g.lineTo(C[N][0], C[N][1] - lenPx * 0.16); g.lineTo(R[N][0], R[N][1]);
+    g.stroke();
+    g.strokeStyle = 'rgba(228,255,245,0.75)';
+    g.lineWidth = Math.max(1.2, s * 0.018);
+    for (const side of [-1, 1]) {
+      const tip = side < 0 ? L[N] : R[N];
+      const swv = Math.sin(phase * 1.1 + side) * lenPx * 0.12;
+      g.beginPath();
+      g.moveTo(tip[0], tip[1]);
+      g.quadraticCurveTo(tip[0] + swv, tip[1] + lenPx * 0.18, tip[0] - swv * 0.6, tip[1] + lenPx * (inFlight ? 0.36 : 0.16));
+      g.stroke();
+    }
+  } else if (capeId === 'phoenix') {
+    // 내부 황금 불꽃 심지 + 튀는 불티
+    g.beginPath();
+    for (let i = 2; i <= N; i++) {
+      const [x, y] = interp(i, 0.3);
+      if (i === 2) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.lineTo(C[N][0], C[N][1] + lenPx * 0.14);
+    for (let i = N; i >= 2; i--) {
+      const [x, y] = interp(i, 0.7);
+      g.lineTo(x, y);
+    }
+    g.closePath();
+    g.fillStyle = 'rgba(255,242,140,0.52)';
+    g.fill();
+    for (let k = 0; k < (inFlight ? 5 : 2); k++) {
+      const ph = (time * (inFlight ? 2.4 : 1.1) + k * 0.23) % 1;
+      const [bx, by] = interp(N, 0.18 + k * 0.16);
+      g.globalAlpha = Math.max(0, 1 - ph);
+      g.fillStyle = k % 2 ? '#fff6a6' : '#ff9838';
+      g.beginPath();
+      g.arc(bx + Math.sin(time * 9 + k * 3) * lenPx * 0.06, by + ph * lenPx * 0.34, Math.max(1.3, s * 0.022 * (1 - ph * 0.5)), 0, TAU);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+  } else if (capeId === 'cosmic') {
+    // 전설 망토: 천과 함께 출렁이는 별자리 & 반짝이는 4각 별
+    g.strokeStyle = st.trim;
+    g.lineWidth = Math.max(1.5, s * 0.024);
+    g.beginPath();
+    g.moveTo(L[N][0], L[N][1]);
+    g.quadraticCurveTo(C[N][0], C[N][1] + lenPx * 0.16, R[N][0], R[N][1]);
+    g.stroke();
+    const starPts = [[3, 0.34], [4, 0.66], [6, 0.42], [7, 0.64]];
+    g.strokeStyle = 'rgba(124,240,255,0.45)';
+    g.lineWidth = Math.max(0.8, s * 0.011);
+    g.beginPath();
+    starPts.forEach(([si, u], idx) => {
+      const [x, y] = interp(si, u);
+      if (idx === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    });
+    g.stroke();
+    starPts.forEach(([si, u], idx) => {
+      const [x, y] = interp(si, u);
+      const tw = 0.72 + 0.38 * Math.sin(time * 7 + idx * 1.9);
+      drawStar4(g, x, y, Math.max(2, s * 0.044 * tw), idx % 2 ? '#7cf0ff' : '#fff7b8');
+    });
+  }
+
+  // 6. 깔끔한 만화 잉크 외곽선 (AI 캐릭터 스프라이트와 화풍 통일)
+  traceCapePath(g, L, R, st.hem, time, lenPx, inFlight);
+  g.strokeStyle = st.outline;
+  g.lineWidth = Math.max(1.6, s * 0.026);
+  g.lineJoin = 'round';
+  g.stroke();
+
+  // 7. 목덜미 칼라 밴드 + 양쪽 어깨 버클
+  g.strokeStyle = st.trim;
+  g.lineWidth = Math.max(1.8, s * 0.028);
+  g.lineCap = 'round';
+  g.beginPath();
+  g.moveTo(L[0][0], L[0][1]);
+  g.quadraticCurveTo(0, lenPx * 0.09, R[0][0], R[0][1]);
+  g.stroke();
+
+  const cr = Math.max(2.4, s * 0.042);
+  for (const side of [-1, 1]) {
+    const bx = side * halfShoulder, by = 0;
+    g.fillStyle = st.claspFill;
+    g.strokeStyle = st.outline;
+    g.lineWidth = Math.max(1.2, s * 0.018);
+    if (st.clasp === 'diamond') {
+      g.beginPath();
+      g.moveTo(bx, by - cr * 1.25); g.lineTo(bx + cr, by); g.lineTo(bx, by + cr * 1.25); g.lineTo(bx - cr, by);
+      g.closePath(); g.fill(); g.stroke();
+    } else if (st.clasp === 'wing') {
+      g.beginPath();
+      g.moveTo(bx, by); g.lineTo(bx + side * cr * 1.6, by - cr * 0.6); g.lineTo(bx + side * cr * 0.5, by + cr * 0.8);
+      g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.arc(bx, by, cr * 0.72, 0, TAU); g.fill(); g.stroke();
+    } else {
+      g.beginPath(); g.arc(bx, by, cr, 0, TAU); g.fill(); g.stroke();
+    }
+    g.fillStyle = st.claspGem;
+    g.beginPath(); g.arc(bx, by, cr * 0.42, 0, TAU); g.fill();
+  }
+  g.lineCap = 'butt';
   g.restore();
 }
 

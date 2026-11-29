@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="cloth-title">
+  <title id="cloth-title">무명 망토</title>
+  <defs>
+    <linearGradient id="cloth-body" x1="0.2" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#f2444e"/>
+      <stop offset="55%" stop-color="#d41e2e"/>
+      <stop offset="100%" stop-color="#961120"/>
+    </linearGradient>
+    <linearGradient id="cloth-fold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff787f" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ff787f" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cloth-clasp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe785"/>
+      <stop offset="100%" stop-color="#c97b18"/>
+    </linearGradient>
+  </defs>
+  <g id="cape-shadow" opacity="0.28">
+    <path d="M22 14 C16 28 11 40 7 49 C19 53 33 57 52 55 C50 42 46 27 42 14 Z" fill="#0d0824"/>
+  </g>
+  <g id="cape-fabric">
+    <path d="M22 11 C27 14.5 37 14.5 42 11 C46 24 51 39 54 52 C44 55 34 50 24 53 C16 55 10 51 7 47 C12 36 17 24 22 11 Z"
+      fill="url(#cloth-body)" stroke="#1b1340" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M26 14 C23 26 18 39 13 48 C17 49 22 48 25 46 C27 36 29 25 30 14 Z" fill="url(#cloth-fold)"/>
+    <path d="M35 14 C37 26 40 39 43 51" fill="none" stroke="#7d0d1a" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+    <path d="M29 15 C27 28 24 39 21 51" fill="none" stroke="#7d0d1a" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+    <path d="M9.5 46.5 C16 51 24 50 32 49 C40 48 47 51 52.5 49.5" fill="none" stroke="#ffd25a" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3.2 2.4"/>
+  </g>
+  <g id="cape-collar">
+    <path d="M21 11.5 Q32 16.5 43 11.5" fill="none" stroke="#ffd25a" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="21.5" cy="11.5" r="3.4" fill="url(#cloth-clasp)" stroke="#1b1340" stroke-width="1.8"/>
+    <circle cx="42.5" cy="11.5" r="3.4" fill="url(#cloth-clasp)" stroke="#1b1340" stroke-width="1.8"/>
+    <circle cx="20.7" cy="10.6" r="1" fill="#fff8d6"/>
+    <circle cx="41.7" cy="10.6" r="1" fill="#fff8d6"/>
+  </g>
+</svg>

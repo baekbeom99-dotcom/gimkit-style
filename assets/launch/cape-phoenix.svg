@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="phoenix-title">
+  <title id="phoenix-title">불꽃 망토</title>
+  <defs>
+    <linearGradient id="phoenix-body" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#c9182b"/>
+      <stop offset="48%" stop-color="#ff5e1a"/>
+      <stop offset="82%" stop-color="#ffb627"/>
+      <stop offset="100%" stop-color="#fff07c"/>
+    </linearGradient>
+    <linearGradient id="phoenix-core" x1="0.5" y1="0.1" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#ffe570" stop-opacity="0.15"/>
+      <stop offset="65%" stop-color="#ffe878" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9"/>
+    </linearGradient>
+    <radialGradient id="phoenix-glow" cx="50%" cy="62%" r="46%">
+      <stop offset="0%" stop-color="#ffae2b" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ff5e1a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="38" r="26" fill="url(#phoenix-glow)"/>
+  <g id="cape-fabric">
+    <path d="M21 11 C27 14.5 37 14.5 43 11 C48 22 53 35 56 46 L48 44 L45 55 L38 48 L32 58 L26 48 L19 55 L16 44 L8 46 C11 35 16 22 21 11 Z"
+      fill="url(#phoenix-body)" stroke="#1b1340" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M26 16 C23 28 20 38 19 47 L26 43 L32 52 L38 43 L45 47 C44 38 41 28 38 16 Z" fill="url(#phoenix-core)"/>
+    <path d="M28 16 C26 27 25 36 25 43 M36 16 C38 27 39 36 39 43" fill="none" stroke="#9e121e" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+  </g>
+  <g id="phoenix-sparks">
+    <circle cx="10" cy="53" r="2" fill="#ffe66d"/>
+    <circle cx="54" cy="51" r="1.8" fill="#ffe66d"/>
+    <circle cx="49" cy="22" r="1.5" fill="#fff4a8"/>
+    <circle cx="14" cy="24" r="1.4" fill="#fff4a8"/>
+  </g>
+  <g id="cape-collar">
+    <path d="M20.5 11.5 Q32 16.8 43.5 11.5" fill="none" stroke="#ffe159" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="21" cy="11.5" r="3.6" fill="#ffd23f" stroke="#1b1340" stroke-width="1.8"/>
+    <circle cx="43" cy="11.5" r="3.6" fill="#ffd23f" stroke="#1b1340" stroke-width="1.8"/>
+    <circle cx="21" cy="11.5" r="1.5" fill="#e61c34"/>
+    <circle cx="43" cy="11.5" r="1.5" fill="#e61c34"/>
+  </g>
+</svg>

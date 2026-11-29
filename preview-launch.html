@@ -118,7 +118,7 @@
   </section>
 
   <section class="panel">
-    <h2>🦸 망토 5종 (상점 아이콘 겸 비행 펄럭임 2프레임)</h2>
+    <h2>🦸 망토 5종 (전용 벡터 아이콘 · 실시간 물리 천 리본)</h2>
     <div class="cape-row" id="capesGrid"></div>
   </section>
 
@@ -153,10 +153,8 @@ for (const cid of CAPE_IDS) {
   const cp = CAPES[cid];
   const item = document.createElement('div');
   item.className = 'cape-item';
-  item.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
-    <img src="./assets/launch/cape-${cid}-1.png" alt="${cp.name} 1">
-    <img src="./assets/launch/cape-${cid}-2.png" alt="${cp.name} 2">
-  </div><b>${cp.name} (🪙${cp.cost})</b><span>${cp.desc}</span>`;
+  item.innerHTML = `<img src="./assets/launch/cape-${cid}.svg" alt="${cp.name}" style="width:76px;height:76px;margin:0 auto;display:block">
+    <b>${cp.name} (🪙${cp.cost})</b><span>${cp.desc}</span>`;
   cg.appendChild(item);
 }
 

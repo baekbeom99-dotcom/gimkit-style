@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createFx, fxEvents, fxUpdate, drawLaunch, ZONES, zoneAt, spritePoseFor, CAPE_FIT, CAPE_META } from '../js/games/launch/render.js';
+import { createFx, fxEvents, fxUpdate, drawLaunch, ZONES, zoneAt, spritePoseFor, CAPE_FIT, CAPE_STYLE } from '../js/games/launch/render.js';
 import { createFlight, createCharge } from '../js/games/launch/logic.js';
 import { defaultSave, ANIMAL_IDS, CAPE_IDS } from '../js/games/launch/save.js';
 
@@ -42,17 +42,17 @@ test('spritePoseFor maps shop/charge/mash -> idle, flight -> fly/spin, landed ->
   assert.equal(spritePoseFor('landed', { burn: 0, roll: 1 }), 'land');
 });
 
-test('CAPE_FIT covers every animal and 4 poses, and CAPE_META covers all 5 capes', () => {
+test('CAPE_FIT covers every animal and 4 poses, and CAPE_STYLE covers all 5 capes', () => {
   for (const aid of ANIMAL_IDS) {
     assert.ok(CAPE_FIT[aid], aid);
     for (const pose of ['idle', 'fly', 'spin', 'land']) {
       const a = CAPE_FIT[aid][pose];
-      assert.ok(a && Number.isFinite(a.nx) && Number.isFinite(a.ny) && a.sw > 0 && a.len > 0 && Number.isFinite(a.deg));
+      assert.ok(a && Number.isFinite(a.nx) && Number.isFinite(a.ny) && a.sw > 0 && a.len > 0 && a.flare > 0 && Number.isFinite(a.deg) && Number.isFinite(a.curl));
     }
   }
   for (const cid of CAPE_IDS) {
-    const m = CAPE_META[cid];
-    assert.ok(m && m.u1 > 0 && m.u2 > 0 && m.v > 0 && m.clasp > 0 && m.drop > 0);
+    const s = CAPE_STYLE[cid];
+    assert.ok(s && Array.isArray(s.grad) && s.grad.length === 3 && s.trim && s.hem);
   }
 });
 
