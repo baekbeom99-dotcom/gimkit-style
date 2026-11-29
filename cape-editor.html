@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사부작스쿨 — 애니멀X 망토 설정 페이지</title>
+<style>
+  :root {
+    --bg: #130d2e;
+    --surface: #211850;
+    --card: #18113b;
+    --border: rgba(255,255,255,0.14);
+    --text: #f5f3ff;
+    --muted: #c2b9ea;
+    --accent: #ffd23f;
+    --ok: #157538;
+    --btn: #3b2d86;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    padding: 18px 16px 36px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  h1 { margin: 0; font-size: 22px; font-weight: 900; color: var(--accent); }
+  .sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .nav { display: flex; gap: 8px; }
+  .nav a {
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--btn);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .nav a.primary { background: var(--ok); }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(290px, 410px) 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .stage-wrap {
+    position: relative;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  #mainCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    cursor: grab;
+    touch-action: none;
+  }
+  #mainCanvas.dragging { cursor: grabbing; }
+  .hint {
+    margin: 8px 0 10px;
+    font-size: 12px;
+    color: var(--accent);
+    text-align: center;
+    font-weight: 700;
+  }
+  .toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .tbtn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .tbtn.on { background: var(--accent); color: #1b1340; border-color: var(--accent); }
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .mini-card {
+    background: var(--card);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 4px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .mini-card.on { border-color: var(--accent); }
+  .mini-card canvas { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 6px; }
+  .mini-card span { display: block; margin-top: 3px; font-size: 11px; font-weight: 800; color: var(--muted); }
+  .mini-card.on span { color: var(--accent); }
+
+  .sec-title {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--accent);
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill.on { background: var(--accent); color: #1b1340; border-color: var(--accent); }
+  .pill img { width: 22px; height: 22px; object-fit: contain; display: block; }
+
+  .sliders {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sl-row {
+    display: grid;
+    grid-template-columns: 88px 1fr 54px;
+    align-items: center;
+    gap: 10px;
+  }
+  .sl-row label { font-size: 13px; font-weight: 800; color: var(--text); }
+  .sl-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .sl-val {
+    text-align: right;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .abtn {
+    flex: 1 1 120px;
+    min-height: 42px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--btn);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .abtn.save { background: var(--ok); }
+  .abtn.warn { background: #6b2b52; }
+  .status {
+    margin: 10px 0 0;
+    min-height: 18px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #7cf7a0;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🦸 애니멀X — 망토 설정 페이지</h1>
+      <p class="sub">동물 6종 × 자세 4종마다 망토 위치·크기·각도·퍼짐을 직접 맞추고 게임에 바로 저장하세요.</p>
+    </div>
+    <nav class="nav">
+      <a href="./preview-launch.html">🖼 미리보기</a>
+      <a class="primary" href="./index.html">🎮 게임으로</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="stage-wrap">
+        <canvas id="mainCanvas" width="380" height="380"></canvas>
+      </div>
+      <p class="hint">✋ 캔버스 위에서 드래그하면 망토 목 위치(X·Y)가 바로 이동합니다</p>
+      <div class="toggles">
+        <button type="button" class="tbtn on" id="btnPlay">⏸ 일시정지</button>
+        <button type="button" class="tbtn on" id="btnGuide">🎯 보조선</button>
+        <button type="button" class="tbtn" id="btnBurn">🔥 재추진 상태</button>
+      </div>
+      <div class="mini-grid" id="miniGrid"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="sec-title">1. 동물 선택</h2>
+      <div class="pills" id="animalPills"></div>
+
+      <h2 class="sec-title">2. 자세 선택</h2>
+      <div class="pills" id="posePills"></div>
+
+      <h2 class="sec-title">3. 망토 미리보기 종류</h2>
+      <div class="pills" id="capePills"></div>
+
+      <h2 class="sec-title">4. 세부 수치 조절</h2>
+      <div class="sliders" id="sliders"></div>
+
+      <div class="actions">
+        <button type="button" class="abtn save" id="btnSave">💾 게임에 저장</button>
+        <button type="button" class="abtn" id="btnCopy">📋 코드 복사</button>
+        <button type="button" class="abtn" id="btnResetPose">↺ 이 자세 초기화</button>
+        <button type="button" class="abtn warn" id="btnResetAll">↺ 전체 초기화</button>
+      </div>
+      <p class="status" id="statusMsg"></p>
+    </section>
+  </main>
+</div>
+
+<script type="module">
+import { ANIMALS, CAPES } from './js/games/launch/logic.js';
+import { ANIMAL_IDS, CAPE_IDS } from './js/games/launch/save.js';
+import { CAPE_FIT, CAPE_FIT_KEY, drawCape, resolveCapeFit } from './js/games/launch/render.js';
+
+const POSES = [
+  { id: 'idle', label: '출발전 (idle)' },
+  { id: 'fly', label: '공중 (fly)' },
+  { id: 'spin', label: '회전 (spin)' },
+  { id: 'land', label: '착지 (land)' },
+];
+
+const PARAMS = [
+  { key: 'nx', label: '좌우 위치 (X)', min: -0.40, max: 0.40, step: 0.01, fmt: (v) => v.toFixed(2) },
+  { key: 'ny', label: '상하 위치 (Y)', min: -0.45, max: 0.35, step: 0.01, fmt: (v) => v.toFixed(2) },
+  { key: 'sw', label: '어깨 폭', min: 0.08, max: 0.45, step: 0.01, fmt: (v) => v.toFixed(2) },
+  { key: 'len', label: '망토 길이', min: 0.15, max: 0.70, step: 0.01, fmt: (v) => v.toFixed(2) },
+  { key: 'deg', label: '각도 (°)', min: -180, max: 180, step: 1, fmt: (v) => `${Math.round(v)}°` },
+  { key: 'flare', label: '하단 퍼짐', min: 1.10, max: 2.80, step: 0.05, fmt: (v) => v.toFixed(2) },
+  { key: 'curl', label: '회전 휘어짐', min: -0.60, max: 0.60, step: 0.02, fmt: (v) => v.toFixed(2) },
+];
+
+// 저장된 커스텀 설정 로드
+function loadStored() {
+  try {
+    const raw = localStorage.getItem(CAPE_FIT_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch { return {}; }
+}
+const overrides = loadStored();
+
+function getFit(aid, pose) {
+  return resolveCapeFit(aid, pose, overrides);
+}
+function setFitField(aid, pose, key, val) {
+  if (!overrides[aid]) overrides[aid] = {};
+  if (!overrides[aid][pose]) overrides[aid][pose] = { ...getFit(aid, pose) };
+  overrides[aid][pose][key] = Number(val);
+}
+
+let curAnimal = 'penguin';
+let curPose = 'idle';
+let curCape = 'cosmic';
+let playing = true;
+let showGuide = true;
+let burning = false;
+let animTime = 0;
+
+// 스프라이트 프리로드
+const sprites = {};
+for (const aid of ANIMAL_IDS) {
+  for (const p of POSES) {
+    const im = new Image();
+    im.src = `./assets/launch/${aid}-${p.id}.png`;
+    sprites[`${aid}-${p.id}`] = im;
+  }
+}
+
+const statusEl = document.getElementById('statusMsg');
+function flashStatus(msg) {
+  statusEl.textContent = msg;
+}
+
+// UI 빌드
+const animalBox = document.getElementById('animalPills');
+const poseBox = document.getElementById('posePills');
+const capeBox = document.getElementById('capePills');
+const sliderBox = document.getElementById('sliders');
+const miniGrid = document.getElementById('miniGrid');
+const miniCanvases = {};
+
+function renderPills() {
+  animalBox.replaceChildren();
+  for (const aid of ANIMAL_IDS) {
+    const a = ANIMALS[aid];
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pill' + (curAnimal === aid ? ' on' : '');
+    b.textContent = `${a.emoji} ${a.name}`;
+    b.addEventListener('click', () => { curAnimal = aid; refreshAll(); });
+    animalBox.appendChild(b);
+  }
+  poseBox.replaceChildren();
+  for (const p of POSES) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pill' + (curPose === p.id ? ' on' : '');
+    b.textContent = p.label;
+    b.addEventListener('click', () => { curPose = p.id; refreshAll(); });
+    poseBox.appendChild(b);
+  }
+  capeBox.replaceChildren();
+  for (const cid of CAPE_IDS) {
+    const c = CAPES[cid];
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pill' + (curCape === cid ? ' on' : '');
+    const img = document.createElement('img');
+    img.src = `./assets/launch/cape-${cid}.svg`;
+    img.alt = c.name;
+    b.append(img, document.createTextNode(c.name));
+    b.addEventListener('click', () => { curCape = cid; renderPills(); });
+    capeBox.appendChild(b);
+  }
+}
+
+const sliderInputs = {};
+const sliderVals = {};
+for (const p of PARAMS) {
+  const row = document.createElement('div');
+  row.className = 'sl-row';
+  const lbl = document.createElement('label');
+  lbl.textContent = p.label;
+  lbl.htmlFor = `sl-${p.key}`;
+  const inp = document.createElement('input');
+  inp.type = 'range';
+  inp.id = `sl-${p.key}`;
+  inp.min = String(p.min);
+  inp.max = String(p.max);
+  inp.step = String(p.step);
+  const val = document.createElement('span');
+  val.className = 'sl-val';
+  inp.addEventListener('input', () => {
+    const v = parseFloat(inp.value);
+    setFitField(curAnimal, curPose, p.key, v);
+    val.textContent = p.fmt(v);
+  });
+  row.append(lbl, inp, val);
+  sliderBox.appendChild(row);
+  sliderInputs[p.key] = inp;
+  sliderVals[p.key] = val;
+}
+
+for (const p of POSES) {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'mini-card';
+  card.dataset.pose = p.id;
+  const cv = document.createElement('canvas');
+  cv.width = 120; cv.height = 120;
+  const sp = document.createElement('span');
+  sp.textContent = p.label.split(' ')[0];
+  card.append(cv, sp);
+  card.addEventListener('click', () => { curPose = p.id; refreshAll(); });
+  miniGrid.appendChild(card);
+  miniCanvases[p.id] = { card, cv };
+}
+
+function syncSliders() {
+  const fit = getFit(curAnimal, curPose);
+  for (const p of PARAMS) {
+    sliderInputs[p.key].value = String(fit[p.key]);
+    sliderVals[p.key].textContent = p.fmt(fit[p.key]);
+  }
+  for (const p of POSES) {
+    miniCanvases[p.id].card.className = 'mini-card' + (curPose === p.id ? ' on' : '');
+  }
+}
+
+function refreshAll() {
+  renderPills();
+  syncSliders();
+}
+
+// 토글 & 저장/복사/초기화 버튼
+const btnPlay = document.getElementById('btnPlay');
+btnPlay.addEventListener('click', () => {
+  playing = !playing;
+  btnPlay.className = 'tbtn' + (playing ? ' on' : '');
+  btnPlay.textContent = playing ? '⏸ 일시정지' : '▶ 재생';
+});
+const btnGuide = document.getElementById('btnGuide');
+btnGuide.addEventListener('click', () => {
+  showGuide = !showGuide;
+  btnGuide.className = 'tbtn' + (showGuide ? ' on' : '');
+});
+const btnBurn = document.getElementById('btnBurn');
+btnBurn.addEventListener('click', () => {
+  burning = !burning;
+  btnBurn.className = 'tbtn' + (burning ? ' on' : '');
+});
+
+document.getElementById('btnSave').addEventListener('click', () => {
+  try {
+    localStorage.setItem(CAPE_FIT_KEY, JSON.stringify(overrides));
+    flashStatus('✅ 저장 완료! 게임(index.html)에 바로 적용됩니다.');
+  } catch {
+    flashStatus('⚠️ 저장에 실패했습니다 (브라우저 저장소 제한).');
+  }
+});
+
+document.getElementById('btnCopy').addEventListener('click', async () => {
+  const full = {};
+  for (const aid of ANIMAL_IDS) {
+    full[aid] = {};
+    for (const p of POSES) full[aid][p.id] = getFit(aid, p.id);
+  }
+  const code = `export const CAPE_FIT = ${JSON.stringify(full, null, 2)};`;
+  try {
+    await navigator.clipboard.writeText(code);
+    flashStatus('📋 CAPE_FIT 코드가 클립보드에 복사되었습니다.');
+  } catch {
+    flashStatus('⚠️ 클립보드 복사가 차단되었습니다.');
+  }
+});
+
+document.getElementById('btnResetPose').addEventListener('click', () => {
+  if (overrides[curAnimal]) delete overrides[curAnimal][curPose];
+  syncSliders();
+  flashStatus('↺ 현재 자세를 기본값으로 되돌렸습니다. (저장을 누르면 반영)');
+});
+
+document.getElementById('btnResetAll').addEventListener('click', () => {
+  for (const k of Object.keys(overrides)) delete overrides[k];
+  try { localStorage.removeItem(CAPE_FIT_KEY); } catch { /* ignore */ }
+  syncSliders();
+  flashStatus('↺ 전체 설정을 기본값으로 초기화했습니다.');
+});
+
+// 캔버스 직접 드래그로 nx, ny 이동
+const mainCanvas = document.getElementById('mainCanvas');
+let drag = null;
+mainCanvas.addEventListener('pointerdown', (ev) => {
+  ev.preventDefault();
+  const fit = getFit(curAnimal, curPose);
+  drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, nx: fit.nx, ny: fit.ny };
+  mainCanvas.classList.add('dragging');
+  try { mainCanvas.setPointerCapture(ev.pointerId); } catch { /* ignore */ }
+});
+mainCanvas.addEventListener('pointermove', (ev) => {
+  if (!drag || ev.pointerId !== drag.id) return;
+  const rect = mainCanvas.getBoundingClientRect();
+  const drawW = rect.width * 0.68;
+  const nx = Math.max(-0.40, Math.min(0.40, Math.round((drag.nx + (ev.clientX - drag.x) / drawW) * 100) / 100));
+  const ny = Math.max(-0.45, Math.min(0.35, Math.round((drag.ny + (ev.clientY - drag.y) / drawW) * 100) / 100));
+  setFitField(curAnimal, curPose, 'nx', nx);
+  setFitField(curAnimal, curPose, 'ny', ny);
+  syncSliders();
+});
+const endDrag = () => {
+  if (!drag) return;
+  drag = null;
+  mainCanvas.classList.remove('dragging');
+};
+mainCanvas.addEventListener('pointerup', endDrag);
+mainCanvas.addEventListener('pointercancel', endDrag);
+
+function drawPreview(cv, aid, pose, t, guide) {
+  const g = cv.getContext('2d');
+  const w = cv.width, h = cv.height;
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = '#18113b';
+  g.fillRect(0, 0, w, h);
+
+  // 배경 격자
+  if (guide) {
+    g.strokeStyle = 'rgba(255,255,255,0.06)';
+    g.lineWidth = 1;
+    const step = w / 10;
+    for (let i = 1; i < 10; i++) {
+      g.beginPath(); g.moveTo(i * step, 0); g.lineTo(i * step, h); g.stroke();
+      g.beginPath(); g.moveTo(0, i * step); g.lineTo(w, i * step); g.stroke();
+    }
+  }
+
+  const img = sprites[`${aid}-${pose}`];
+  const drawW = w * 0.68;
+  const drawH = (img && img.complete && img.naturalWidth > 0) ? drawW * (img.naturalHeight / img.naturalWidth) : drawW;
+  const fit = getFit(aid, pose);
+  const inFlight = pose === 'fly' || pose === 'spin';
+
+  g.save();
+  g.translate(w / 2, h / 2);
+  if (img && img.complete && img.naturalWidth > 0) {
+    g.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+  }
+  drawCape(g, drawW, drawH, aid, inFlight ? t * (burning ? 24 : 15) : t * 3.8, curCape, inFlight, pose, t, burning, null, fit);
+
+  if (guide) {
+    const ax = fit.nx * drawW, ay = fit.ny * drawH;
+    g.strokeStyle = '#7cf0ff';
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.moveTo(ax - 8, ay); g.lineTo(ax + 8, ay);
+    g.moveTo(ax, ay - 8); g.lineTo(ax, ay + 8);
+    g.stroke();
+    g.fillStyle = '#ffd23f';
+    g.beginPath(); g.arc(ax, ay, 3.5, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+}
+
+refreshAll();
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  if (playing) animTime += dt;
+  drawPreview(mainCanvas, curAnimal, curPose, animTime, showGuide);
+  for (const p of POSES) {
+    drawPreview(miniCanvases[p.id].cv, curAnimal, p.id, animTime, false);
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

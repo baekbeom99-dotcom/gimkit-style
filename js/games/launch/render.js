@@ -980,10 +980,41 @@ function traceCapePath(g, L, R, hem, time, lenPx, inFlight) {
   g.closePath();
 }
 
+export const CAPE_FIT_KEY = 'gimkit-energy:launch:cape-fit:v1';
+let _fitOverrides = null;
+export function refreshCapeFitOverrides(storage = globalThis.localStorage) {
+  _fitOverrides = null;
+  try {
+    const raw = storage && storage.getItem(CAPE_FIT_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') _fitOverrides = parsed;
+    }
+  } catch { _fitOverrides = null; }
+  return _fitOverrides;
+}
+refreshCapeFitOverrides();
+
+export function resolveCapeFit(aid, pose, overrideMap = _fitOverrides) {
+  const base = (CAPE_FIT[aid] && CAPE_FIT[aid][pose]) || CAPE_FIT.penguin.idle;
+  const ov = overrideMap && overrideMap[aid] && overrideMap[aid][pose];
+  if (!ov || typeof ov !== 'object') return base;
+  const pick = (k, lo, hi) => (Number.isFinite(Number(ov[k])) ? clamp(Number(ov[k]), lo, hi) : base[k]);
+  return {
+    nx: pick('nx', -0.45, 0.45),
+    ny: pick('ny', -0.45, 0.45),
+    sw: pick('sw', 0.06, 0.55),
+    len: pick('len', 0.12, 0.8),
+    deg: pick('deg', -180, 180),
+    flare: pick('flare', 1.0, 3.0),
+    curl: pick('curl', -0.8, 0.8),
+  };
+}
+
 // 등급별 실시간 물리 천 망토 (다관절 리본 + 입체 주름 음영 + 등급별 이펙트/버클)
-function drawCape(g, iw, ih, aid, flap, capeId, inFlight, pose = 'fly', time = 0, burning = false, customOff = null) {
+export function drawCape(g, iw, ih, aid, flap, capeId, inFlight, pose = 'fly', time = 0, burning = false, customOff = null, fitOverride = null) {
   const st = CAPE_STYLE[capeId] || CAPE_STYLE.cloth;
-  const anc = (CAPE_FIT[aid] && CAPE_FIT[aid][pose]) || CAPE_FIT.penguin.idle;
+  const anc = fitOverride || resolveCapeFit(aid, pose);
   const s = Math.min(iw, ih);
   const halfShoulder = Math.max(4, iw * anc.sw * 0.5);
   const lenPx = Math.max(10, ih * anc.len * (burning ? 1.16 : inFlight ? 1.08 : 1));

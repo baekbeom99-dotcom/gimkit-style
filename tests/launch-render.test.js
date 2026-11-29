@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createFx, fxEvents, fxUpdate, drawLaunch, ZONES, zoneAt, spritePoseFor, CAPE_FIT, CAPE_STYLE } from '../js/games/launch/render.js';
+import { createFx, fxEvents, fxUpdate, drawLaunch, ZONES, zoneAt, spritePoseFor, CAPE_FIT, CAPE_STYLE, CAPE_FIT_KEY, resolveCapeFit, refreshCapeFitOverrides } from '../js/games/launch/render.js';
 import { createFlight, createCharge } from '../js/games/launch/logic.js';
 import { defaultSave, ANIMAL_IDS, CAPE_IDS } from '../js/games/launch/save.js';
 
@@ -54,6 +54,14 @@ test('CAPE_FIT covers every animal and 4 poses, and CAPE_STYLE covers all 5 cape
     const s = CAPE_STYLE[cid];
     assert.ok(s && Array.isArray(s.grad) && s.grad.length === 3 && s.trim && s.hem);
   }
+  const ov = { cat: { fly: { nx: 0.2, ny: -0.25, sw: 0.3, len: 0.5, deg: 40, flare: 2.2, curl: 0.1 } } };
+  const resolved = resolveCapeFit('cat', 'fly', ov);
+  assert.equal(resolved.nx, 0.2);
+  assert.equal(resolved.ny, -0.25);
+  assert.equal(resolved.deg, 40);
+  const store = { getItem: (k) => (k === CAPE_FIT_KEY ? JSON.stringify(ov) : null) };
+  assert.equal(refreshCapeFitOverrides(store).cat.fly.deg, 40);
+  refreshCapeFitOverrides(null);
 });
 
 test('draws every phase, zone, pad level, and cape without throwing, NaN, or unbalanced save/restore', () => {
