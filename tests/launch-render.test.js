@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createFx, fxEvents, fxUpdate, drawLaunch, ZONES, zoneAt } from '../js/games/launch/render.js';
+import { createFx, fxEvents, fxUpdate, drawLaunch, ZONES, zoneAt, spritePoseFor } from '../js/games/launch/render.js';
 import { createFlight, createCharge } from '../js/games/launch/logic.js';
 import { defaultSave, CAPE_IDS } from '../js/games/launch/save.js';
 
@@ -30,6 +30,16 @@ test('zones cover snow -> desert -> meadow -> jungle and cycle cleanly', () => {
   assert.equal(zoneAt(600).id, 'meadow');
   assert.equal(zoneAt(950).id, 'jungle');
   assert.equal(zoneAt(1260).id, 'snow');
+});
+
+test('spritePoseFor maps shop/charge/mash -> idle, flight -> fly/spin, landed -> land', () => {
+  assert.equal(spritePoseFor('shop', null), 'idle');
+  assert.equal(spritePoseFor('charge', null), 'idle');
+  assert.equal(spritePoseFor('mash', null), 'idle');
+  assert.equal(spritePoseFor('flight', { burn: 0, roll: 0 }), 'fly');
+  assert.equal(spritePoseFor('flight', { burn: 0.3, roll: 0 }), 'spin');
+  assert.equal(spritePoseFor('flight', { burn: 0, roll: 0.4 }), 'spin');
+  assert.equal(spritePoseFor('landed', { burn: 0, roll: 1 }), 'land');
 });
 
 test('draws every phase, zone, pad level, and cape without throwing, NaN, or unbalanced save/restore', () => {

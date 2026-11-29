@@ -109,9 +109,18 @@ export default {
       bottom.append(quit, msg, go);
       root.append(top, cards, bottom);
     }
-    function card(cls, emoji, title, sub, price, can, onClick) {
+    function card(cls, icon, title, sub, price, can, onClick) {
       const c = btn('la-card ' + cls + (can ? ' can' : ''), '', onClick);
-      c.append(el('div', 'la-emo', emoji), el('div', 'la-ct', title), el('div', 'la-cs', sub), el('div', 'la-cp', price));
+      const emo = el('div', 'la-emo');
+      if (icon && typeof icon === 'object' && icon.img) {
+        const im = el('img', 'la-cape-ico');
+        im.setAttribute('src', icon.img);
+        im.setAttribute('alt', title);
+        emo.appendChild(im);
+      } else {
+        emo.textContent = icon;
+      }
+      c.append(emo, el('div', 'la-ct', title), el('div', 'la-cs', sub), el('div', 'la-cp', price));
       return c;
     }
     function animalCard(id) {
@@ -143,7 +152,7 @@ export default {
       const owned = save.capes && save.capes.owned.includes(id);
       const sel = save.capes && save.capes.selected === id;
       const price = sel ? '장착됨' : owned ? '장착' : `🪙${cp.cost}`;
-      return card(sel ? 'sel' : owned ? 'owned' : '', cp.emoji, cp.name, cp.desc, price, owned || save.coins >= cp.cost, () => {
+      return card(sel ? 'sel' : owned ? 'owned' : '', { img: `assets/launch/cape-${id}-1.png` }, cp.name, cp.desc, price, owned || save.coins >= cp.cost, () => {
         if (owned) {
           selectCape(save, id);
           sfx('step');

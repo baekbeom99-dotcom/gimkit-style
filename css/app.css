@@ -499,7 +499,8 @@ body{background-color:#0c0820;
 .la-card.sel{background:#1f9a4a;box-shadow:0 3px 0 #0e5a28,inset 0 2px 0 rgba(255,255,255,.3)}
 .la-card.can:not(.owned):not(.sel){background:#3b2d86;box-shadow:0 3px 0 #1b1340,0 0 0 2px #ffe27a}
 .la-card:active{transform:translateY(2px)}
-.la-emo{font-size:30px;line-height:1.1}
+.la-emo{font-size:30px;line-height:1.1;height:34px;display:flex;align-items:center;justify-content:center}
+.la-cape-ico{width:34px;height:34px;object-fit:contain;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .la-ct{font-size:13px;font-weight:900;line-height:1.1;white-space:nowrap}
 .la-cs{font-size:10.5px;line-height:1.15;color:#d9d2ff;text-align:center;min-height:24px}
 .la-cp{font-size:13px;font-weight:900;color:#ffe27a;line-height:1.1}

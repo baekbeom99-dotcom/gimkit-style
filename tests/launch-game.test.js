@@ -90,6 +90,9 @@ test('shop capes tab shows only capes and buying/equipping persists', () => {
   tabs[2].dispatch('click', {}); // 🦸 망토 탭
   const capeCards = dock.find('la-card');
   assert.equal(capeCards.length, CAPE_IDS.length);
+  const capeImgs = dock.find('la-cape-ico');
+  assert.equal(capeImgs.length, CAPE_IDS.length);
+  assert.equal(capeImgs[0].attrs.src, 'assets/launch/cape-cloth-1.png');
   capeCards[0].dispatch('click', {}); // 코인 부족
   assert.deepEqual(D().save.capes.owned, []);
   D().giveCoins(200);

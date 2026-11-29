@@ -70,18 +70,26 @@ function blendedPalette(x) {
   };
 }
 
-// ---- AI 스프라이트 로더 (브라우저 전용, Node 안전) ----
-const AI_SPRITES = { penguin: 'assets/launch/penguin-fly.png' };
+// ---- AI 스프라이트 로더 (전 캐릭터 4모션 + 5종 망토 2프레임, 브라우저 전용 / Node 안전) ----
 const spriteCache = {};
-function getAiSprite(id) {
-  if (typeof Image === 'undefined' || !AI_SPRITES[id]) return null;
-  let img = spriteCache[id];
+function getSpriteImage(name) {
+  if (typeof Image === 'undefined' || !name) return null;
+  let img = spriteCache[name];
   if (!img) {
     img = new Image();
-    try { img.src = new URL(`../../../${AI_SPRITES[id]}`, import.meta.url).href; } catch { img.src = AI_SPRITES[id]; }
-    spriteCache[id] = img;
+    try { img.src = new URL(`../../../assets/launch/${name}.png`, import.meta.url).href; }
+    catch { img.src = `assets/launch/${name}.png`; }
+    spriteCache[name] = img;
   }
   return img.complete && img.naturalWidth > 0 ? img : null;
+}
+export function spritePoseFor(phase, f) {
+  if (phase === 'landed') return 'land';
+  if (f && phase === 'flight') {
+    if (f.burn > 0 || (f.roll > 0.05 && f.roll < 1)) return 'spin';
+    return 'fly';
+  }
+  return 'idle';
 }
 
 export function createFx(rng = Math.random) {
@@ -321,18 +329,21 @@ export function drawLaunch(g, w, h, view, fx, time = 0) {
     drawJetFlame(g, 0, sz * 0.34, sz * 0.62, time);
   }
 
-  // 캐릭터: 비행 중 AI 슈퍼맨 펭귄 스프라이트 우선 (나머지는 정밀 캔버스 뒷모습)
-  const aiImg = inFlight ? getAiSprite(A.id) : null;
+  // 캐릭터 4모션(출발전 idle / 공중 fly / 회전 spin / 착지 land): AI PNG 우선 + 캔버스 폴백
+  const pose = spritePoseFor(phase, f);
+  const aiImg = getSpriteImage(`${A.id}-${pose}`);
   if (aiImg) {
-    const iw = sz * 1.38, ih = iw * (aiImg.naturalHeight / aiImg.naturalWidth);
+    const kPose = pose === 'fly' ? 1.4 : pose === 'spin' ? 1.25 : 1.32;
+    const iw = sz * kPose, ih = iw * (aiImg.naturalHeight / aiImg.naturalWidth);
     g.drawImage(aiImg, -iw / 2, -ih / 2, iw, ih);
   } else {
     drawAnimalBack(g, A.id, sz * 1.1, phase === 'flight' ? time * 14 : time * 3, inFlight);
   }
 
-  // 장착한 망토 (등급별 색상·문양·펄럭임)
+  // 장착한 망토 (AI 2프레임 펄럭임 + 등급별 오라)
   if (capeId && (inFlight || phase === 'shop' || phase === 'charge' || phase === 'mash')) {
-    drawCape(g, sz, inFlight ? time * (f && f.burn > 0 ? 28 : 16) : time * 4, capeId, inFlight);
+    const burning = !!(f && f.burn > 0);
+    drawCape(g, sz, inFlight ? time * (burning ? 28 : 16) : time * 3.5, capeId, inFlight, pose, time, burning);
   }
   g.restore();
 
@@ -588,7 +599,7 @@ function drawObject(g, cam, o, time) {
   }
 }
 
-// 발사대: Lv 0..10 강화할수록 준비 화면이 화려하게 진화
+// 발사대: Lv 0..10 매 단계마다 눈에 띄는 시각적 진화
 function drawPad(g, cam, view, time) {
   const da = cam.depth(-4), db = cam.depth(4);
   if (db < 1) return;
@@ -598,65 +609,128 @@ function drawPad(g, cam, view, time) {
     g.moveTo(cam.sx(-lat, a), cam.sy(0, a)); g.lineTo(cam.sx(lat, a), cam.sy(0, a));
     g.lineTo(cam.sx(lat, b), cam.sy(0, b)); g.lineTo(cam.sx(-lat, b), cam.sy(0, b)); g.closePath(); g.fill();
   };
-  const outerCol = lv >= 8 ? '#6a44d6' : lv >= 5 ? '#c47b1c' : lv >= 2 ? '#59678a' : '#7a8296';
-  const deckCol = lv >= 9 ? '#ffe86a' : lv >= 5 ? '#ffd23f' : lv >= 2 ? '#98c8ff' : '#c9d2e8';
-  const coreCol = lv >= 9 ? '#ffffff' : lv >= 5 ? '#fff3a0' : lv >= 2 ? '#e0f2ff' : '#aab6d4';
-  q(TRACK_HALF, d0, db, outerCol);
+
+  // 데크 재질 및 색상 단계 (Lv 0 나무 -> Lv 1 강철 -> Lv 3 블루 네온 -> Lv 5 골드 -> Lv 9 플래티넘/코스믹)
+  const outerCol = lv === 0 ? '#785a3a' : lv < 3 ? '#586480' : lv < 5 ? '#2b4f8c' : lv < 8 ? '#b86f18' : lv < 10 ? '#5c33b8' : '#3a1a8a';
+  const deckCol = lv === 0 ? '#9c7850' : lv < 2 ? '#98a6c4' : lv < 5 ? '#6db8ff' : lv < 8 ? '#ffd23f' : lv < 10 ? '#ff7ad9' : '#fff08a';
+  const coreCol = lv === 0 ? '#b8946a' : lv < 2 ? '#cfd8eb' : lv < 5 ? '#dff3ff' : lv < 8 ? '#fff5b0' : '#ffffff';
+  q(TRACK_HALF + (lv >= 1 ? 0.15 : 0), d0, db, outerCol);
   q(TRACK_HALF * 0.9, d0, db, deckCol);
-  q(TRACK_HALF * 0.74, d0, db, coreCol);
+  q(TRACK_HALF * 0.72, d0, db, coreCol);
 
-  // 에너지 활주로 화살표 (레벨 높을수록 갯수와 속도 상승)
-  const arrows = lv >= 7 ? 4 : 3;
-  const speed = 4 + lv * 0.9;
-  g.fillStyle = lv >= 8 ? '#ff4d9a' : lv >= 5 ? '#ff7a1a' : '#ffb02e';
-  for (let k = 0; k < arrows; k++) {
-    const a = cam.depth(-3.2 + k * (5.6 / arrows)), b = a + 1.2;
-    if (a < 1.2) continue;
-    g.globalAlpha = 0.45 + 0.55 * Math.sin(time * speed - k * 1.1);
-    g.beginPath(); g.moveTo(cam.sx(0, b), cam.sy(0, b)); g.lineTo(cam.sx(-1.3, a), cam.sy(0, a)); g.lineTo(cam.sx(1.3, a), cam.sy(0, a)); g.closePath(); g.fill();
+  // Lv 1+: 사이드 안전 연석/노란 경고 줄무늬
+  if (lv >= 1) {
+    q(TRACK_HALF * 0.94, d0, db, lv >= 5 ? '#ffe680' : '#ffd23f');
+    q(TRACK_HALF * 0.88, d0, db, deckCol);
+    q(TRACK_HALF * 0.72, d0, db, coreCol);
   }
-  g.globalAlpha = 1;
 
-  // 사이드 네온 레일 (Lv 3+)
+  // Lv 2+: 빛나는 발사 유도 화살표(Lv 오를수록 수·속도·색상 강화)
+  if (lv >= 2) {
+    const arrows = lv >= 7 ? 5 : lv >= 4 ? 4 : 3;
+    const speed = 3.5 + lv * 1.05;
+    g.fillStyle = lv >= 9 ? '#ff3ad6' : lv >= 6 ? '#ff6a1a' : lv >= 3 ? '#29b6ff' : '#ffb02e';
+    for (let k = 0; k < arrows; k++) {
+      const a = cam.depth(-3.3 + k * (5.8 / arrows)), b = a + 1.15;
+      if (a < 1.2) continue;
+      g.globalAlpha = 0.4 + 0.6 * Math.sin(time * speed - k * 1.1);
+      g.beginPath(); g.moveTo(cam.sx(0, b), cam.sy(0, b)); g.lineTo(cam.sx(-1.35, a), cam.sy(0, a)); g.lineTo(cam.sx(1.35, a), cam.sy(0, a)); g.closePath(); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+
+  // Lv 3+: 사이드 발광 네온 레일
   if (lv >= 3) {
-    const railCol = lv >= 8 ? '#7cf0ff' : lv >= 5 ? '#ffe14d' : '#4cc3ff';
-    g.strokeStyle = railCol; g.lineWidth = 2.5 + lv * 0.25;
+    const railCol = lv >= 9 ? '#ff7aff' : lv >= 6 ? '#ffd23f' : '#3ad6ff';
+    g.strokeStyle = railCol; g.lineWidth = 2.5 + lv * 0.35;
     for (const side of [-1, 1]) {
-      g.beginPath(); g.moveTo(cam.sx(side * TRACK_HALF * 0.94, d0), cam.sy(0.05, d0));
-      g.lineTo(cam.sx(side * TRACK_HALF * 0.94, db), cam.sy(0.05, db)); g.stroke();
+      g.beginPath(); g.moveTo(cam.sx(side * TRACK_HALF * 0.96, d0), cam.sy(0.06, d0));
+      g.lineTo(cam.sx(side * TRACK_HALF * 0.96, db), cam.sy(0.06, db)); g.stroke();
     }
   }
 
-  // 양옆 게이트 기둥 + Lv별 에너지 오브/깃발/홀로그램 아치
-  for (const side of [-1, 1]) {
-    const d = cam.depth(-0.8), s = cam.scale(d);
-    const x = cam.sx(side * (TRACK_HALF + 0.45), d), y = cam.sy(0, d);
-    const ph = s * (2.0 + lv * 0.14);
-    g.fillStyle = lv >= 5 ? '#ffd23f' : '#e8324a'; g.fillRect(x - s * 0.14, y - ph, s * 0.28, ph);
-    g.fillStyle = '#fff'; g.fillRect(x - s * 0.14, y - ph * 0.72, s * 0.28, s * 0.28);
-    if (lv >= 3) {
-      const orbC = lv >= 8 ? '#ff5ea8' : lv >= 5 ? '#ffe14d' : '#3ad6ff';
-      safeRadialGlow(g, x, y - ph - s * 0.2, s * 0.85, orbC, 'rgba(0,0,0,0)');
-      g.fillStyle = orbC; g.beginPath(); g.arc(x, y - ph, s * 0.26, 0, TAU); g.fill();
-    }
-    if (lv >= 7) { // 흔들리는 챔피언 페넌트 깃발
-      const wv = Math.sin(time * 8 + side) * s * 0.16;
-      g.fillStyle = '#ff4d6d';
-      g.beginPath(); g.moveTo(x, y - ph * 0.88); g.lineTo(x + side * s * 0.95, y - ph * 0.78 + wv); g.lineTo(x, y - ph * 0.62); g.closePath(); g.fill();
+  // Lv 6+: 바닥 부스터 배기구 + 상승 스파크
+  if (lv >= 6) {
+    const dVent = cam.depth(-2.1);
+    if (dVent > 1.2) {
+      const sv = cam.scale(dVent), vx = cam.sx(0, dVent), vy = cam.sy(0.04, dVent);
+      safeRadialGlow(g, vx, vy, sv * (1.2 + lv * 0.12), lv >= 9 ? 'rgba(140,240,255,0.65)' : 'rgba(255,190,60,0.6)', 'rgba(0,0,0,0)');
+      g.fillStyle = lv >= 9 ? '#7cf0ff' : '#ffd23f';
+      for (let i = 0; i < 4 + (lv - 6); i++) {
+        const ph = (time * 1.6 + i * 0.27) % 1;
+        const sx = vx + Math.sin(i * 4.7) * sv * 1.3;
+        g.globalAlpha = 1 - ph;
+        g.fillRect(sx - 2, vy - ph * sv * 2.8, 4, 4);
+      }
+      g.globalAlpha = 1;
     }
   }
 
-  // Lv 8+: 상공 홀로그램 게이트 아치
-  if (lv >= 8) {
-    const d = cam.depth(-0.8), s = cam.scale(d);
-    const lx = cam.sx(-(TRACK_HALF + 0.45), d), rx = cam.sx(TRACK_HALF + 0.45, d);
-    const topY = cam.sy(0, d) - s * (2.0 + lv * 0.14);
-    g.save();
-    g.globalAlpha = 0.55 + 0.3 * Math.sin(time * 6);
-    g.strokeStyle = lv >= 10 ? '#ffd23f' : '#7cf0ff';
-    g.lineWidth = Math.max(2, s * 0.16);
-    g.beginPath(); g.moveTo(lx, topY); g.quadraticCurveTo((lx + rx) / 2, topY - s * 1.4, rx, topY); g.stroke();
-    g.restore();
+  // Lv 10: 중앙 코스믹 스타 문양
+  if (lv >= 10) {
+    const dc = cam.depth(-0.4), sc = cam.scale(dc);
+    if (dc > 1.2) {
+      const cx = cam.sx(0, dc), cy = cam.sy(0.06, dc);
+      safeRadialGlow(g, cx, cy, sc * 2.2, 'rgba(255,245,140,0.75)', 'rgba(255,245,140,0)');
+      g.fillStyle = '#fff8c2';
+      g.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const ang = time * 1.4 + (i * Math.PI) / 4;
+        const rr2 = (i % 2 === 0 ? 1.05 : 0.42) * sc;
+        if (i === 0) g.moveTo(cx + Math.cos(ang) * rr2, cy + Math.sin(ang) * rr2 * 0.45);
+        else g.lineTo(cx + Math.cos(ang) * rr2, cy + Math.sin(ang) * rr2 * 0.45);
+      }
+      g.closePath(); g.fill();
+    }
+  }
+
+  // 게이트 기둥 (Lv 0~3: 1쌍, Lv 4+: 앞뒤 2쌍 발사 회랑)
+  const gateZs = lv >= 4 ? [-1.6, 0.8] : [-0.8];
+  for (const gz of gateZs) {
+    const d = cam.depth(gz);
+    if (d < 1.2) continue;
+    const s = cam.scale(d);
+    const ph = s * (1.8 + lv * 0.16);
+    for (const side of [-1, 1]) {
+      const x = cam.sx(side * (TRACK_HALF + 0.45), d), y = cam.sy(0, d);
+      g.fillStyle = lv === 0 ? '#8a5a2b' : lv >= 5 ? '#ffd23f' : '#e8324a';
+      g.fillRect(x - s * 0.14, y - ph, s * 0.28, ph);
+      g.fillStyle = lv >= 8 ? '#7cf0ff' : '#fff';
+      g.fillRect(x - s * 0.14, y - ph * 0.72, s * 0.28, s * 0.26);
+
+      if (lv >= 3) { // 빛나는 에너지 오브
+        const orbC = lv >= 9 ? '#ff5ea8' : lv >= 5 ? '#ffe14d' : '#3ad6ff';
+        safeRadialGlow(g, x, y - ph - s * 0.15, s * 0.9, orbC, 'rgba(0,0,0,0)');
+        g.fillStyle = orbC; g.beginPath(); g.arc(x, y - ph, s * 0.27, 0, TAU); g.fill();
+      }
+      if (lv >= 5 && gz === gateZs[0]) { // Lv 5+: 챔프 페넌트 깃발
+        const wv = Math.sin(time * 8 + side) * s * 0.18;
+        g.fillStyle = lv >= 9 ? '#8a3ffc' : '#ff4d6d';
+        g.beginPath(); g.moveTo(x, y - ph * 0.88); g.lineTo(x + side * s * 1.05, y - ph * 0.76 + wv); g.lineTo(x, y - ph * 0.6); g.closePath(); g.fill();
+      }
+      if (lv >= 7 && gz === gateZs[0]) { // Lv 7+: 측면 부스터 포드 & 불꽃
+        const podX = x + side * s * 0.55, podY = y - s * 0.55;
+        g.fillStyle = '#2d3566'; roundRect(g, podX - s * 0.28, podY - s * 0.45, s * 0.56, s * 0.9, s * 0.16); g.fill();
+        const fLen = s * (0.55 + 0.2 * Math.sin(time * 24 + side));
+        g.fillStyle = lv >= 9 ? '#7cf0ff' : '#ff9a3c';
+        g.beginPath(); g.moveTo(podX - s * 0.15, podY + s * 0.42); g.lineTo(podX, podY + s * 0.42 + fLen); g.lineTo(podX + s * 0.15, podY + s * 0.42); g.closePath(); g.fill();
+      }
+    }
+
+    // Lv 8+: 상공 홀로그램 게이트 아치 (Lv 9 이중 / Lv 10 무지개 오로라)
+    if (lv >= 8) {
+      const lx = cam.sx(-(TRACK_HALF + 0.45), d), rx = cam.sx(TRACK_HALF + 0.45, d);
+      const topY = cam.sy(0, d) - ph;
+      const arches = lv >= 10 ? ['#ffd23f', '#7cf0ff', '#ff5ea8'] : lv >= 9 ? ['#ff5ea8', '#ffd23f'] : ['#7cf0ff'];
+      arches.forEach((col, idx) => {
+        g.save();
+        g.globalAlpha = 0.55 + 0.3 * Math.sin(time * 6 - idx);
+        g.strokeStyle = col;
+        g.lineWidth = Math.max(2, s * (0.16 - idx * 0.03));
+        g.beginPath(); g.moveTo(lx, topY); g.quadraticCurveTo((lx + rx) / 2, topY - s * (1.35 + idx * 0.45), rx, topY); g.stroke();
+        g.restore();
+      });
+    }
   }
 }
 
@@ -688,9 +762,28 @@ function drawMashGauge(g, w, h, m) {
   g.fillText(`${m.taps}번 · ${Math.max(0, MASH_SEC - fin(m.t)).toFixed(1)}초`, w / 2, by + bh + h * 0.045);
 }
 
-// 등급별 망토(색상·금빛 테두리·날개/불꽃/별빛 디테일)
-function drawCape(g, s, flap, capeId, inFlight) {
+// 등급별 AI 망토(2프레임 자연스러운 펄럭임 + 오라 + 캔버스 폴백)
+function drawCape(g, s, flap, capeId, inFlight, pose = 'fly', time = 0, burning = false) {
   const c = CAPES[capeId] || CAPES.cloth;
+  const frame = inFlight ? (Math.floor(time * (burning ? 14 : 9)) % 2) + 1 : 1;
+  const capeImg = getSpriteImage(`cape-${capeId}-${frame}`);
+  if (capeImg) {
+    g.save();
+    if (capeId === 'cosmic' || capeId === 'phoenix') {
+      safeRadialGlow(g, 0, s * 0.15, s * 0.7, c.trim, 'rgba(0,0,0,0)');
+    }
+    const waveX = 1 + (inFlight ? 0.09 : 0.03) * Math.sin(flap);
+    const waveY = 1 + (inFlight ? 0.05 : 0.02) * Math.cos(flap * 1.1);
+    const skew = inFlight ? 0.08 * Math.sin(flap * 0.8) : 0.02 * Math.sin(flap);
+    const kW = pose === 'spin' ? 0.92 : inFlight ? 1.16 : 0.98;
+    const cw = s * kW, ch = cw * (capeImg.naturalHeight / capeImg.naturalWidth);
+    g.translate(0, pose === 'idle' ? -s * 0.08 : -s * 0.02);
+    g.transform(waveX, skew, 0, waveY, 0, 0);
+    if (pose === 'spin') g.globalAlpha = 0.82;
+    g.drawImage(capeImg, -cw / 2, -ch * 0.18, cw, ch);
+    g.restore();
+    return;
+  }
   const wv = Math.sin(flap) * s * (inFlight ? 0.09 : 0.03);
   const flare = inFlight ? 0.62 : 0.42;
   const drop = inFlight ? 0.68 : 0.44;
@@ -715,7 +808,6 @@ function drawCape(g, s, flap, capeId, inFlight) {
   g.closePath();
   g.fill();
   g.stroke();
-  // 어깨 클래스프 금장
   g.fillStyle = c.trim;
   g.beginPath(); g.arc(-s * 0.22, -s * 0.11, s * 0.055, 0, TAU); g.arc(s * 0.22, -s * 0.11, s * 0.055, 0, TAU); g.fill();
   if (capeId === 'cosmic') {

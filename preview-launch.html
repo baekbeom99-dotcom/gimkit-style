@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>사부작스쿨 — 애니멀X 시각·AI 스프라이트 미리보기</title>
+<title>사부작스쿨 — 애니멀X AI 스프라이트 · 발사대 · 환경 미리보기</title>
 <style>
   :root {
     --bg: #130d2e;
@@ -22,7 +22,7 @@
     font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
     padding: 20px 16px 36px;
   }
-  .wrap { max-width: 980px; margin: 0 auto; }
+  .wrap { max-width: 1020px; margin: 0 auto; }
   header {
     display: flex;
     flex-wrap: wrap;
@@ -33,27 +33,53 @@
   }
   h1 { margin: 0; font-size: 24px; font-weight: 900; color: var(--accent); }
   .sub { margin: 0; font-size: 14px; color: var(--muted); }
-  .hero-ai {
+  .panel {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 14px;
     margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
   }
-  .hero-ai img {
-    width: 120px;
-    height: 120px;
-    object-fit: contain;
-    background: radial-gradient(circle, rgba(124,240,255,0.22), rgba(15,10,40,0.65));
-    border-radius: 14px;
+  .panel h2 { margin: 0 0 10px; font-size: 16px; color: var(--accent); }
+  .sprite-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .sp-card {
+    background: rgba(15,10,40,0.65);
+    border-radius: 12px;
     padding: 8px;
+    text-align: center;
   }
-  .hero-ai h2 { margin: 0 0 6px; font-size: 17px; color: var(--accent); }
-  .hero-ai p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .sp-card h3 { margin: 0 0 6px; font-size: 13px; color: var(--text); }
+  .sp-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .sp-row img, .cape-row img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    padding: 2px;
+  }
+  .cape-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+  }
+  .cape-item {
+    background: rgba(15,10,40,0.65);
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    font-size: 12px;
+  }
+  .cape-item b { display: block; margin-top: 6px; color: var(--accent); }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -82,46 +108,73 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>애니멀X — 환경·발사대·AI 비행 스프라이트 미리보기</h1>
-    <p class="sub">설원·사막·초원·정글 + 강화 발사대 + AI 슈퍼맨 펭귄(테스트용 1종) + 망토 + 코인</p>
+    <h1>애니멀X — 6종 캐릭터 4모션 · 5종 망토 · Lv.0~10 발사대 미리보기</h1>
+    <p class="sub">출발전(idle) · 공중(fly) · 회전(spin) · 착지(land) + 펄럭이는 망토 + 4구간 환경</p>
   </header>
-  <section class="hero-ai">
-    <img src="./assets/launch/penguin-fly.png" alt="테스트용 AI 펭귄 슈퍼맨 비행 스프라이트">
-    <div>
-      <h2>테스트용 AI 스프라이트: 펭귄 (뒷모습 슈퍼맨 비행 자세)</h2>
-      <p>투명 배경 RGBA (`240×256`)로 배경 제거 후 적용했습니다.<br>장착한 망토 등급(무명·비단·바람·불꽃·전설)은 이 위로 동적으로 펄럭이게 합성됩니다.</p>
-    </div>
+
+  <section class="panel">
+    <h2>🐾 캐릭터 6종 × 4모션 (출발전 · 공중 · 회전 · 착지)</h2>
+    <div class="sprite-grid" id="animalsGrid"></div>
   </section>
+
+  <section class="panel">
+    <h2>🦸 망토 5종 (상점 아이콘 겸 비행 펄럭임 2프레임)</h2>
+    <div class="cape-row" id="capesGrid"></div>
+  </section>
+
   <div class="grid">
-    <section class="card"><h2>❄ 설원 · Lv.0 vs Lv.10 발사대 (준비)</h2><canvas id="c0" width="360" height="320"></canvas></section>
-    <section class="card"><h2>🏜 사막 · AI 펭귄 + 불꽃 망토 + 코인</h2><canvas id="c1" width="360" height="320"></canvas></section>
-    <section class="card"><h2>🌿 초원 · 공중 재추진 회전 + 속도선</h2><canvas id="c2" width="360" height="320"></canvas></section>
+    <section class="card"><h2>❄ 설원 · Lv.0 → Lv.10 발사대 변화</h2><canvas id="c0" width="360" height="320"></canvas></section>
+    <section class="card"><h2>🏜 사막 · AI 비행 + 불꽃 망토 + 코인</h2><canvas id="c1" width="360" height="320"></canvas></section>
+    <section class="card"><h2>🌿 초원 · 공중 재추진 회전모션 + 속도선</h2><canvas id="c2" width="360" height="320"></canvas></section>
     <section class="card"><h2>🌴 정글 · 전설 망토 + 거대 야자수 가로수</h2><canvas id="c3" width="360" height="320"></canvas></section>
   </div>
 </div>
 <script type="module">
-import { createFlight, createCharge } from './js/games/launch/logic.js';
-import { createFx, fxEvents, fxUpdate, drawLaunch } from './js/games/launch/render.js';
-import { defaultSave } from './js/games/launch/save.js';
+import { ANIMALS, CAPES, createFlight } from './js/games/launch/logic.js';
+import { createFx, fxUpdate, drawLaunch } from './js/games/launch/render.js';
+import { defaultSave, ANIMAL_IDS, CAPE_IDS } from './js/games/launch/save.js';
+
+const ag = document.getElementById('animalsGrid');
+for (const id of ANIMAL_IDS) {
+  const a = ANIMALS[id];
+  const card = document.createElement('div');
+  card.className = 'sp-card';
+  card.innerHTML = `<h3>${a.emoji} ${a.name}</h3><div class="sp-row">
+    <img src="./assets/launch/${id}-idle.png" alt="${a.name} 출발전">
+    <img src="./assets/launch/${id}-fly.png" alt="${a.name} 공중">
+    <img src="./assets/launch/${id}-spin.png" alt="${a.name} 회전">
+    <img src="./assets/launch/${id}-land.png" alt="${a.name} 착지">
+  </div>`;
+  ag.appendChild(card);
+}
+
+const cg = document.getElementById('capesGrid');
+for (const cid of CAPE_IDS) {
+  const cp = CAPES[cid];
+  const item = document.createElement('div');
+  item.className = 'cape-item';
+  item.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+    <img src="./assets/launch/cape-${cid}-1.png" alt="${cp.name} 1">
+    <img src="./assets/launch/cape-${cid}-2.png" alt="${cp.name} 2">
+  </div><b>${cp.name} (🪙${cp.cost})</b><span>${cp.desc}</span>`;
+  cg.appendChild(item);
+}
 
 const seeded = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 
 function makePrep() {
   const save = defaultSave();
-  save.pad.power = 10;
+  save.pad.power = 0;
   save.capes = { owned: ['cosmic'], selected: 'cosmic' };
-  const fx = createFx(seeded(1));
-  return { view: { phase: 'shop', save }, fx, mode: 'prep' };
+  return { view: { phase: 'shop', save }, fx: createFx(seeded(1)), mode: 'prep' };
 }
 
-function makeZoneScene(startX, capeId, burnMode) {
+function makeZoneScene(startX, animalId, capeId, burnMode) {
   const save = defaultSave();
+  save.animals = { owned: [animalId], selected: animalId };
   save.capes = { owned: [capeId], selected: capeId };
-  const f = createFlight({ power: 10, thrusts: 4, animal: 'penguin', padLv: 10, cape: capeId, rng: seeded(5 + Math.round(startX)) });
-  f.x = startX;
-  f.y = 4.2;
-  f.vx = 42;
-  f.vy = 1.2;
+  const f = createFlight({ power: 10, thrusts: 4, animal: animalId, padLv: 10, cape: capeId, rng: seeded(5 + Math.round(startX)) });
+  f.x = startX; f.y = 4.2; f.vx = 42; f.vy = 1.2;
   f.objects = [
     { kind: 'ring', x: startX + 20, y: 4.5, r: 2.4, used: false },
     { kind: 'box', x: startX + 34, y: 4.2, r: 1.8, used: false },
@@ -134,9 +187,9 @@ function makeZoneScene(startX, capeId, burnMode) {
 
 const cards = [
   { el: document.getElementById('c0'), ...makePrep() },
-  { el: document.getElementById('c1'), ...makeZoneScene(290, 'phoenix', false) },
-  { el: document.getElementById('c2'), ...makeZoneScene(610, 'wind', true) },
-  { el: document.getElementById('c3'), ...makeZoneScene(950, 'cosmic', false) },
+  { el: document.getElementById('c1'), ...makeZoneScene(290, 'penguin', 'phoenix', false) },
+  { el: document.getElementById('c2'), ...makeZoneScene(610, 'fox', 'wind', true) },
+  { el: document.getElementById('c3'), ...makeZoneScene(950, 'dragon', 'cosmic', false) },
 ];
 
 let last = performance.now();
@@ -145,13 +198,15 @@ function tick(now) {
   last = now;
   const t = now / 1000;
   for (const c of cards) {
-    if (c.mode === 'fly') {
+    if (c.mode === 'prep') {
+      c.view.save.pad.power = Math.floor(t / 0.8) % 11;
+    } else {
       const f = c.view.flight;
       f.x += f.vx * dt;
       if (f.x > c.baseX + 80) f.x = c.baseX;
       f.y = 4.0 + Math.sin(t * 2) * 0.8;
       for (const o of f.objects) o.x = f.x + 18 + (o.r === 2.4 ? 4 : 18);
-      if (c.baseX === 610) { f.burn = 0.4; f.spin = (t * 2.1) % 1; }
+      if (c.baseX === 610) { f.burn = 0.4; f.spin = (t * 2.2) % 1; }
     }
     fxUpdate(c.fx, dt, c.view);
     drawLaunch(c.el.getContext('2d'), 360, 320, c.view, c.fx, t);
