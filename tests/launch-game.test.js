@@ -52,7 +52,7 @@ test('module flags, title 애니멀X, and registry', () => {
 test('full loop: shop -> charge -> mash -> flight -> landed saves coins/best', () => {
   const { game, dock, store, calls, D } = setup();
   assert.equal(D().phase, 'shop');
-  assert.equal(dock.find('la-card').length, 6);
+  assert.equal(dock.find('la-card').length, 10);
   click(dock, 'la-go');
   assert.equal(D().phase, 'charge');
   answer(dock, 0);

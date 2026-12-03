@@ -94,7 +94,7 @@ export default {
       const top = el('div', 'la-top');
       top.append(el('div', 'la-coins', `🪙 ${save.coins}`));
       const tabs = el('div', 'la-tabs');
-      [['animals', '🐾 동물'], ['upgrades', '⚙ 발사대'], ['capes', '🦸 망토']].forEach(([id, label]) => {
+      [['animals', '🐾 동물'], ['upgrades', '⚙ 발사대'], ['capes', '🚀 장비']].forEach(([id, label]) => {
         const b = btn('la-tab' + (tab === id ? ' on' : ''), label, () => { tab = id; flash = ''; buildShop(); });
         tabs.appendChild(b);
       });
@@ -128,7 +128,7 @@ export default {
       const a = ANIMALS[id], owned = save.animals.owned.includes(id), sel = save.animals.selected === id;
       const price = sel ? '선택됨' : owned ? '선택' : `🪙${a.cost}`;
       return card(sel ? 'sel' : owned ? 'owned' : '', a.emoji, a.name, `파워 ×${a.power}`, price, owned || save.coins >= a.cost, () => {
-        if (owned) { selectAnimal(save, id); sfx('step'); } else if (buyAnimal(save, id)) { sfx('correct'); say(`${a.name} 획득!`); } else { sfx('wrong'); say('코인이 부족해요'); }
+        if (owned) { selectAnimal(save, id); preloadLaunchSprites(id); sfx('step'); } else if (buyAnimal(save, id)) { preloadLaunchSprites(id); sfx('correct'); say(`${a.name} 획득!`); } else { sfx('wrong'); say('코인이 부족해요'); }
         persist(); setScore(); buildShop();
       });
     }
@@ -291,12 +291,13 @@ export default {
       const cp = flight.cape && CAPES[flight.cape];
       const z = zoneAt(flight.x);
       const thr = flight.thrustsLeft + (flight.burn > 0 ? 1 : 0);
-      dockEl.flyTip.textContent = `${z.icon} ${z.name} · ${cp ? `${cp.emoji} ${cp.name} 글라이딩` : '맨몸 비행'}${thr > 0 ? ` · 🔥재추진 ×${thr}` : ''}`;
+      const wrp = flight.warpsLeft || 0;
+      dockEl.flyTip.textContent = `${z.icon} ${z.name} · ${cp ? `${cp.emoji} ${cp.name}` : '맨몸 비행'}${thr > 0 ? ` · 🔥×${thr}` : ''}${wrp > 0 ? ` · 🌀×${wrp}` : ''}`;
     }
     function onLanded() {
       phase = 'landed';
       const d = flight.distance;
-      const gain = coinsFor(d, save.animals.selected) + flight.bonusCoins;
+      const gain = Math.max(1, Math.round((coinsFor(d, save.animals.selected) + flight.bonusCoins) * (flight.coinMult || 1)));
       save.coins += gain;
       const record = d > save.best;
       if (record) save.best = d;
@@ -382,6 +383,7 @@ export default {
               for (const e of evs) {
                 if (e.type === 'ring' || e.type === 'box') sfx('correct');
                 else if (e.type === 'thrust') sfx('magic');
+                else if (e.type === 'warp') sfx('clear');
                 else if (e.type === 'hit') sfx('hit');
               }
             }

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="bh-title">
+  <title id="bh-title">블랙홀 드라이브</title>
+  <defs>
+    <radialGradient id="bh-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="42%" stop-color="#090418"/>
+      <stop offset="62%" stop-color="#8a3ffc"/>
+      <stop offset="82%" stop-color="#ff5ea8"/>
+      <stop offset="100%" stop-color="#ff5ea8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bh-disk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6ad5"/>
+      <stop offset="50%" stop-color="#ffe678"/>
+      <stop offset="100%" stop-color="#7cf0ff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="27" fill="url(#bh-halo)"/>
+  <ellipse cx="32" cy="32" rx="26" ry="8.5" transform="rotate(-18 32 32)" fill="none" stroke="url(#bh-disk)" stroke-width="4.2"/>
+  <circle cx="32" cy="32" r="12.5" fill="#080316" stroke="#c58bff" stroke-width="2.2"/>
+  <path d="M9 39 A26 8.5 -18 0 0 55 25" fill="none" stroke="#fff7b8" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="13" cy="18" r="2" fill="#7cf0ff"/>
+  <circle cx="52" cy="46" r="2" fill="#ffe678"/>
+</svg>

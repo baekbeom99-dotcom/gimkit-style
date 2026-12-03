@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="ss-title">
+  <title id="ss-title">스타쉽 추진기</title>
+  <defs>
+    <linearGradient id="ss-hull" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#c4d6ff"/>
+      <stop offset="100%" stop-color="#5d6cb8"/>
+    </linearGradient>
+    <linearGradient id="ss-jet" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#fff6b8"/>
+      <stop offset="45%" stop-color="#ff6ad5"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <g id="ss-exhaust">
+    <path d="M13 44 L17 57 L21 44 Z" fill="url(#ss-jet)"/>
+    <path d="M43 44 L47 57 L51 44 Z" fill="url(#ss-jet)"/>
+    <path d="M25 44 L32 61 L39 44 Z" fill="url(#ss-jet)"/>
+    <ellipse cx="32" cy="52" rx="11" ry="2.6" fill="none" stroke="#7cf0ff" stroke-width="1.6"/>
+  </g>
+  <g id="ss-ship">
+    <polygon points="22,22 7,38 14,44 24,36" fill="#ffd23f" stroke="#1b1340" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="42,22 57,38 50,44 40,36" fill="#ffd23f" stroke="#1b1340" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M32 7 C40 15 42 26 42 44 L22 44 C22 26 24 15 32 7 Z" fill="url(#ss-hull)" stroke="#1b1340" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="32" cy="24" r="5" fill="#4ce8ff" stroke="#1b1340" stroke-width="2"/>
+    <circle cx="30.5" cy="22.5" r="1.6" fill="#ffffff"/>
+    <path d="M23 36 L41 36" stroke="#8a3ffc" stroke-width="3.2"/>
+  </g>
+</svg>

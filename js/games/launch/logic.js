@@ -2,23 +2,36 @@
 import { ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX, CAPE_OFFSET_LIMIT } from './save.js';
 
 // ---- 데이터 ----
-// power: 발사 속도 배율, bounce: 바운스 반발, drag: 공기저항 배율(작을수록 멀리)
+// power: 발사 속도 배율, bounce: 바운스 반발, drag: 공기저항 배율(작을수록 멀리), lift: 고유 양력, scale: 덩치 배율
 export const ANIMALS = {
-  penguin: { id: 'penguin', name: '펭귄', emoji: '🐧', cost: 0, power: 1.0, bounce: 0.45, drag: 1.0, lift: 0.00 },
-  cat: { id: 'cat', name: '고양이', emoji: '🐱', cost: 250, power: 1.25, bounce: 0.5, drag: 0.90, lift: 0.05 },
-  bunny: { id: 'bunny', name: '토끼', emoji: '🐰', cost: 750, power: 1.5, bounce: 0.7, drag: 0.82, lift: 0.10 },
-  fox: { id: 'fox', name: '여우', emoji: '🦊', cost: 2000, power: 1.85, bounce: 0.55, drag: 0.72, lift: 0.16 },
-  bear: { id: 'bear', name: '곰', emoji: '🐻', cost: 5000, power: 2.25, bounce: 0.35, drag: 0.64, lift: 0.22 },
-  dragon: { id: 'dragon', name: '용', emoji: '🐲', cost: 12000, power: 2.8, bounce: 0.5, drag: 0.50, lift: 0.30 },
+  penguin:  { id: 'penguin',  name: '펭귄',   emoji: '🐧', cost: 0,      power: 1.0,  bounce: 0.45, drag: 1.00, lift: 0.00, scale: 1.00, fx: null },
+  cat:      { id: 'cat',      name: '고양이', emoji: '🐱', cost: 250,    power: 1.25, bounce: 0.50, drag: 0.90, lift: 0.05, scale: 1.06, fx: null },
+  bunny:    { id: 'bunny',    name: '토끼',   emoji: '🐰', cost: 750,    power: 1.50, bounce: 0.70, drag: 0.82, lift: 0.10, scale: 1.12, fx: null },
+  fox:      { id: 'fox',      name: '여우',   emoji: '🦊', cost: 2000,   power: 1.85, bounce: 0.55, drag: 0.72, lift: 0.16, scale: 1.20, fx: null },
+  bear:     { id: 'bear',     name: '곰',     emoji: '🐻', cost: 5000,   power: 2.25, bounce: 0.35, drag: 0.64, lift: 0.22, scale: 1.32, fx: null },
+  dragon:   { id: 'dragon',   name: '용',     emoji: '🐲', cost: 12000,  power: 2.80, bounce: 0.50, drag: 0.50, lift: 0.30, scale: 1.50, fx: 'emerald' },
+  unicorn:  { id: 'unicorn',  name: '유니콘', emoji: '🦄', cost: 30000,  power: 3.60, bounce: 0.55, drag: 0.42, lift: 0.36, scale: 1.62, fx: 'rainbow' },
+  griffin:  { id: 'griffin',  name: '그리핀', emoji: '🦅', cost: 75000,  power: 4.60, bounce: 0.50, drag: 0.35, lift: 0.42, scale: 1.74, fx: 'feather' },
+  phoenix:  { id: 'phoenix',  name: '피닉스', emoji: '🔥', cost: 180000, power: 6.00, bounce: 0.55, drag: 0.28, lift: 0.48, scale: 1.88, fx: 'flame' },
+  starlord: { id: 'starlord', name: '우주룡', emoji: '🌌', cost: 450000, power: 8.00, bounce: 0.60, drag: 0.22, lift: 0.54, scale: 2.05, fx: 'galaxy' },
 };
 
-// 망토(아이템): 비쌀수록 가격이 오르고 글라이딩 성능(중력 감소 lift + 공기저항 감소 drag)도 상승한다.
+// 비행 장비(망토 5종 -> 로켓 5종 -> 차원 워프 엔진 4종): 비쌀수록 활공·추진·특수능력이 강력해진다.
 export const CAPES = {
-  cloth: { id: 'cloth', name: '무명 망토', emoji: '🧣', cost: 150, lift: 0.14, drag: 0.92, color: '#e22634', trim: '#ffd640', desc: '하강 -14% · 저항 -8%' },
-  silk: { id: 'silk', name: '비단 망토', emoji: '🪁', cost: 500, lift: 0.25, drag: 0.84, color: '#2b7fff', trim: '#fff1a8', desc: '하강 -25% · 저항 -16%' },
-  wind: { id: 'wind', name: '바람 망토', emoji: '🕊', cost: 1400, lift: 0.36, drag: 0.75, color: '#27c27c', trim: '#e0fff2', desc: '하강 -36% · 저항 -25%' },
-  phoenix: { id: 'phoenix', name: '불꽃 망토', emoji: '🔥', cost: 3500, lift: 0.46, drag: 0.66, color: '#ff6a1a', trim: '#ffe259', desc: '하강 -46% · 저항 -34%' },
-  cosmic: { id: 'cosmic', name: '전설 망토', emoji: '🌌', cost: 8500, lift: 0.56, drag: 0.56, color: '#8a3ffc', trim: '#7cf0ff', desc: '하강 -56% · 저항 -44%' },
+  cloth:     { id: 'cloth',     kind: 'cape',   name: '무명 망토',     emoji: '🧣', cost: 150,      lift: 0.14, drag: 0.92, color: '#e22634', trim: '#ffd640', desc: '하강 -14% · 저항 -8%' },
+  silk:      { id: 'silk',      kind: 'cape',   name: '비단 망토',     emoji: '🪁', cost: 500,      lift: 0.25, drag: 0.84, color: '#2b7fff', trim: '#fff1a8', desc: '하강 -25% · 저항 -16%' },
+  wind:      { id: 'wind',      kind: 'cape',   name: '바람 망토',     emoji: '🕊', cost: 1400,     lift: 0.36, drag: 0.75, color: '#27c27c', trim: '#e0fff2', desc: '하강 -36% · 저항 -25%' },
+  phoenix:   { id: 'phoenix',   kind: 'cape',   name: '불꽃 망토',     emoji: '🔥', cost: 3500,     lift: 0.46, drag: 0.66, color: '#ff6a1a', trim: '#ffe259', desc: '하강 -46% · 저항 -34%' },
+  cosmic:    { id: 'cosmic',    kind: 'cape',   name: '전설 망토',     emoji: '🌌', cost: 8500,     lift: 0.56, drag: 0.56, color: '#8a3ffc', trim: '#7cf0ff', desc: '하강 -56% · 저항 -44%' },
+  firework:  { id: 'firework',  kind: 'rocket', name: '폭죽 로켓',     emoji: '🧨', cost: 20000,    lift: 0.60, drag: 0.52, extraThrusts: 1, vxBonus: 0.08, color: '#e01e37', trim: '#ffe76b', desc: '🚀 재추진+1 · 활공 60%' },
+  steam:     { id: 'steam',     kind: 'rocket', name: '스팀 제트팩',   emoji: '⚙',  cost: 48000,    lift: 0.64, drag: 0.47, extraThrusts: 1, vxBonus: 0.16, color: '#d49338', trim: '#fff4c2', desc: '🚀 재추진+1 · 속도+16%' },
+  turbo:     { id: 'turbo',     kind: 'rocket', name: '터보 로켓',     emoji: '🚀', cost: 110000,   lift: 0.68, drag: 0.42, extraThrusts: 2, vxBonus: 0.25, color: '#2276e8', trim: '#5ee7ff', desc: '🚀 재추진+2 · 속도+25%' },
+  plasma:    { id: 'plasma',    kind: 'rocket', name: '플라즈마 팩',   emoji: '⚡', cost: 260000,   lift: 0.72, drag: 0.37, extraThrusts: 2, vxBonus: 0.35, color: '#1cd4ff', trim: '#c58bff', desc: '⚡ 재추진+2 · 속도+35%' },
+  starship:  { id: 'starship',  kind: 'rocket', name: '스타쉽 엔진',   emoji: '🛸', cost: 600000,   lift: 0.76, drag: 0.32, extraThrusts: 3, vxBonus: 0.48, color: '#8a3ffc', trim: '#ffd23f', desc: '🛸 재추진+3 · 속도+48%' },
+  portal:    { id: 'portal',    kind: 'warp',   name: '포털 링',       emoji: '🌀', cost: 1300000,  lift: 0.79, drag: 0.28, extraThrusts: 3, vxBonus: 0.60, warps: 1, color: '#22c8ff', trim: '#ffe259', desc: '🌀 워프+1 · 재추진+3' },
+  comet:     { id: 'comet',     kind: 'warp',   name: '혜성 코어',     emoji: '🌠', cost: 2800000,  lift: 0.82, drag: 0.24, extraThrusts: 4, vxBonus: 0.74, warps: 1, magnet: 8, color: '#ffe054', trim: '#4ce8ff', desc: '🌠 자석 · 워프+1 · 추진+4' },
+  blackhole: { id: 'blackhole', kind: 'warp',   name: '블랙홀 코어',   emoji: '🕳', cost: 6000000,  lift: 0.85, drag: 0.20, extraThrusts: 5, vxBonus: 0.90, warps: 2, magnet: 11, color: '#8a3ffc', trim: '#ff6ad5', desc: '🕳 워프+2 · 자석 · 추진+5' },
+  galaxy:    { id: 'galaxy',    kind: 'warp',   name: '은하수 아크',   emoji: '👑', cost: 12000000, lift: 0.88, drag: 0.16, extraThrusts: 6, vxBonus: 1.10, warps: 3, magnet: 15, coinMult: 1.5, color: '#7cf0ff', trim: '#fff5a8', desc: '👑 워프+3 · 자석 · 코인×1.5' },
 };
 export const ITEMS = CAPES;
 
@@ -36,7 +49,11 @@ export const animalCost = (id) => (ANIMALS[id] ? ANIMALS[id].cost : Infinity);
 export const capeCost = (id) => (CAPES[id] ? CAPES[id].cost : Infinity);
 export const capeStats = (id) => {
   const c = CAPES[id];
-  return c ? { id: c.id, lift: c.lift, drag: c.drag, cape: c } : { id: null, lift: 0, drag: 1, cape: null };
+  return c ? {
+    id: c.id, kind: c.kind || 'cape', lift: c.lift, drag: c.drag,
+    extraThrusts: c.extraThrusts || 0, vxBonus: c.vxBonus || 0,
+    warps: c.warps || 0, magnet: c.magnet || 0, coinMult: c.coinMult || 1, cape: c,
+  } : { id: null, kind: null, lift: 0, drag: 1, extraThrusts: 0, vxBonus: 0, warps: 0, magnet: 0, coinMult: 1, cape: null };
 };
 export const chargeSeconds = (save) => CHARGE_BASE_SEC + CHARGE_TIME_STEP * save.pad.time;
 
@@ -169,19 +186,35 @@ export function createFlight({ power, mult = 1, angle = LAUNCH_DEG, thrusts = 0,
   const events = [];
   const land = () => { f.y = 0; f.roll = 1; f.spin = 0; f.vx = f.vy = 0; f.landed = true; f.distance = Math.max(0, Math.floor(f.x)); events.push({ type: 'land', distance: f.distance }); };
   const vyCap = VY_MAX * (1 + Math.max(0, a.power - 1) * 0.22);
-  const totalLift = Math.min(0.76, cp.lift + (a.lift || 0));
+  const totalLift = Math.min(0.90, cp.lift + (a.lift || 0) * (1 - cp.lift * 0.5));
+  const vxMax = VX_MAX * (1 + cp.vxBonus);
   const f = {
     x: 0, y: 0.01, vx: v0 * Math.cos(rad), vy: Math.min(vyCap, v0 * Math.sin(rad)), v0, t: 0, bounces: 0, maxY: 0, roll: 0, spin: 0,
-    wind: (rng() * 2 - 1) * 2.2, objects: [], landed: false, distance: 0, bonusCoins: 0, cape: cp.id,
-    thrustsLeft: Math.max(0, Math.floor(Number(thrusts) || 0)), thrustsUsed: 0, burn: 0, burnWait: THRUST_FIRST,
+    wind: (rng() * 2 - 1) * 2.2, objects: [], landed: false, distance: 0, bonusCoins: 0, cape: cp.id, coinMult: cp.coinMult,
+    thrustsLeft: Math.max(0, Math.floor(Number(thrusts) || 0)) + cp.extraThrusts, thrustsUsed: 0, burn: 0, burnWait: THRUST_FIRST,
+    warpsLeft: cp.warps, warpWait: 1.4, warpFlash: 0,
     _gen: 0,
     drainEvents() { const e = events.slice(); events.length = 0; return e; },
     step(dt) {
       if (f.landed) return;
       f.t += dt;
+      if (f.warpFlash > 0) f.warpFlash = Math.max(0, f.warpFlash - dt);
       if (f._gen < f.x + 120) f._gen = spawnObjects(rng, Math.max(f._gen, 40), f.x + 220, f.objects);
       const baseG = f.burn > 0 ? FLY_GRAVITY * (1 - THRUST_LIFT) : FLY_GRAVITY;
       const g = baseG * (1 - totalLift);
+      // 워프 엔진 특수 능력: 비행 중 순간 +90m 차원 점프!
+      if (f.warpsLeft > 0 && f.y > 0.4) {
+        f.warpWait -= dt;
+        if (f.warpWait <= 0) {
+          f.warpsLeft -= 1;
+          f.warpWait = 1.9;
+          f.warpFlash = 0.55;
+          f.x += 90;
+          f.vx = Math.min(vxMax, f.vx + 8);
+          f.vy = Math.max(f.vy, 1.3);
+          events.push({ type: 'warp', x: f.x, y: f.y, jump: 90 });
+        }
+      }
       // 공중 재추진: 전방 속도 킥 + 빠른 360도 배럴롤 회전
       if (f.burn <= 0 && f.thrustsLeft > 0 && f.y > 0.3) {
         f.burnWait -= dt;
@@ -190,7 +223,7 @@ export function createFlight({ power, mult = 1, angle = LAUNCH_DEG, thrusts = 0,
           f.spin = 0;
           f.thrustsLeft -= 1;
           f.thrustsUsed += 1;
-          f.vx = Math.min(VX_MAX, f.vx + THRUST_KICK);
+          f.vx = Math.min(vxMax, f.vx + THRUST_KICK);
           f.vy = Math.max(f.vy, 0.7);
           events.push({ type: 'thrust', n: f.thrustsUsed, x: f.x, y: f.y });
         }
@@ -204,18 +237,26 @@ export function createFlight({ power, mult = 1, angle = LAUNCH_DEG, thrusts = 0,
       const drag = 0.05 * a.drag * cp.drag;
       f.vx += (f.wind - drag * f.vx) * dt;
       f.vy += (-g - drag * f.vy) * dt;
-      // 망토 글라이딩 하강 속도 제한: 좋은 망토일수록 천천히 부드럽게 활공
+      // 글라이딩 하강 속도 제한: 좋은 장비/신수일수록 천천히 부드럽게 활공
       const maxSink = -8.5 * (1 - totalLift * 0.65);
       if (f.vy < maxSink) f.vy = maxSink;
-      if (f.vx > VX_MAX) f.vx = Math.max(VX_MAX, f.vx - 40 * dt);
+      if (f.vx > vxMax) f.vx = Math.max(vxMax, f.vx - 40 * dt);
       f.x += f.vx * dt; f.y += f.vy * dt;
       if (f.y > f.maxY) f.maxY = f.y;
       if (f.vy < 0 && f.y > 0) { const ttg = f.y / -f.vy; if (ttg < ROLL_SEC) f.roll = Math.max(f.roll, 1 - ttg / ROLL_SEC); }
       for (const o of f.objects) {
-        if (o.used || Math.abs(o.x - f.x) > o.r + 1) continue;
+        if (o.used) continue;
+        if (cp.magnet > 0 && o.kind === 'box' && Math.abs(o.x - f.x) < cp.magnet) {
+          const dist = Math.hypot(o.x - f.x, o.y - f.y);
+          if (dist < cp.magnet) {
+            o.x += (f.x - o.x) * Math.min(1, dt * 10);
+            o.y += (f.y - o.y) * Math.min(1, dt * 10);
+          }
+        }
+        if (Math.abs(o.x - f.x) > o.r + 1) continue;
         if (Math.hypot(o.x - f.x, o.y - f.y) <= o.r + 0.8) {
           o.used = true;
-          if (o.kind === 'ring') { f.vx = Math.min(VX_MAX, f.vx * 1.12); f.vy = Math.max(f.vy, 0) + 0.4; events.push({ type: 'ring', x: o.x, y: o.y }); }
+          if (o.kind === 'ring') { f.vx = Math.min(vxMax, f.vx * 1.12); f.vy = Math.max(f.vy, 0) + 0.4; events.push({ type: 'ring', x: o.x, y: o.y }); }
           else { const c = 10 + Math.floor(rng() * 40); f.bonusCoins += c; events.push({ type: 'box', x: o.x, y: o.y, coins: c }); }
         }
       }

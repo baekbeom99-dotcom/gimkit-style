@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fw-title">
+  <title id="fw-title">폭죽 로켓</title>
+  <defs>
+    <linearGradient id="fw-body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff4d5a"/>
+      <stop offset="55%" stop-color="#e01e37"/>
+      <stop offset="100%" stop-color="#9e0e22"/>
+    </linearGradient>
+    <linearGradient id="fw-cone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe76b"/>
+      <stop offset="100%" stop-color="#ff8c1a"/>
+    </linearGradient>
+  </defs>
+  <g id="fw-sparks">
+    <path d="M23 47 Q20 54 16 58 Q23 55 26 59 Q27 52 29 47 Z" fill="#ff9a2e"/>
+    <path d="M41 47 Q44 54 48 58 Q41 55 38 59 Q37 52 35 47 Z" fill="#ff9a2e"/>
+    <circle cx="15" cy="54" r="2.2" fill="#fff07c"/>
+    <circle cx="49" cy="54" r="2.2" fill="#fff07c"/>
+    <circle cx="32" cy="57" r="2" fill="#ffe159"/>
+  </g>
+  <g id="fw-rockets">
+    <rect x="26" y="28" width="12" height="6" rx="2" fill="#ffd23f" stroke="#1b1340" stroke-width="2"/>
+    <rect x="16" y="20" width="13" height="27" rx="3" fill="url(#fw-body)" stroke="#1b1340" stroke-width="2.2"/>
+    <rect x="35" y="20" width="13" height="27" rx="3" fill="url(#fw-body)" stroke="#1b1340" stroke-width="2.2"/>
+    <path d="M16 30 L29 26 M16 38 L29 34 M35 30 L48 26 M35 38 L48 34" stroke="#ffe76b" stroke-width="2.2"/>
+    <polygon points="22.5,8 14.5,21 30.5,21" fill="url(#fw-cone)" stroke="#1b1340" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="41.5,8 33.5,21 49.5,21" fill="url(#fw-cone)" stroke="#1b1340" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+</svg>

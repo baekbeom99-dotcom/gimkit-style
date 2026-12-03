@@ -109,27 +109,29 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>애니멀X — 6종 캐릭터 4모션 · 5종 망토 · Lv.0~10 발사대 미리보기</h1>
-      <p class="sub">출발전(idle) · 공중(fly) · 회전(spin) · 착지(land) + 실시간 물리 천 망토 + 4구간 환경</p>
+      <h1>애니멀X — 10종 캐릭터 4모션 · 14종 장비(망토·로켓·워프) · 8구간 환경 미리보기</h1>
+      <p class="sub">일반 6종 + 신수 4종 · 망토→로켓→차원 워프 · 설원/사막/초원/정글/용암/암흑/천공성/우주</p>
     </div>
     <a href="./cape-editor.html" style="padding:8px 14px;border-radius:10px;background:#ffd23f;color:#1b1340;font-weight:900;font-size:13px;text-decoration:none">🦸 망토 설정 페이지</a>
   </header>
 
   <section class="panel">
-    <h2>🐾 캐릭터 6종 × 4모션 (출발전 · 공중 · 회전 · 착지)</h2>
+    <h2>🐾 캐릭터 10종 × 4모션 (일반 6종 + 신비한 생물 4종: 유니콘·그리핀·피닉스·우주룡)</h2>
     <div class="sprite-grid" id="animalsGrid"></div>
   </section>
 
   <section class="panel">
-    <h2>🦸 망토 5종 (전용 벡터 아이콘 · 실시간 물리 천 리본)</h2>
+    <h2>🚀 비행 장비 14종 (망토 5종 → 로켓 5종 → 차원 워프 엔진 4종)</h2>
     <div class="cape-row" id="capesGrid"></div>
   </section>
 
   <div class="grid">
     <section class="card"><h2>❄ 설원 · Lv.0 → Lv.10 발사대 변화</h2><canvas id="c0" width="360" height="320"></canvas></section>
-    <section class="card"><h2>🏜 사막 · AI 비행 + 불꽃 망토 + 코인</h2><canvas id="c1" width="360" height="320"></canvas></section>
-    <section class="card"><h2>🌿 초원 · 공중 재추진 회전모션 + 속도선</h2><canvas id="c2" width="360" height="320"></canvas></section>
-    <section class="card"><h2>🌴 정글 · 전설 망토 + 거대 야자수 가로수</h2><canvas id="c3" width="360" height="320"></canvas></section>
+    <section class="card"><h2>🌋 용암지대 · 유니콘 + 터보 로켓</h2><canvas id="c1" width="360" height="320"></canvas></section>
+    <section class="card"><h2>🌑 암흑지대 · 그리핀 + 플라즈마 팩</h2><canvas id="c2" width="360" height="320"></canvas></section>
+    <section class="card"><h2>☁ 천공성 · 피닉스 + 스타쉽 엔진</h2><canvas id="c3" width="360" height="320"></canvas></section>
+    <section class="card"><h2>🌌 우주 은하 · 우주룡 + 은하수 아크</h2><canvas id="c4" width="360" height="320"></canvas></section>
+    <section class="card"><h2>🌴 정글 · 용(1.5배) + 블랙홀 코어</h2><canvas id="c5" width="360" height="320"></canvas></section>
   </div>
 </div>
 <script type="module">
@@ -188,9 +190,11 @@ function makeZoneScene(startX, animalId, capeId, burnMode) {
 
 const cards = [
   { el: document.getElementById('c0'), ...makePrep() },
-  { el: document.getElementById('c1'), ...makeZoneScene(290, 'penguin', 'phoenix', false) },
-  { el: document.getElementById('c2'), ...makeZoneScene(610, 'fox', 'wind', true) },
-  { el: document.getElementById('c3'), ...makeZoneScene(950, 'dragon', 'cosmic', false) },
+  { el: document.getElementById('c1'), ...makeZoneScene(1380, 'unicorn', 'turbo', false) },
+  { el: document.getElementById('c2'), ...makeZoneScene(1900, 'griffin', 'plasma', true) },
+  { el: document.getElementById('c3'), ...makeZoneScene(2500, 'phoenix', 'starship', false) },
+  { el: document.getElementById('c4'), ...makeZoneScene(3200, 'starlord', 'galaxy', false) },
+  { el: document.getElementById('c5'), ...makeZoneScene(950, 'dragon', 'blackhole', false) },
 ];
 
 let last = performance.now();

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="st-title">
+  <title id="st-title">스팀 제트팩</title>
+  <defs>
+    <linearGradient id="st-brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe18c"/>
+      <stop offset="50%" stop-color="#d49338"/>
+      <stop offset="100%" stop-color="#8a5216"/>
+    </linearGradient>
+    <linearGradient id="st-flame" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#ffd23f"/>
+      <stop offset="100%" stop-color="#ff6210"/>
+    </linearGradient>
+  </defs>
+  <g id="st-plumes">
+    <circle cx="18" cy="54" r="5" fill="#e6f2ff" opacity="0.75"/>
+    <circle cx="46" cy="54" r="5" fill="#e6f2ff" opacity="0.75"/>
+    <path d="M16 44 L21 57 L26 44 Z" fill="url(#st-flame)"/>
+    <path d="M38 44 L43 57 L48 44 Z" fill="url(#st-flame)"/>
+  </g>
+  <g id="st-pack">
+    <rect x="24" y="22" width="16" height="16" rx="4" fill="#5e4128" stroke="#1b1340" stroke-width="2.2"/>
+    <rect x="13" y="12" width="16" height="32" rx="7" fill="url(#st-brass)" stroke="#1b1340" stroke-width="2.3"/>
+    <rect x="35" y="12" width="16" height="32" rx="7" fill="url(#st-brass)" stroke="#1b1340" stroke-width="2.3"/>
+    <rect x="13" y="24" width="16" height="4" fill="#6b3e14"/>
+    <rect x="35" y="24" width="16" height="4" fill="#6b3e14"/>
+    <circle cx="32" cy="30" r="5.5" fill="#fff7d6" stroke="#1b1340" stroke-width="2"/>
+    <path d="M32 30 L35 27" stroke="#d41e2e" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="21" cy="18" r="2" fill="#fff4c2"/>
+    <circle cx="43" cy="18" r="2" fill="#fff4c2"/>
+  </g>
+</svg>

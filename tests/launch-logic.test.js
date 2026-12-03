@@ -34,7 +34,7 @@ test('buying animals, launchpad upgrades, and capes works and rejects insufficie
 });
 
 test('capes only: price increases with stronger gliding performance', () => {
-  assert.equal(CAPE_IDS.length, 5);
+  assert.equal(CAPE_IDS.length, 14);
   for (let i = 1; i < CAPE_IDS.length; i++) {
     const prev = CAPES[CAPE_IDS[i - 1]], cur = CAPES[CAPE_IDS[i]];
     assert.ok(cur.cost > prev.cost, `${cur.id} cost > ${prev.id}`);
@@ -147,4 +147,18 @@ test('superhero flight: low altitude, rolls once on the way down, lands without 
   assert.equal(f.roll, 1); assert.equal(f.bounces, 0);
   const x = f.x; for (let i = 0; i < 30; i++) f.update(1 / 30);
   assert.equal(f.x, x); assert.equal(f.y, 0);
+});
+
+test('mythic animals scale up progressively and rockets/warps add thrusts & warp jumps', () => {
+  const scales = ['penguin', 'cat', 'bunny', 'fox', 'bear', 'dragon', 'unicorn', 'griffin', 'phoenix', 'starlord'].map((id) => ANIMALS[id].scale);
+  for (let i = 1; i < scales.length; i++) assert.ok(scales[i] > scales[i - 1]);
+  const fr = createFlight({ power: 5, thrusts: 1, cape: 'turbo', rng: seeded(5) });
+  assert.equal(fr.thrustsLeft, 1 + CAPES.turbo.extraThrusts);
+  const fw = createFlight({ power: 6, thrusts: 2, animal: 'starlord', cape: 'galaxy', rng: seeded(7) });
+  let sawWarp = false;
+  for (let i = 0; i < 4000 && !fw.landed; i++) {
+    fw.update(1 / 30);
+    if (fw.drainEvents().some((e) => e.type === 'warp')) sawWarp = true;
+  }
+  assert.ok(fw.landed && sawWarp && fw.distance > 1200, `starlord+galaxy distance=${fw.distance}`);
 });

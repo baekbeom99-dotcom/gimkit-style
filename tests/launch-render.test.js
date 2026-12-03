@@ -27,13 +27,17 @@ function recorder() {
   return { g, bad, depth: () => depth, minDepth: () => minDepth };
 }
 
-test('zones cover snow -> desert -> meadow -> jungle and cycle cleanly', () => {
-  assert.deepEqual(ZONES.map((z) => z.id), ['snow', 'desert', 'meadow', 'jungle']);
+test('zones cover all 8 fantastical biomes and cycle cleanly', () => {
+  assert.deepEqual(ZONES.map((z) => z.id), ['snow', 'desert', 'meadow', 'jungle', 'lava', 'dark', 'sky', 'cosmos']);
   assert.equal(zoneAt(0).id, 'snow');
   assert.equal(zoneAt(260).id, 'desert');
   assert.equal(zoneAt(600).id, 'meadow');
   assert.equal(zoneAt(950).id, 'jungle');
-  assert.equal(zoneAt(1260).id, 'snow');
+  assert.equal(zoneAt(1350).id, 'lava');
+  assert.equal(zoneAt(1850).id, 'dark');
+  assert.equal(zoneAt(2450).id, 'sky');
+  assert.equal(zoneAt(3200).id, 'cosmos');
+  assert.equal(zoneAt(3850).id, 'snow');
 });
 
 test('spritePoseFor maps shop/charge/mash -> idle, flight -> fly/spin, landed -> land', () => {
@@ -54,7 +58,7 @@ test('CAPE_FIT covers every animal and 4 poses, and CAPE_STYLE covers all 5 cape
       assert.ok(a && Number.isFinite(a.nx) && Number.isFinite(a.ny) && a.sw > 0 && a.len > 0 && a.flare > 0 && Number.isFinite(a.deg) && Number.isFinite(a.curl));
     }
   }
-  for (const cid of CAPE_IDS) {
+  for (const cid of ['cloth', 'silk', 'wind', 'phoenix', 'cosmic']) {
     const s = CAPE_STYLE[cid];
     assert.ok(s && Array.isArray(s.grad) && s.grad.length === 3 && s.trim && s.hem);
   }
@@ -97,20 +101,24 @@ test('draws every phase, zone, pad level, and cape without throwing, NaN, or unb
   assert.ok(flight.x > 0);
 });
 
-test('renders all 4 zones, biome transition blends, all cape tiers, coins, and re-thrust booms cleanly', () => {
-  for (const x of [0, 225, 270, 525, 590, 875, 960, 1225]) {
-    for (const cape of CAPE_IDS) {
+test('renders all 8 zones, biome transition blends, all 14 gear tiers, mythic animals, and warp booms cleanly', () => {
+  const sampleAnimals = ['penguin', 'dragon', 'unicorn', 'griffin', 'phoenix', 'starlord'];
+  for (const x of [0, 225, 525, 960, 1280, 1380, 1780, 1900, 2380, 2500, 3080, 3200, 3780]) {
+    for (let i = 0; i < CAPE_IDS.length; i++) {
+      const cape = CAPE_IDS[i];
+      const aid = sampleAnimals[i % sampleAnimals.length];
       const save = defaultSave();
+      save.animals = { owned: [aid], selected: aid };
       save.capes = { owned: [cape], selected: cape };
-      save.pad.power = 9;
-      const f = createFlight({ power: 10, thrusts: 3, padLv: 9, cape, rng: seeded(4) });
-      f.x = x; f.y = 4; f.burn = 0.35; f.spin = 0.5;
+      save.pad.power = 10;
+      const f = createFlight({ power: 10, thrusts: 3, animal: aid, padLv: 10, cape, rng: seeded(4) });
+      f.x = x; f.y = 4; f.burn = 0.35; f.spin = 0.5; f.warpFlash = 0.2;
       f.objects = [
         { kind: 'ring', x: x + 22, y: 4, r: 2.4, used: false },
-        { kind: 'box', x: x + 36, y: 4.5, r: 1.8, used: false },
+        { kind: 'box', x: x + 36, y: 4.5, r: 1.05, used: false },
       ];
       const fx = createFx(seeded(2));
-      fxEvents(fx, [{ type: 'thrust', x, y: 4 }, { type: 'box', x: x + 10, y: 4, coins: 25 }], { flight: f });
+      fxEvents(fx, [{ type: 'thrust', x, y: 4 }, { type: 'warp', x: x + 5, y: 4, jump: 90 }, { type: 'box', x: x + 10, y: 4, coins: 25 }], { flight: f });
       const { g, bad, depth } = recorder();
       drawLaunch(g, 360, 320, { phase: 'flight', save, flight: f }, fx, 1.2);
       assert.deepEqual(bad, []);

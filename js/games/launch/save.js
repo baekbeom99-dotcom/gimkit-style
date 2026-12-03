@@ -1,8 +1,11 @@
 // 동물 발사: 이 기기(localStorage)에만 저장되는 진행. 모든 접근은 try/catch, 깨진 값은 기본값으로 정리한다.
 export const SAVE_KEY = 'gimkit-energy:launch:v1';
 export const FIRST_ANIMAL = 'penguin';
-export const ANIMAL_IDS = ['penguin', 'cat', 'bunny', 'fox', 'bear', 'dragon'];
-export const CAPE_IDS = ['cloth', 'silk', 'wind', 'phoenix', 'cosmic'];
+export const ANIMAL_IDS = ['penguin', 'cat', 'bunny', 'fox', 'bear', 'dragon', 'unicorn', 'griffin', 'phoenix', 'starlord'];
+export const CAPE_TIER_IDS = ['cloth', 'silk', 'wind', 'phoenix', 'cosmic'];
+export const ROCKET_TIER_IDS = ['firework', 'steam', 'turbo', 'plasma', 'starship'];
+export const WARP_TIER_IDS = ['portal', 'comet', 'blackhole', 'galaxy'];
+export const CAPE_IDS = [...CAPE_TIER_IDS, ...ROCKET_TIER_IDS, ...WARP_TIER_IDS];
 export const ITEM_IDS = CAPE_IDS;
 export const UPGRADE_MAX = { power: 10, time: 5 };
 export const EQUIP_SLOTS = 1;

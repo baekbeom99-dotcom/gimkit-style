@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="cm-title">
+  <title id="cm-title">혜성 코어</title>
+  <defs>
+    <linearGradient id="cm-tail" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff6a8"/>
+      <stop offset="45%" stop-color="#4ce8ff"/>
+      <stop offset="100%" stop-color="#5d2de6" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="cm-orb" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#ffe054"/>
+      <stop offset="100%" stop-color="#ff7a1a"/>
+    </radialGradient>
+  </defs>
+  <path d="M44 16 C32 22 18 32 7 50 C20 44 33 38 48 28 Z" fill="url(#cm-tail)" stroke="#1b1340" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M36 28 L14 55 M40 34 L24 57" stroke="#9cf7ff" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="44" cy="20" r="12" fill="url(#cm-orb)" stroke="#1b1340" stroke-width="2.4"/>
+  <path d="M44 12 L46 18 L52 20 L46 22 L44 28 L42 22 L36 20 L42 18 Z" fill="#ffffff"/>
+  <circle cx="16" cy="34" r="2.2" fill="#ffe66d"/>
+  <circle cx="38" cy="50" r="2" fill="#7cf0ff"/>
+</svg>
