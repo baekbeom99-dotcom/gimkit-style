@@ -411,11 +411,10 @@ export function drawLaunch(g, w, h, view, fx, time = 0) {
     drawAnimalBack(g, A.id, sz * 1.1, phase === 'flight' ? time * 14 : time * 3, inFlight);
   }
 
-  // 장착한 망토 (캐릭터·모션별 목/등 앵커 + 사용자 커스텀 오프셋 + 실시간 물리 천 리본)
+  // 장착한 비행 장비 (CAPE_FIT 기준 목/등 앵커 + 실시간 물리 천/로켓/워프 렌더링)
   if (capeId && (inFlight || phase === 'shop' || phase === 'charge' || phase === 'mash')) {
     const burning = !!(f && f.burn > 0);
-    const customOff = view.save && view.save.capeOffset && view.save.capeOffset[A.id];
-    drawCape(g, drawW, drawH, A.id, inFlight ? time * (burning ? 28 : 16) : time * 3.5, capeId, inFlight, pose, time, burning, customOff);
+    drawCape(g, drawW, drawH, A.id, inFlight ? time * (burning ? 28 : 16) : time * 3.5, capeId, inFlight, pose, time, burning, null);
   }
   g.restore();
 
@@ -1101,7 +1100,7 @@ function traceCapePath(g, L, R, hem, time, lenPx, inFlight) {
   g.closePath();
 }
 
-export const CAPE_FIT_KEY = 'gimkit-energy:launch:cape-fit:v1';
+export const CAPE_FIT_KEY = 'gimkit-energy:launch:cape-fit:v2';
 let _fitOverrides = null;
 export function refreshCapeFitOverrides(storage = globalThis.localStorage) {
   _fitOverrides = null;
