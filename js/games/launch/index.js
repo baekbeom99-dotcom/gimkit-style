@@ -4,7 +4,7 @@ import {
   ANIMALS, CAPES, buyAnimal, selectAnimal, buyCape, selectCape, buyUpgrade, upgradeCost, chargeSeconds,
   createCharge, mashMult, MASH_PREP_SEC, MASH_SEC, thrustCount, createFlight, coinsFor,
 } from './logic.js';
-import { loadSave, writeSave, ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX } from './save.js';
+import { loadSave, writeSave, ANIMAL_IDS, MYTHIC_ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX, maxPowerLevel } from './save.js';
 import { createFx, fxEvents, fxUpdate, fxPowerUp, powerLevel, POWER_STEP, drawLaunch, zoneAt, refreshCapeFitOverrides, preloadLaunchSprites } from './render.js';
 import { mountQuizPanel } from '../../ui/quiz-panel.js';
 
@@ -128,14 +128,24 @@ export default {
       const a = ANIMALS[id], owned = save.animals.owned.includes(id), sel = save.animals.selected === id;
       const price = sel ? '선택됨' : owned ? '선택' : `🪙${a.cost}`;
       return card(sel ? 'sel' : owned ? 'owned' : '', a.emoji, a.name, `파워 ×${a.power}`, price, owned || save.coins >= a.cost, () => {
-        if (owned) { selectAnimal(save, id); preloadLaunchSprites(id); sfx('step'); } else if (buyAnimal(save, id)) { preloadLaunchSprites(id); sfx('correct'); say(`${a.name} 획득!`); } else { sfx('wrong'); say('코인이 부족해요'); }
+        if (owned) { selectAnimal(save, id); preloadLaunchSprites(id); sfx('step'); }
+        else if (buyAnimal(save, id)) {
+          preloadLaunchSprites(id);
+          sfx(MYTHIC_ANIMAL_IDS.includes(id) ? 'clear' : 'correct');
+          if (MYTHIC_ANIMAL_IDS.includes(id)) {
+            say(`${a.name} 획득! 발사대 최대 Lv.${maxPowerLevel(save)} 해금!`);
+            fxPowerUp(fx, Math.min(10, save.pad.power + 3), `🚀 발사대 상한 Lv.${maxPowerLevel(save)}!`);
+          } else {
+            say(`${a.name} 획득!`);
+          }
+        } else { sfx('wrong'); say('코인이 부족해요'); }
         persist(); setScore(); buildShop();
       });
     }
     function upgradeCard(kind) {
-      const lv = save.pad[kind], max = UPGRADE_MAX[kind], full = lv >= max, cost = upgradeCost(kind, lv);
+      const lv = save.pad[kind], max = kind === 'power' ? maxPowerLevel(save) : UPGRADE_MAX[kind], full = lv >= max, cost = upgradeCost(kind, lv);
       const title = kind === 'power' ? '초기 발사강도' : '충전 시간';
-      const sub = kind === 'power' ? `Lv.${lv} · +${lv * 10}%` : `Lv.${lv} · ${chargeSeconds(save)}초`;
+      const sub = kind === 'power' ? `Lv.${lv}/${max} · +${lv * 10}%` : `Lv.${lv}/${max} · ${chargeSeconds(save)}초`;
       return card(full ? 'owned' : '', kind === 'power' ? '🚀' : '⏱', title, sub, full ? 'MAX' : `🪙${cost}`, !full && save.coins >= cost, () => {
         if (buyUpgrade(save, kind)) {
           sfx('clear');

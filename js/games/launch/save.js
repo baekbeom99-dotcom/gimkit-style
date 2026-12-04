@@ -2,6 +2,8 @@
 export const SAVE_KEY = 'gimkit-energy:launch:v1';
 export const FIRST_ANIMAL = 'penguin';
 export const ANIMAL_IDS = ['penguin', 'cat', 'bunny', 'fox', 'bear', 'dragon', 'unicorn', 'griffin', 'phoenix', 'starlord'];
+export const MYTHIC_ANIMAL_IDS = ['unicorn', 'griffin', 'phoenix', 'starlord'];
+export const PAD_BONUS_PER_MYTHIC = 3;
 export const CAPE_TIER_IDS = ['cloth', 'silk', 'wind', 'phoenix', 'cosmic'];
 export const ROCKET_TIER_IDS = ['firework', 'steam', 'turbo', 'plasma', 'starship'];
 export const WARP_TIER_IDS = ['portal', 'comet', 'blackhole', 'galaxy'];
@@ -10,6 +12,13 @@ export const ITEM_IDS = CAPE_IDS;
 export const UPGRADE_MAX = { power: 10, time: 5 };
 export const EQUIP_SLOTS = 1;
 export const CAPE_OFFSET_LIMIT = 0.35;
+
+export function maxPowerLevel(save) {
+  const owned = save && save.animals && Array.isArray(save.animals.owned) ? save.animals.owned : [];
+  let extra = 0;
+  for (const id of MYTHIC_ANIMAL_IDS) if (owned.includes(id)) extra += PAD_BONUS_PER_MYTHIC;
+  return UPGRADE_MAX.power + extra;
+}
 
 export function defaultSave() {
   return {
@@ -53,7 +62,7 @@ export function sanitizeSave(raw) {
     }
   }
   const p = raw.pad && typeof raw.pad === 'object' ? raw.pad : {};
-  s.pad.power = Math.min(nat(p.power), UPGRADE_MAX.power);
+  s.pad.power = Math.min(nat(p.power), maxPowerLevel(s));
   s.pad.time = Math.min(nat(p.time), UPGRADE_MAX.time);
   return s;
 }

@@ -1,5 +1,5 @@
 // 동물 발사 순수 로직: 데이터 / 경제 / 충전 / 망토 글라이딩 / 비행 물리. DOM·캔버스 없음(테스트 가능).
-import { ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX, CAPE_OFFSET_LIMIT } from './save.js';
+import { ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX, CAPE_OFFSET_LIMIT, maxPowerLevel } from './save.js';
 
 // ---- 데이터 ----
 // power: 발사 속도 배율, bounce: 바운스 반발, drag: 공기저항 배율(작을수록 멀리), lift: 고유 양력, scale: 덩치 배율
@@ -113,7 +113,8 @@ export function resetCapeOffset(save, animalId) {
 export function buyUpgrade(save, kind) {
   if (kind !== 'power' && kind !== 'time') return false;
   const lv = save.pad[kind];
-  if (lv >= UPGRADE_MAX[kind] || !spend(save, upgradeCost(kind, lv))) return false;
+  const max = kind === 'power' ? maxPowerLevel(save) : UPGRADE_MAX[kind];
+  if (lv >= max || !spend(save, upgradeCost(kind, lv))) return false;
   save.pad[kind] = lv + 1;
   return true;
 }

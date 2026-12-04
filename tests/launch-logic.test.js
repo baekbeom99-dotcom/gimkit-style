@@ -4,7 +4,7 @@ import {
   ANIMALS, CAPES, buyAnimal, buyCape, selectCape, buyUpgrade, selectAnimal, upgradeCost, chargeSeconds,
   createCharge, mashMult, MASH_CAP, thrustCount, LAUNCH_DEG, coinsFor, createFlight, MIN_POWER, CHARGE_BASE_SEC,
 } from '../js/games/launch/logic.js';
-import { defaultSave, CAPE_IDS } from '../js/games/launch/save.js';
+import { defaultSave, CAPE_IDS, sanitizeSave, maxPowerLevel } from '../js/games/launch/save.js';
 
 const seeded = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 const fly = (opts, seed = 1) => { const f = createFlight({ rng: seeded(seed), ...opts }); for (let i = 0; i < 20000 && !f.landed; i++) f.update(1 / 30); return f; };
@@ -55,6 +55,18 @@ test('upgrade max level and time upgrade', () => {
   for (let i = 0; i < 20; i++) buyUpgrade(s, 'time');
   assert.equal(s.pad.time, 5);
   assert.equal(chargeSeconds(s), CHARGE_BASE_SEC + 5);
+  for (let i = 0; i < 20; i++) buyUpgrade(s, 'power');
+  assert.equal(s.pad.power, 10);
+  // 용 이후 신수 1마리 구입할 때마다 발사대 최대 레벨 +3 해금 (10 -> 13 -> 16 -> 19 -> 22)
+  assert.equal(buyAnimal(s, 'dragon'), true);
+  assert.equal(maxPowerLevel(s), 10);
+  for (const [id, cap] of [['unicorn', 13], ['griffin', 16], ['phoenix', 19], ['starlord', 22]]) {
+    assert.equal(buyAnimal(s, id), true);
+    assert.equal(maxPowerLevel(s), cap);
+    for (let i = 0; i < 5; i++) buyUpgrade(s, 'power');
+    assert.equal(s.pad.power, cap);
+  }
+  assert.equal(sanitizeSave(s).pad.power, 22);
 });
 
 test('charge: points, combo bonus, wrong penalty floor, min power, pad time extension', () => {

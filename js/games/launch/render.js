@@ -722,7 +722,7 @@ function drawObject(g, cam, o, time) {
 function drawPad(g, cam, view, time) {
   const da = cam.depth(-4), db = cam.depth(4);
   if (db < 1) return;
-  const d0 = Math.max(1.2, da), lv = clamp((view.save && view.save.pad.power) || 0, 0, 10);
+  const d0 = Math.max(1.2, da), lv = clamp((view.save && view.save.pad.power) || 0, 0, 22);
   const q = (lat, a, b, col) => {
     g.fillStyle = col; g.beginPath();
     g.moveTo(cam.sx(-lat, a), cam.sy(0, a)); g.lineTo(cam.sx(lat, a), cam.sy(0, a));
@@ -809,7 +809,7 @@ function drawPad(g, cam, view, time) {
     const d = cam.depth(gz);
     if (d < 1.2) continue;
     const s = cam.scale(d);
-    const ph = s * (1.8 + lv * 0.16);
+    const ph = s * (1.8 + Math.min(lv, 14) * 0.16);
     for (const side of [-1, 1]) {
       const x = cam.sx(side * (TRACK_HALF + 0.45), d), y = cam.sy(0, d);
       g.fillStyle = lv === 0 ? '#8a5a2b' : lv >= 5 ? '#ffd23f' : '#e8324a';
