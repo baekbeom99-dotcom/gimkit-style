@@ -479,9 +479,19 @@ export function drawLaunch(g, w, h, view, fx, time = 0) {
     const padLv = (view.save && view.save.pad && view.save.pad.power) || 0;
     const capeId2 = (view.save && view.save.capes && view.save.capes.selected) || null;
     const cpObj = capeId2 && CAPES[capeId2];
-    g.fillStyle = 'rgba(15,10,40,0.42)'; g.fillRect(0, 0, w, Math.round(h * 0.19));
-    g.fillStyle = '#fff'; g.font = `bold ${Math.round(Math.max(15, w / 18))}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(`🏆 최고 ${(view.save && view.save.best) || 0}m · 🚀 발사대 Lv.${padLv}${cpObj ? ` · ${cpObj.emoji} ${cpObj.name}` : ''}`, w / 2, h * 0.095);
+    const barH = Math.max(26, Math.round(h * 0.13));
+    const maxTextW = Math.max(120, w - 20);
+    const label = `🏆 최고 ${(view.save && view.save.best) || 0}m · 🚀 Lv.${padLv}${cpObj ? ` · ${cpObj.emoji} ${cpObj.name}` : ''}`;
+    let px = Math.round(clamp(w / 26, 10, 18));
+    g.fillStyle = 'rgba(15,10,40,0.46)'; g.fillRect(0, 0, w, barH);
+    g.font = `bold ${px}px sans-serif`;
+    const mw = g.measureText ? g.measureText(label).width : 0;
+    if (mw > maxTextW && mw > 0) {
+      px = Math.max(9, Math.floor(px * (maxTextW / mw)));
+      g.font = `bold ${px}px sans-serif`;
+    }
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(label, w / 2, barH / 2, maxTextW);
   }
 }
 
@@ -1584,23 +1594,26 @@ export function drawAnimalBack(g, id, s, flap = 0, superman = false) {
 }
 
 function drawFlightHud(g, w, h, f, phase, view, zone) {
-  g.fillStyle = 'rgba(12,8,34,0.48)'; g.fillRect(0, 0, w, Math.round(h * 0.14));
+  const barH = Math.max(26, Math.round(h * 0.12));
+  const midY = barH / 2;
+  const padX = Math.max(8, Math.round(w * 0.03));
+  g.fillStyle = 'rgba(12,8,34,0.48)'; g.fillRect(0, 0, w, barH);
   g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.textAlign = 'left';
-  g.font = `bold ${Math.round(Math.max(17, w / 15))}px sans-serif`;
-  g.fillText(`${zone.icon} ${Math.floor(fin(f.x))}m`, 12, h * 0.07);
-  g.textAlign = 'right'; g.font = `bold ${Math.round(Math.max(12, w / 25))}px sans-serif`;
+  g.font = `bold ${Math.round(clamp(w / 22, 12, 20))}px sans-serif`;
+  g.fillText(`${zone.icon} ${Math.floor(fin(f.x))}m`, padX, midY, w * 0.36);
+  g.textAlign = 'right'; g.font = `bold ${Math.round(clamp(w / 28, 10, 16))}px sans-serif`;
   g.fillStyle = '#bfe6ff';
-  g.fillText(`⚡${Math.round(fin(f.vx))}m/s`, w - 12, h * 0.07);
+  g.fillText(`⚡${Math.round(fin(f.vx))}m/s`, w - padX, midY, w * 0.3);
   if (f.thrustsLeft > 0 || f.burn > 0) {
     g.textAlign = 'center'; g.fillStyle = '#ffe27a';
-    g.fillText(`🔥×${f.thrustsLeft + (f.burn > 0 ? 1 : 0)}`, w / 2, h * 0.07);
+    g.fillText(`🔥×${f.thrustsLeft + (f.burn > 0 ? 1 : 0)}`, w / 2, midY, w * 0.28);
   }
   if (phase === 'landed' && view.result) {
-    g.textAlign = 'center'; g.font = `bold ${Math.round(Math.max(28, w / 8))}px sans-serif`;
+    g.textAlign = 'center'; g.font = `bold ${Math.round(clamp(w / 9, 22, 42))}px sans-serif`;
     g.fillStyle = '#fff'; g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = 6;
     const t = `${view.result.distance}m!`;
-    g.strokeText(t, w / 2, h * 0.3); g.fillText(t, w / 2, h * 0.3);
-    if (view.result.record) { g.font = `bold ${Math.round(Math.max(16, w / 16))}px sans-serif`; g.fillStyle = '#ffd23f'; g.fillText('🏆 신기록!', w / 2, h * 0.3 + 40); }
+    g.strokeText(t, w / 2, h * 0.3, w - 24); g.fillText(t, w / 2, h * 0.3, w - 24);
+    if (view.result.record) { g.font = `bold ${Math.round(clamp(w / 18, 13, 24))}px sans-serif`; g.fillStyle = '#ffd23f'; g.fillText('🏆 신기록!', w / 2, h * 0.3 + Math.round(h * 0.11), w - 24); }
   }
 }
 
