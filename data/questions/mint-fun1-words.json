@@ -1,0 +1,1777 @@
+{
+  "id": "mint-fun1-words",
+  "title": "Fun To Learn 1 단어",
+  "subject": "민트영어",
+  "grade": "Step 1",
+  "kind": "word",
+  "tts": "en-US",
+  "units": [
+    {
+      "id": "C1L1",
+      "title": "1-1 My Face"
+    },
+    {
+      "id": "C1L2",
+      "title": "1-2 My Body"
+    },
+    {
+      "id": "C1L3",
+      "title": "1-3 My Feelings"
+    },
+    {
+      "id": "C1L4",
+      "title": "1-4 My Dreams"
+    },
+    {
+      "id": "C2L1",
+      "title": "2-1 My Happy Family"
+    },
+    {
+      "id": "C2L2",
+      "title": "2-2 My Grandparents"
+    },
+    {
+      "id": "C2L3",
+      "title": "2-3 My Uncle"
+    },
+    {
+      "id": "C2L4",
+      "title": "2-4 My Aunt"
+    },
+    {
+      "id": "C2L5",
+      "title": "2-5 My Cousin"
+    },
+    {
+      "id": "C3L1",
+      "title": "3-1 Kitchen"
+    },
+    {
+      "id": "C3L2",
+      "title": "3-2 Living Room"
+    },
+    {
+      "id": "C3L3",
+      "title": "3-3 My Bedroom"
+    },
+    {
+      "id": "C3L4",
+      "title": "3-4 Dining Room"
+    },
+    {
+      "id": "C3L5",
+      "title": "3-5 Bathroom"
+    },
+    {
+      "id": "C3L6",
+      "title": "3-6 Household Chores"
+    },
+    {
+      "id": "C4L1",
+      "title": "4-1 Music"
+    },
+    {
+      "id": "C4L2",
+      "title": "4-2 Sports"
+    },
+    {
+      "id": "C4L3",
+      "title": "4-3 Toys"
+    },
+    {
+      "id": "C4L4",
+      "title": "4-4 Hobby"
+    },
+    {
+      "id": "C4L5",
+      "title": "4-5 Swimming"
+    }
+  ],
+  "items": [
+    {
+      "unit": "C1L1",
+      "q": "he",
+      "answer": "그"
+    },
+    {
+      "unit": "C1L1",
+      "q": "she",
+      "answer": "그녀"
+    },
+    {
+      "unit": "C1L1",
+      "q": "eye",
+      "answer": "눈"
+    },
+    {
+      "unit": "C1L1",
+      "q": "ear",
+      "answer": "귀"
+    },
+    {
+      "unit": "C1L1",
+      "q": "nose",
+      "answer": "코"
+    },
+    {
+      "unit": "C1L1",
+      "q": "mouth",
+      "answer": "입"
+    },
+    {
+      "unit": "C1L1",
+      "q": "see",
+      "answer": "보다"
+    },
+    {
+      "unit": "C1L1",
+      "q": "hear",
+      "answer": "듣다"
+    },
+    {
+      "unit": "C1L1",
+      "q": "chicken",
+      "answer": "닭"
+    },
+    {
+      "unit": "C1L1",
+      "q": "pizza",
+      "answer": "피자"
+    },
+    {
+      "unit": "C1L1",
+      "q": "food",
+      "answer": "음식"
+    },
+    {
+      "unit": "C1L1",
+      "q": "rainbow",
+      "answer": "무지개"
+    },
+    {
+      "unit": "C1L1",
+      "q": "bell",
+      "answer": "종"
+    },
+    {
+      "unit": "C1L1",
+      "q": "I",
+      "answer": "나"
+    },
+    {
+      "unit": "C1L1",
+      "q": "my",
+      "answer": "나의"
+    },
+    {
+      "unit": "C1L1",
+      "q": "smell",
+      "answer": "냄새를 맡다"
+    },
+    {
+      "unit": "C1L1",
+      "q": "talk",
+      "answer": "말하다"
+    },
+    {
+      "unit": "C1L1",
+      "q": "eat",
+      "answer": "먹다"
+    },
+    {
+      "unit": "C1L1",
+      "q": "music",
+      "answer": "음악"
+    },
+    {
+      "unit": "C1L2",
+      "q": "stone",
+      "answer": "돌"
+    },
+    {
+      "unit": "C1L2",
+      "q": "ball",
+      "answer": "공"
+    },
+    {
+      "unit": "C1L2",
+      "q": "head",
+      "answer": "머리"
+    },
+    {
+      "unit": "C1L2",
+      "q": "shoulder",
+      "answer": "어깨"
+    },
+    {
+      "unit": "C1L2",
+      "q": "hand",
+      "answer": "손"
+    },
+    {
+      "unit": "C1L2",
+      "q": "foot",
+      "answer": "발"
+    },
+    {
+      "unit": "C1L2",
+      "q": "knee",
+      "answer": "무릎"
+    },
+    {
+      "unit": "C1L2",
+      "q": "kick",
+      "answer": "차다"
+    },
+    {
+      "unit": "C1L2",
+      "q": "wear",
+      "answer": "입다"
+    },
+    {
+      "unit": "C1L2",
+      "q": "shake",
+      "answer": "흔들다"
+    },
+    {
+      "unit": "C1L2",
+      "q": "cap",
+      "answer": "캡모자 (야구모자)"
+    },
+    {
+      "unit": "C1L2",
+      "q": "my",
+      "answer": "나의"
+    },
+    {
+      "unit": "C1L2",
+      "q": "toe",
+      "answer": "발가락"
+    },
+    {
+      "unit": "C1L2",
+      "q": "leg",
+      "answer": "다리"
+    },
+    {
+      "unit": "C1L2",
+      "q": "nod",
+      "answer": "고개를 끄덕이다"
+    },
+    {
+      "unit": "C1L2",
+      "q": "shrug",
+      "answer": "어깨를 으쓱하다"
+    },
+    {
+      "unit": "C1L2",
+      "q": "stomp",
+      "answer": "발을 구르다 hold"
+    },
+    {
+      "unit": "C1L2",
+      "q": "tiptoe",
+      "answer": "까치발을 하다"
+    },
+    {
+      "unit": "C1L2",
+      "q": "clap",
+      "answer": "박수치다"
+    },
+    {
+      "unit": "C1L2",
+      "q": "hop",
+      "answer": "깡충 뛰다"
+    },
+    {
+      "unit": "C1L2",
+      "q": "run",
+      "answer": "달리다"
+    },
+    {
+      "unit": "C1L2",
+      "q": "doll",
+      "answer": "인형"
+    },
+    {
+      "unit": "C1L3",
+      "q": "he",
+      "answer": "그"
+    },
+    {
+      "unit": "C1L3",
+      "q": "she",
+      "answer": "그녀"
+    },
+    {
+      "unit": "C1L3",
+      "q": "baby",
+      "answer": "아기"
+    },
+    {
+      "unit": "C1L3",
+      "q": "happy",
+      "answer": "행복한"
+    },
+    {
+      "unit": "C1L3",
+      "q": "angry",
+      "answer": "화난"
+    },
+    {
+      "unit": "C1L3",
+      "q": "sad",
+      "answer": "슬픈"
+    },
+    {
+      "unit": "C1L3",
+      "q": "bored",
+      "answer": "심심한"
+    },
+    {
+      "unit": "C1L3",
+      "q": "scared",
+      "answer": "겁먹은"
+    },
+    {
+      "unit": "C1L3",
+      "q": "laugh",
+      "answer": "웃다"
+    },
+    {
+      "unit": "C1L3",
+      "q": "I",
+      "answer": "나"
+    },
+    {
+      "unit": "C1L3",
+      "q": "shout",
+      "answer": "소리치다"
+    },
+    {
+      "unit": "C1L3",
+      "q": "smile",
+      "answer": "미소짓다"
+    },
+    {
+      "unit": "C1L3",
+      "q": "cry",
+      "answer": "울다"
+    },
+    {
+      "unit": "C1L4",
+      "q": "he",
+      "answer": "그"
+    },
+    {
+      "unit": "C1L4",
+      "q": "she",
+      "answer": "그녀"
+    },
+    {
+      "unit": "C1L4",
+      "q": "teacher",
+      "answer": "선생님"
+    },
+    {
+      "unit": "C1L4",
+      "q": "student",
+      "answer": "학생"
+    },
+    {
+      "unit": "C1L4",
+      "q": "medical doctor",
+      "answer": "박사"
+    },
+    {
+      "unit": "C1L4",
+      "q": "carpenter",
+      "answer": "목수"
+    },
+    {
+      "unit": "C1L4",
+      "q": "painter",
+      "answer": "화가"
+    },
+    {
+      "unit": "C1L4",
+      "q": "help",
+      "answer": "돕다"
+    },
+    {
+      "unit": "C1L4",
+      "q": "build",
+      "answer": "짓다"
+    },
+    {
+      "unit": "C1L4",
+      "q": "the sick",
+      "answer": "환자"
+    },
+    {
+      "unit": "C1L4",
+      "q": "house",
+      "answer": "집"
+    },
+    {
+      "unit": "C1L4",
+      "q": "smart",
+      "answer": "똑똑한"
+    },
+    {
+      "unit": "C1L4",
+      "q": "strong",
+      "answer": "강한"
+    },
+    {
+      "unit": "C1L4",
+      "q": "I",
+      "answer": "나"
+    },
+    {
+      "unit": "C1L4",
+      "q": "teach",
+      "answer": "가르치다"
+    },
+    {
+      "unit": "C1L4",
+      "q": "paint",
+      "answer": "페인트를 칠"
+    },
+    {
+      "unit": "C1L4",
+      "q": "cook",
+      "answer": "요리하다"
+    },
+    {
+      "unit": "C1L4",
+      "q": "want",
+      "answer": "원하다 bake 빵을 굽다"
+    },
+    {
+      "unit": "C1L4",
+      "q": "chef",
+      "answer": "요리사"
+    },
+    {
+      "unit": "C2L1",
+      "q": "me",
+      "answer": "나"
+    },
+    {
+      "unit": "C2L1",
+      "q": "father",
+      "answer": "아버지"
+    },
+    {
+      "unit": "C2L1",
+      "q": "mother",
+      "answer": "어머니"
+    },
+    {
+      "unit": "C2L1",
+      "q": "family",
+      "answer": "가족"
+    },
+    {
+      "unit": "C2L1",
+      "q": "car",
+      "answer": "차"
+    },
+    {
+      "unit": "C2L1",
+      "q": "brother",
+      "answer": "오빠/형/남동생"
+    },
+    {
+      "unit": "C2L1",
+      "q": "drive",
+      "answer": "운전하다"
+    },
+    {
+      "unit": "C2L1",
+      "q": "jump",
+      "answer": "점프하다"
+    },
+    {
+      "unit": "C2L1",
+      "q": "sister",
+      "answer": "언니/누나/여동생"
+    },
+    {
+      "unit": "C2L1",
+      "q": "sing",
+      "answer": "노래하다"
+    },
+    {
+      "unit": "C2L1",
+      "q": "crawl (",
+      "answer": "바닥을) 기다"
+    },
+    {
+      "unit": "C2L1",
+      "q": "scream",
+      "answer": "비명을 지르다"
+    },
+    {
+      "unit": "C2L2",
+      "q": "she",
+      "answer": "그녀"
+    },
+    {
+      "unit": "C2L2",
+      "q": "he",
+      "answer": "그"
+    },
+    {
+      "unit": "C2L2",
+      "q": "grandma",
+      "answer": "할머니"
+    },
+    {
+      "unit": "C2L2",
+      "q": "grandpa",
+      "answer": "할아버지"
+    },
+    {
+      "unit": "C2L2",
+      "q": "grandchild",
+      "answer": "손주"
+    },
+    {
+      "unit": "C2L2",
+      "q": "read",
+      "answer": "읽다"
+    },
+    {
+      "unit": "C2L2",
+      "q": "flowers",
+      "answer": "꽃"
+    },
+    {
+      "unit": "C2L2",
+      "q": "coffee",
+      "answer": "커피"
+    },
+    {
+      "unit": "C2L2",
+      "q": "clock",
+      "answer": "시계"
+    },
+    {
+      "unit": "C2L2",
+      "q": "cake",
+      "answer": "케익"
+    },
+    {
+      "unit": "C2L2",
+      "q": "cheerful",
+      "answer": "쾌활한"
+    },
+    {
+      "unit": "C2L2",
+      "q": "quiet",
+      "answer": "조용한"
+    },
+    {
+      "unit": "C2L2",
+      "q": "my",
+      "answer": "나의"
+    },
+    {
+      "unit": "C2L2",
+      "q": "her",
+      "answer": "그녀의"
+    },
+    {
+      "unit": "C2L2",
+      "q": "his",
+      "answer": "그의"
+    },
+    {
+      "unit": "C2L2",
+      "q": "love",
+      "answer": "사랑하다"
+    },
+    {
+      "unit": "C2L2",
+      "q": "water (",
+      "answer": "식물에) 물을"
+    },
+    {
+      "unit": "C2L2",
+      "q": "like",
+      "answer": "좋아하다"
+    },
+    {
+      "unit": "C2L2",
+      "q": "old",
+      "answer": "나이 많은"
+    },
+    {
+      "unit": "C2L2",
+      "q": "drink",
+      "answer": "마시다"
+    },
+    {
+      "unit": "C2L3",
+      "q": "uncle",
+      "answer": "삼촌"
+    },
+    {
+      "unit": "C2L3",
+      "q": "he",
+      "answer": "그"
+    },
+    {
+      "unit": "C2L3",
+      "q": "in the morning",
+      "answer": "아침에"
+    },
+    {
+      "unit": "C2L3",
+      "q": "at noon",
+      "answer": "정오에"
+    },
+    {
+      "unit": "C2L3",
+      "q": "at night",
+      "answer": "밤에"
+    },
+    {
+      "unit": "C2L3",
+      "q": "on the weekend",
+      "answer": "주말에"
+    },
+    {
+      "unit": "C2L3",
+      "q": "my",
+      "answer": "나의"
+    },
+    {
+      "unit": "C2L3",
+      "q": "like",
+      "answer": "좋아하다"
+    },
+    {
+      "unit": "C2L3",
+      "q": "jog",
+      "answer": "조깅하다"
+    },
+    {
+      "unit": "C2L3",
+      "q": "not like",
+      "answer": "안 좋아하다"
+    },
+    {
+      "unit": "C2L3",
+      "q": "travel",
+      "answer": "여행하다"
+    },
+    {
+      "unit": "C2L3",
+      "q": "shop",
+      "answer": "물건을 사다"
+    },
+    {
+      "unit": "C2L3",
+      "q": "fish",
+      "answer": "낚시하다[낚다]"
+    },
+    {
+      "unit": "C2L4",
+      "q": "me",
+      "answer": "나"
+    },
+    {
+      "unit": "C2L4",
+      "q": "healthy",
+      "answer": "건강한"
+    },
+    {
+      "unit": "C2L4",
+      "q": "pretty",
+      "answer": "예쁜"
+    },
+    {
+      "unit": "C2L4",
+      "q": "buy",
+      "answer": "사다"
+    },
+    {
+      "unit": "C2L4",
+      "q": "give",
+      "answer": "주다"
+    },
+    {
+      "unit": "C2L4",
+      "q": "dress",
+      "answer": "드레스"
+    },
+    {
+      "unit": "C2L4",
+      "q": "salad",
+      "answer": "샐러드"
+    },
+    {
+      "unit": "C2L4",
+      "q": "my",
+      "answer": "나의"
+    },
+    {
+      "unit": "C2L4",
+      "q": "aunt",
+      "answer": "숙모/고모/이모"
+    },
+    {
+      "unit": "C2L4",
+      "q": "rich",
+      "answer": "부유한"
+    },
+    {
+      "unit": "C2L4",
+      "q": "kind",
+      "answer": "친절한"
+    },
+    {
+      "unit": "C2L4",
+      "q": "gift",
+      "answer": "선물"
+    },
+    {
+      "unit": "C2L5",
+      "q": "cousin (1) cousin (2)",
+      "answer": "사촌"
+    },
+    {
+      "unit": "C2L5",
+      "q": "princess",
+      "answer": "공주"
+    },
+    {
+      "unit": "C2L5",
+      "q": "prince",
+      "answer": "왕자"
+    },
+    {
+      "unit": "C2L5",
+      "q": "short",
+      "answer": "짧은"
+    },
+    {
+      "unit": "C2L5",
+      "q": "long",
+      "answer": "긴"
+    },
+    {
+      "unit": "C2L5",
+      "q": "brown",
+      "answer": "갈색"
+    },
+    {
+      "unit": "C2L5",
+      "q": "his",
+      "answer": "그의"
+    },
+    {
+      "unit": "C2L5",
+      "q": "her",
+      "answer": "그녀의"
+    },
+    {
+      "unit": "C2L5",
+      "q": "shy",
+      "answer": "수줍어 하는"
+    },
+    {
+      "unit": "C2L5",
+      "q": "hair",
+      "answer": "머리카락"
+    },
+    {
+      "unit": "C2L5",
+      "q": "pink",
+      "answer": "분홍색"
+    },
+    {
+      "unit": "C2L5",
+      "q": "palace",
+      "answer": "궁전"
+    },
+    {
+      "unit": "C2L5",
+      "q": "live",
+      "answer": "살다"
+    },
+    {
+      "unit": "C3L1",
+      "q": "stove",
+      "answer": "스토브"
+    },
+    {
+      "unit": "C3L1",
+      "q": "cupboard",
+      "answer": "찬장"
+    },
+    {
+      "unit": "C3L1",
+      "q": "juice",
+      "answer": "주스"
+    },
+    {
+      "unit": "C3L1",
+      "q": "refrigerator",
+      "answer": "냉장고"
+    },
+    {
+      "unit": "C3L1",
+      "q": "plate",
+      "answer": "접시"
+    },
+    {
+      "unit": "C3L1",
+      "q": "fish",
+      "answer": "생선"
+    },
+    {
+      "unit": "C3L1",
+      "q": "he",
+      "answer": "그"
+    },
+    {
+      "unit": "C3L1",
+      "q": "she",
+      "answer": "그녀"
+    },
+    {
+      "unit": "C3L1",
+      "q": "open",
+      "answer": "열다"
+    },
+    {
+      "unit": "C3L1",
+      "q": "chop",
+      "answer": "썰다"
+    },
+    {
+      "unit": "C3L1",
+      "q": "wipe",
+      "answer": "닦다"
+    },
+    {
+      "unit": "C3L1",
+      "q": "wash",
+      "answer": "씻다"
+    },
+    {
+      "unit": "C3L1",
+      "q": "pot",
+      "answer": "냄비"
+    },
+    {
+      "unit": "C3L1",
+      "q": "pan",
+      "answer": "프라이팬"
+    },
+    {
+      "unit": "C3L1",
+      "q": "sink",
+      "answer": "싱크대"
+    },
+    {
+      "unit": "C3L1",
+      "q": "on",
+      "answer": "위에"
+    },
+    {
+      "unit": "C3L1",
+      "q": "in",
+      "answer": "안에"
+    },
+    {
+      "unit": "C3L1",
+      "q": "I",
+      "answer": "나"
+    },
+    {
+      "unit": "C3L1",
+      "q": "fix",
+      "answer": "고치다"
+    },
+    {
+      "unit": "C3L1",
+      "q": "fry",
+      "answer": "튀기다"
+    },
+    {
+      "unit": "C3L1",
+      "q": "vegetables",
+      "answer": "채소"
+    },
+    {
+      "unit": "C3L2",
+      "q": "take a nap",
+      "answer": "낮잠을 자다"
+    },
+    {
+      "unit": "C3L2",
+      "q": "watch",
+      "answer": "보다"
+    },
+    {
+      "unit": "C3L2",
+      "q": "answer",
+      "answer": "대답하다"
+    },
+    {
+      "unit": "C3L2",
+      "q": "sofa",
+      "answer": "소파"
+    },
+    {
+      "unit": "C3L2",
+      "q": "television",
+      "answer": "텔레비전"
+    },
+    {
+      "unit": "C3L2",
+      "q": "telephone",
+      "answer": "전화기"
+    },
+    {
+      "unit": "C3L2",
+      "q": "carpet",
+      "answer": "카펫"
+    },
+    {
+      "unit": "C3L2",
+      "q": "curtain",
+      "answer": "커튼"
+    },
+    {
+      "unit": "C3L2",
+      "q": "I",
+      "answer": "나"
+    },
+    {
+      "unit": "C3L2",
+      "q": "loud",
+      "answer": "시끄러운"
+    },
+    {
+      "unit": "C3L2",
+      "q": "vacuum",
+      "answer": "진공청소기로 청소하다"
+    },
+    {
+      "unit": "C3L2",
+      "q": "ring (",
+      "answer": "전화가) 울리다"
+    },
+    {
+      "unit": "C3L2",
+      "q": "dusty",
+      "answer": "먼지가 많은"
+    },
+    {
+      "unit": "C3L2",
+      "q": "tie",
+      "answer": "묶다"
+    },
+    {
+      "unit": "C3L3",
+      "q": "he",
+      "answer": "그"
+    },
+    {
+      "unit": "C3L3",
+      "q": "she",
+      "answer": "그녀"
+    },
+    {
+      "unit": "C3L3",
+      "q": "play",
+      "answer": "놀다"
+    },
+    {
+      "unit": "C3L3",
+      "q": "close",
+      "answer": "닫다"
+    },
+    {
+      "unit": "C3L3",
+      "q": "turn off",
+      "answer": "끄다"
+    },
+    {
+      "unit": "C3L3",
+      "q": "turn on",
+      "answer": "켜다"
+    },
+    {
+      "unit": "C3L3",
+      "q": "blanket",
+      "answer": "담요"
+    },
+    {
+      "unit": "C3L3",
+      "q": "bed",
+      "answer": "침대"
+    },
+    {
+      "unit": "C3L3",
+      "q": "window",
+      "answer": "창문"
+    },
+    {
+      "unit": "C3L3",
+      "q": "closet",
+      "answer": "벽장"
+    },
+    {
+      "unit": "C3L3",
+      "q": "I",
+      "answer": "나"
+    },
+    {
+      "unit": "C3L3",
+      "q": "fold",
+      "answer": "접다, 개다"
+    },
+    {
+      "unit": "C3L3",
+      "q": "clean",
+      "answer": "청소하다"
+    },
+    {
+      "unit": "C3L3",
+      "q": "study",
+      "answer": "공부하다"
+    },
+    {
+      "unit": "C3L3",
+      "q": "sleep",
+      "answer": "잠을 자다"
+    },
+    {
+      "unit": "C3L3",
+      "q": "chair",
+      "answer": "의자"
+    },
+    {
+      "unit": "C3L4",
+      "q": "mother",
+      "answer": "어머니"
+    },
+    {
+      "unit": "C3L4",
+      "q": "uncle",
+      "answer": "삼촌"
+    },
+    {
+      "unit": "C3L4",
+      "q": "bowl",
+      "answer": "그릇"
+    },
+    {
+      "unit": "C3L4",
+      "q": "glass",
+      "answer": "유리잔"
+    },
+    {
+      "unit": "C3L4",
+      "q": "vase",
+      "answer": "꽃병"
+    },
+    {
+      "unit": "C3L4",
+      "q": "hide",
+      "answer": "숨다"
+    },
+    {
+      "unit": "C3L4",
+      "q": "fork",
+      "answer": "포크"
+    },
+    {
+      "unit": "C3L4",
+      "q": "knife",
+      "answer": "칼"
+    },
+    {
+      "unit": "C3L4",
+      "q": "heavy",
+      "answer": "무거운"
+    },
+    {
+      "unit": "C3L4",
+      "q": "there",
+      "answer": "거기"
+    },
+    {
+      "unit": "C3L4",
+      "q": "here",
+      "answer": "여기"
+    },
+    {
+      "unit": "C3L4",
+      "q": "that",
+      "answer": "저것"
+    },
+    {
+      "unit": "C3L4",
+      "q": "this",
+      "answer": "이것"
+    },
+    {
+      "unit": "C3L4",
+      "q": "aunt",
+      "answer": "숙모/고모/이모"
+    },
+    {
+      "unit": "C3L4",
+      "q": "put",
+      "answer": "놓다"
+    },
+    {
+      "unit": "C3L4",
+      "q": "spoon",
+      "answer": "숟가락, 스푼"
+    },
+    {
+      "unit": "C3L4",
+      "q": "light",
+      "answer": "가벼운"
+    },
+    {
+      "unit": "C3L4",
+      "q": "new",
+      "answer": "새로운"
+    },
+    {
+      "unit": "C3L4",
+      "q": "colorful",
+      "answer": "알록달록한"
+    },
+    {
+      "unit": "C3L5",
+      "q": "he",
+      "answer": "그"
+    },
+    {
+      "unit": "C3L5",
+      "q": "she",
+      "answer": "그녀"
+    },
+    {
+      "unit": "C3L5",
+      "q": "bathtub",
+      "answer": "욕조"
+    },
+    {
+      "unit": "C3L5",
+      "q": "bubbles",
+      "answer": "거품"
+    },
+    {
+      "unit": "C3L5",
+      "q": "toilet",
+      "answer": "화장실"
+    },
+    {
+      "unit": "C3L5",
+      "q": "mirror",
+      "answer": "거울"
+    },
+    {
+      "unit": "C3L5",
+      "q": "teeth",
+      "answer": "치아"
+    },
+    {
+      "unit": "C3L5",
+      "q": "face",
+      "answer": "얼굴"
+    },
+    {
+      "unit": "C3L5",
+      "q": "soap",
+      "answer": "비누"
+    },
+    {
+      "unit": "C3L5",
+      "q": "take a shower",
+      "answer": "샤워를 하다"
+    },
+    {
+      "unit": "C3L5",
+      "q": "brush (teeth)",
+      "answer": "이를 닦다"
+    },
+    {
+      "unit": "C3L5",
+      "q": "change",
+      "answer": "갈아입다"
+    },
+    {
+      "unit": "C3L5",
+      "q": "wet",
+      "answer": "젖은"
+    },
+    {
+      "unit": "C3L5",
+      "q": "good",
+      "answer": "좋은"
+    },
+    {
+      "unit": "C3L5",
+      "q": "brother",
+      "answer": "오빠/형/남동생 I 나"
+    },
+    {
+      "unit": "C3L5",
+      "q": "my",
+      "answer": "나의"
+    },
+    {
+      "unit": "C3L5",
+      "q": "sister",
+      "answer": "언니/누나/여동생"
+    },
+    {
+      "unit": "C3L5",
+      "q": "scrub",
+      "answer": "문질러 씻다"
+    },
+    {
+      "unit": "C3L5",
+      "q": "faucet",
+      "answer": "수도꼭지"
+    },
+    {
+      "unit": "C3L5",
+      "q": "look",
+      "answer": "바라보다"
+    },
+    {
+      "unit": "C3L5",
+      "q": "smelly",
+      "answer": "냄새 나는"
+    },
+    {
+      "unit": "C3L6",
+      "q": "he",
+      "answer": "그"
+    },
+    {
+      "unit": "C3L6",
+      "q": "she",
+      "answer": "그녀"
+    },
+    {
+      "unit": "C3L6",
+      "q": "sweep",
+      "answer": "쓸다"
+    },
+    {
+      "unit": "C3L6",
+      "q": "throw",
+      "answer": "던지다"
+    },
+    {
+      "unit": "C3L6",
+      "q": "lawn",
+      "answer": "잔디"
+    },
+    {
+      "unit": "C3L6",
+      "q": "floor",
+      "answer": "바닥"
+    },
+    {
+      "unit": "C3L6",
+      "q": "garbage",
+      "answer": "쓰레기"
+    },
+    {
+      "unit": "C3L6",
+      "q": "dishes",
+      "answer": "접시들"
+    },
+    {
+      "unit": "C3L6",
+      "q": "I",
+      "answer": "나"
+    },
+    {
+      "unit": "C3L6",
+      "q": "my",
+      "answer": "나의"
+    },
+    {
+      "unit": "C3L6",
+      "q": "mow (",
+      "answer": "잔디를) 깎다"
+    },
+    {
+      "unit": "C3L6",
+      "q": "iron",
+      "answer": "다리미질을 하다"
+    },
+    {
+      "unit": "C3L6",
+      "q": "mop",
+      "answer": "대걸레로 닦다"
+    },
+    {
+      "unit": "C3L6",
+      "q": "tired",
+      "answer": "피곤한"
+    },
+    {
+      "unit": "C3L6",
+      "q": "helpful",
+      "answer": "도움이 되는"
+    },
+    {
+      "unit": "C3L6",
+      "q": "lazy",
+      "answer": "게으른"
+    },
+    {
+      "unit": "C3L6",
+      "q": "table",
+      "answer": "식탁"
+    },
+    {
+      "unit": "C4L1",
+      "q": "he",
+      "answer": "그"
+    },
+    {
+      "unit": "C4L1",
+      "q": "she",
+      "answer": "그녀"
+    },
+    {
+      "unit": "C4L1",
+      "q": "crowd",
+      "answer": "군중"
+    },
+    {
+      "unit": "C4L1",
+      "q": "blow",
+      "answer": "불다"
+    },
+    {
+      "unit": "C4L1",
+      "q": "press",
+      "answer": "누르다"
+    },
+    {
+      "unit": "C4L1",
+      "q": "drums",
+      "answer": "북"
+    },
+    {
+      "unit": "C4L1",
+      "q": "guitar",
+      "answer": "기타"
+    },
+    {
+      "unit": "C4L1",
+      "q": "trumpet",
+      "answer": "트럼펫"
+    },
+    {
+      "unit": "C4L1",
+      "q": "piano",
+      "answer": "피아노"
+    },
+    {
+      "unit": "C4L1",
+      "q": "piano keys",
+      "answer": "피아노 건반"
+    },
+    {
+      "unit": "C4L1",
+      "q": "I",
+      "answer": "나"
+    },
+    {
+      "unit": "C4L1",
+      "q": "strum",
+      "answer": "현악기를 치다"
+    },
+    {
+      "unit": "C4L1",
+      "q": "play",
+      "answer": "연주하다"
+    },
+    {
+      "unit": "C4L1",
+      "q": "cheer",
+      "answer": "환호하다"
+    },
+    {
+      "unit": "C4L1",
+      "q": "hit",
+      "answer": "치다"
+    },
+    {
+      "unit": "C4L1",
+      "q": "bow (",
+      "answer": "허리를 굽혀) 절하다"
+    },
+    {
+      "unit": "C4L1",
+      "q": "we",
+      "answer": "우리"
+    },
+    {
+      "unit": "C4L2",
+      "q": "boy",
+      "answer": "소년"
+    },
+    {
+      "unit": "C4L2",
+      "q": "basketball",
+      "answer": "농구"
+    },
+    {
+      "unit": "C4L2",
+      "q": "baseball",
+      "answer": "야구"
+    },
+    {
+      "unit": "C4L2",
+      "q": "soccer",
+      "answer": "축구"
+    },
+    {
+      "unit": "C4L2",
+      "q": "volleyball",
+      "answer": "배구"
+    },
+    {
+      "unit": "C4L2",
+      "q": "tennis",
+      "answer": "테니스"
+    },
+    {
+      "unit": "C4L2",
+      "q": "soccer ball",
+      "answer": "축구공"
+    },
+    {
+      "unit": "C4L2",
+      "q": "beam",
+      "answer": "평형대"
+    },
+    {
+      "unit": "C4L2",
+      "q": "break",
+      "answer": "깨다"
+    },
+    {
+      "unit": "C4L2",
+      "q": "block",
+      "answer": "막다"
+    },
+    {
+      "unit": "C4L2",
+      "q": "walk",
+      "answer": "걷다"
+    },
+    {
+      "unit": "C4L2",
+      "q": "grab",
+      "answer": "잡다"
+    },
+    {
+      "unit": "C4L2",
+      "q": "exciting",
+      "answer": "신 나는"
+    },
+    {
+      "unit": "C4L2",
+      "q": "girl",
+      "answer": "소녀"
+    },
+    {
+      "unit": "C4L2",
+      "q": "shoot (",
+      "answer": "공을) 쏘다"
+    },
+    {
+      "unit": "C4L2",
+      "q": "board (",
+      "answer": "격파용) 송판 baseball"
+    },
+    {
+      "unit": "C4L2",
+      "q": "tiring",
+      "answer": "피곤하게 만드는 fun 재미있는"
+    },
+    {
+      "unit": "C4L3",
+      "q": "ball",
+      "answer": "공"
+    },
+    {
+      "unit": "C4L3",
+      "q": "teddy bear",
+      "answer": "곰인형"
+    },
+    {
+      "unit": "C4L3",
+      "q": "doll",
+      "answer": "인형"
+    },
+    {
+      "unit": "C4L3",
+      "q": "toy blocks",
+      "answer": "장난감 블록"
+    },
+    {
+      "unit": "C4L3",
+      "q": "robot",
+      "answer": "로봇"
+    },
+    {
+      "unit": "C4L3",
+      "q": "box",
+      "answer": "상자"
+    },
+    {
+      "unit": "C4L3",
+      "q": "fast",
+      "answer": "빠른"
+    },
+    {
+      "unit": "C4L3",
+      "q": "big",
+      "answer": "큰"
+    },
+    {
+      "unit": "C4L3",
+      "q": "round",
+      "answer": "둥근"
+    },
+    {
+      "unit": "C4L3",
+      "q": "my",
+      "answer": "나의"
+    },
+    {
+      "unit": "C4L3",
+      "q": "aunt",
+      "answer": "숙모/고모/이모"
+    },
+    {
+      "unit": "C4L3",
+      "q": "toy car",
+      "answer": "장난감 자동차"
+    },
+    {
+      "unit": "C4L3",
+      "q": "toys",
+      "answer": "장난감"
+    },
+    {
+      "unit": "C4L3",
+      "q": "soft",
+      "answer": "부드러운"
+    },
+    {
+      "unit": "C4L3",
+      "q": "cute",
+      "answer": "귀여운"
+    },
+    {
+      "unit": "C4L3",
+      "q": "sort",
+      "answer": "정리하다"
+    },
+    {
+      "unit": "C4L3",
+      "q": "sew",
+      "answer": "바느질하다"
+    },
+    {
+      "unit": "C4L3",
+      "q": "she",
+      "answer": "그녀"
+    },
+    {
+      "unit": "C4L3",
+      "q": "grandma",
+      "answer": "할머니"
+    },
+    {
+      "unit": "C4L4",
+      "q": "he",
+      "answer": "그"
+    },
+    {
+      "unit": "C4L4",
+      "q": "she",
+      "answer": "그녀"
+    },
+    {
+      "unit": "C4L4",
+      "q": "enjoy",
+      "answer": "즐기다"
+    },
+    {
+      "unit": "C4L4",
+      "q": "draw",
+      "answer": "그리다"
+    },
+    {
+      "unit": "C4L4",
+      "q": "knit",
+      "answer": "뜨다"
+    },
+    {
+      "unit": "C4L4",
+      "q": "collect",
+      "answer": "모으다"
+    },
+    {
+      "unit": "C4L4",
+      "q": "reading",
+      "answer": "읽기, 독서"
+    },
+    {
+      "unit": "C4L4",
+      "q": "swimming",
+      "answer": "수영"
+    },
+    {
+      "unit": "C4L4",
+      "q": "dancing",
+      "answer": "무용"
+    },
+    {
+      "unit": "C4L4",
+      "q": "song",
+      "answer": "노래"
+    },
+    {
+      "unit": "C4L4",
+      "q": "movie",
+      "answer": "영화"
+    },
+    {
+      "unit": "C4L4",
+      "q": "mountain",
+      "answer": "산"
+    },
+    {
+      "unit": "C4L4",
+      "q": "sweater",
+      "answer": "스웨터"
+    },
+    {
+      "unit": "C4L4",
+      "q": "seashells",
+      "answer": "조개껍질"
+    },
+    {
+      "unit": "C4L4",
+      "q": "I",
+      "answer": "나"
+    },
+    {
+      "unit": "C4L4",
+      "q": "hate",
+      "answer": "싫어하다"
+    },
+    {
+      "unit": "C4L4",
+      "q": "mobile game",
+      "answer": "모바일 게임"
+    },
+    {
+      "unit": "C4L5",
+      "q": "he",
+      "answer": "그"
+    },
+    {
+      "unit": "C4L5",
+      "q": "she",
+      "answer": "그녀"
+    },
+    {
+      "unit": "C4L5",
+      "q": "water",
+      "answer": "물"
+    },
+    {
+      "unit": "C4L5",
+      "q": "sunglasses",
+      "answer": "선글라스"
+    },
+    {
+      "unit": "C4L5",
+      "q": "goggles",
+      "answer": "물안경"
+    },
+    {
+      "unit": "C4L5",
+      "q": "bathing suit",
+      "answer": "수영복"
+    },
+    {
+      "unit": "C4L5",
+      "q": "deep",
+      "answer": "깊은"
+    },
+    {
+      "unit": "C4L5",
+      "q": "shallow",
+      "answer": "얕은"
+    },
+    {
+      "unit": "C4L5",
+      "q": "red",
+      "answer": "빨간"
+    },
+    {
+      "unit": "C4L5",
+      "q": "underwater",
+      "answer": "물속에 있는"
+    },
+    {
+      "unit": "C4L5",
+      "q": "I",
+      "answer": "나"
+    },
+    {
+      "unit": "C4L5",
+      "q": "bring",
+      "answer": "가져오다"
+    },
+    {
+      "unit": "C4L5",
+      "q": "pool float",
+      "answer": "튜브 등의 부력장치"
+    },
+    {
+      "unit": "C4L5",
+      "q": "dive",
+      "answer": "다이빙하다"
+    },
+    {
+      "unit": "C4L5",
+      "q": "pool",
+      "answer": "수영장"
+    },
+    {
+      "unit": "C4L5",
+      "q": "cold",
+      "answer": "차가운"
+    }
+  ]
+}

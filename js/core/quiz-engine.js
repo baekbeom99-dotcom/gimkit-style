@@ -70,7 +70,7 @@ export function createQuizSession({ items, units, rng = Math.random, gainMultipl
     const have = new Set(pool);
     for (const it of items) { const a = String(it.answer); if (!have.has(a)) { have.add(a); pool.push(a); } }
   }
-  const keyOf = (it) => `${it.unit}|${it.q}`;
+  const keyOf = (it) => `${it.unit}|${it.speakText || it.q}`;
   const recent = [];
   const avoid = source.length >= 4 ? 2 : 1;
   let current = null;
@@ -94,7 +94,7 @@ export function createQuizSession({ items, units, rng = Math.random, gainMultipl
       }
       current = { correctIndex, answered: false, key: keyOf(item) };
       // 그림 문제(kind 'figure'): q는 통계용 내부 키이므로 화면에는 figure(그림)와 prompt(안내 글)를 쓴다
-      return { q: item.q, choices, correctIndex, removedIndex, kind, speak, figure: item.figure || null, prompt: item.prompt || prompt || null };
+      return { q: item.q, choices, correctIndex, removedIndex, kind, speak, speakText: item.speakText || null, figure: item.figure || null, prompt: item.prompt || prompt || null };
     },
     answer(choiceIndex) {
       if (!current || current.answered) {

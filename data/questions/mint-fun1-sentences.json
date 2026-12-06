@@ -1,0 +1,2564 @@
+{
+  "id": "mint-fun1-sentences",
+  "title": "Fun To Learn 1 문장 만들기",
+  "subject": "민트영어",
+  "grade": "Step 1",
+  "kind": "word",
+  "tts": "en-US",
+  "units": [
+    {
+      "id": "C1L1",
+      "title": "1-1 My Face"
+    },
+    {
+      "id": "C1L2",
+      "title": "1-2 My Body"
+    },
+    {
+      "id": "C1L3",
+      "title": "1-3 My Feelings"
+    },
+    {
+      "id": "C1L4",
+      "title": "1-4 My Dreams"
+    },
+    {
+      "id": "C2L1",
+      "title": "2-1 My Happy Family"
+    },
+    {
+      "id": "C2L2",
+      "title": "2-2 My Grandparents"
+    },
+    {
+      "id": "C2L3",
+      "title": "2-3 My Uncle"
+    },
+    {
+      "id": "C2L4",
+      "title": "2-4 My Aunt"
+    },
+    {
+      "id": "C2L5",
+      "title": "2-5 My Cousin"
+    },
+    {
+      "id": "C3L1",
+      "title": "3-1 Kitchen"
+    },
+    {
+      "id": "C3L2",
+      "title": "3-2 Living Room"
+    },
+    {
+      "id": "C3L3",
+      "title": "3-3 My Bedroom"
+    },
+    {
+      "id": "C3L4",
+      "title": "3-4 Dining Room"
+    },
+    {
+      "id": "C3L5",
+      "title": "3-5 Bathroom"
+    },
+    {
+      "id": "C3L6",
+      "title": "3-6 Household Chores"
+    },
+    {
+      "id": "C4L1",
+      "title": "4-1 Music"
+    },
+    {
+      "id": "C4L2",
+      "title": "4-2 Sports"
+    },
+    {
+      "id": "C4L3",
+      "title": "4-3 Toys"
+    },
+    {
+      "id": "C4L4",
+      "title": "4-4 Hobby"
+    },
+    {
+      "id": "C4L5",
+      "title": "4-5 Swimming"
+    }
+  ],
+  "items": [
+    {
+      "unit": "C1L1",
+      "q": "My mouth ___.",
+      "answer": "talks",
+      "distractors": [
+        "music",
+        "bell",
+        "rainbow"
+      ],
+      "prompt": "내 입은 말을 한다.",
+      "speakText": "My mouth talks."
+    },
+    {
+      "unit": "C1L1",
+      "q": "My mouth ___.",
+      "answer": "eats",
+      "distractors": [
+        "talks",
+        "music",
+        "pizza"
+      ],
+      "prompt": "내 입은 먹는다.",
+      "speakText": "My mouth eats."
+    },
+    {
+      "unit": "C1L1",
+      "q": "I eat ___.",
+      "answer": "chicken",
+      "distractors": [
+        "talks",
+        "bell",
+        "eats"
+      ],
+      "prompt": "나는 치킨을 먹는다.",
+      "speakText": "I eat chicken."
+    },
+    {
+      "unit": "C1L1",
+      "q": "She eats ___.",
+      "answer": "pizza",
+      "distractors": [
+        "bell",
+        "rainbow",
+        "music"
+      ],
+      "prompt": "그녀는 피자를 먹는다.",
+      "speakText": "She eats pizza."
+    },
+    {
+      "unit": "C1L1",
+      "q": "She sees a ___.",
+      "answer": "rainbow",
+      "distractors": [
+        "talks",
+        "music",
+        "eats"
+      ],
+      "prompt": "그녀는 무지개를 본다.",
+      "speakText": "She sees a rainbow."
+    },
+    {
+      "unit": "C1L1",
+      "q": "I smell ___.",
+      "answer": "food",
+      "distractors": [
+        "bell",
+        "rainbow",
+        "music"
+      ],
+      "prompt": "음식 냄새가 난다.",
+      "speakText": "I smell food."
+    },
+    {
+      "unit": "C1L1",
+      "q": "I smell ___.",
+      "answer": "pizza",
+      "distractors": [
+        "food",
+        "rainbow",
+        "music"
+      ],
+      "prompt": "피자 냄새가 난다.",
+      "speakText": "I smell pizza."
+    },
+    {
+      "unit": "C1L1",
+      "q": "My ear ___.",
+      "answer": "hears",
+      "distractors": [
+        "food",
+        "bell",
+        "talks"
+      ],
+      "prompt": "내 귀는 듣는다.",
+      "speakText": "My ear hears."
+    },
+    {
+      "unit": "C1L1",
+      "q": "He hears ___.",
+      "answer": "music",
+      "distractors": [
+        "food",
+        "eats",
+        "pizza"
+      ],
+      "prompt": "그는 음악을 듣는다.",
+      "speakText": "He hears music."
+    },
+    {
+      "unit": "C1L1",
+      "q": "She hears the ___.",
+      "answer": "bell",
+      "distractors": [
+        "pizza",
+        "food",
+        "talks"
+      ],
+      "prompt": "그녀는 종소리를 듣는다.",
+      "speakText": "She hears the bell."
+    },
+    {
+      "unit": "C1L2",
+      "q": "My head ___.",
+      "answer": "nods",
+      "distractors": [
+        "cap",
+        "holds",
+        "hops"
+      ],
+      "prompt": "내 고개는 끄덕인다.",
+      "speakText": "My head nods."
+    },
+    {
+      "unit": "C1L2",
+      "q": "My shoulder ___.",
+      "answer": "shrugs",
+      "distractors": [
+        "shakes",
+        "claps",
+        "stomps"
+      ],
+      "prompt": "내 어깨는 으쓱한다.",
+      "speakText": "My shoulder shrugs."
+    },
+    {
+      "unit": "C1L2",
+      "q": "My hand ___.",
+      "answer": "holds",
+      "distractors": [
+        "shakes",
+        "tiptoes",
+        "hops"
+      ],
+      "prompt": "내 손은 잡는다.",
+      "speakText": "My hand holds."
+    },
+    {
+      "unit": "C1L2",
+      "q": "My hand ___.",
+      "answer": "claps",
+      "distractors": [
+        "ball",
+        "holds",
+        "tiptoes"
+      ],
+      "prompt": "내 손은 박수를 친다.",
+      "speakText": "My hand claps."
+    },
+    {
+      "unit": "C1L2",
+      "q": "My hand ___.",
+      "answer": "shakes",
+      "distractors": [
+        "claps",
+        "ball",
+        "shrugs"
+      ],
+      "prompt": "내 손은 떨린다.",
+      "speakText": "My hand shakes."
+    },
+    {
+      "unit": "C1L2",
+      "q": "My leg ___.",
+      "answer": "kicks",
+      "distractors": [
+        "ball",
+        "holds",
+        "shrugs"
+      ],
+      "prompt": "내 다리는 찬다.",
+      "speakText": "My leg kicks."
+    },
+    {
+      "unit": "C1L2",
+      "q": "My leg ___.",
+      "answer": "hops",
+      "distractors": [
+        "ball",
+        "book",
+        "cap"
+      ],
+      "prompt": "내 다리는 껑충 뛴다.",
+      "speakText": "My leg hops."
+    },
+    {
+      "unit": "C1L2",
+      "q": "My foot ___.",
+      "answer": "stomps",
+      "distractors": [
+        "nods",
+        "cap",
+        "tiptoes"
+      ],
+      "prompt": "내 발은 구른다.",
+      "speakText": "My foot stomps."
+    },
+    {
+      "unit": "C1L2",
+      "q": "My foot ___.",
+      "answer": "tiptoes",
+      "distractors": [
+        "book",
+        "kicks",
+        "claps"
+      ],
+      "prompt": "내 발은 까치발을 한다.",
+      "speakText": "My foot tiptoes."
+    },
+    {
+      "unit": "C1L2",
+      "q": "My head wears a ___.",
+      "answer": "cap",
+      "distractors": [
+        "shrugs",
+        "ball",
+        "book"
+      ],
+      "prompt": "내 머리는 모자를 쓴다.",
+      "speakText": "My head wears a cap."
+    },
+    {
+      "unit": "C1L2",
+      "q": "My hand holds a ___.",
+      "answer": "book",
+      "distractors": [
+        "hops",
+        "holds",
+        "stomps"
+      ],
+      "prompt": "내 손은 책을 쥔다.",
+      "speakText": "My hand holds a book."
+    },
+    {
+      "unit": "C1L2",
+      "q": "My leg kicks a ___.",
+      "answer": "ball",
+      "distractors": [
+        "book",
+        "claps",
+        "hops"
+      ],
+      "prompt": "내 다리는 공을 찬다.",
+      "speakText": "My leg kicks a ball."
+    },
+    {
+      "unit": "C1L3",
+      "q": "She is ___.",
+      "answer": "happy",
+      "distractors": [
+        "bored",
+        "sad",
+        "laughs"
+      ],
+      "prompt": "그녀는 행복하다.",
+      "speakText": "She is happy."
+    },
+    {
+      "unit": "C1L3",
+      "q": "He is ___.",
+      "answer": "angry",
+      "distractors": [
+        "smiles",
+        "scared",
+        "cries"
+      ],
+      "prompt": "그는 화가 나 있다.",
+      "speakText": "He is angry."
+    },
+    {
+      "unit": "C1L3",
+      "q": "I am ___.",
+      "answer": "bored",
+      "distractors": [
+        "cries",
+        "laughs",
+        "smiles"
+      ],
+      "prompt": "나는 심심하다.",
+      "speakText": "I am bored."
+    },
+    {
+      "unit": "C1L3",
+      "q": "The baby is ___.",
+      "answer": "sad",
+      "distractors": [
+        "happy",
+        "cries",
+        "shouts"
+      ],
+      "prompt": "아기가 슬퍼한다.",
+      "speakText": "The baby is sad."
+    },
+    {
+      "unit": "C1L3",
+      "q": "She ___.",
+      "answer": "laughs",
+      "distractors": [
+        "angry",
+        "scared",
+        "happy"
+      ],
+      "prompt": "그녀는 웃는다.",
+      "speakText": "She laughs."
+    },
+    {
+      "unit": "C1L3",
+      "q": "He ___.",
+      "answer": "shouts",
+      "distractors": [
+        "bored",
+        "laughs",
+        "happy"
+      ],
+      "prompt": "그는 소리친다.",
+      "speakText": "He shouts."
+    },
+    {
+      "unit": "C1L3",
+      "q": "The baby is ___.",
+      "answer": "scared",
+      "distractors": [
+        "happy",
+        "sad",
+        "shouts"
+      ],
+      "prompt": "아기는 무서워한다.",
+      "speakText": "The baby is scared."
+    },
+    {
+      "unit": "C1L3",
+      "q": "The baby ___.",
+      "answer": "cries",
+      "distractors": [
+        "angry",
+        "scared",
+        "shouts"
+      ],
+      "prompt": "아기가 운다.",
+      "speakText": "The baby cries."
+    },
+    {
+      "unit": "C1L3",
+      "q": "The baby ___.",
+      "answer": "smiles",
+      "distractors": [
+        "cries",
+        "bored",
+        "shouts"
+      ],
+      "prompt": "아기가 미소 짓는다.",
+      "speakText": "The baby smiles."
+    },
+    {
+      "unit": "C1L4",
+      "q": "The teacher is ___.",
+      "answer": "smart",
+      "distractors": [
+        "food",
+        "paints",
+        "strong"
+      ],
+      "prompt": "선생님은 똑똑하시다.",
+      "speakText": "The teacher is smart."
+    },
+    {
+      "unit": "C1L4",
+      "q": "The carpenter is ___.",
+      "answer": "strong",
+      "distractors": [
+        "bakes",
+        "sick",
+        "painter"
+      ],
+      "prompt": "목수는 힘이 세다.",
+      "speakText": "The carpenter is strong."
+    },
+    {
+      "unit": "C1L4",
+      "q": "The chef ___.",
+      "answer": "bakes",
+      "distractors": [
+        "paints",
+        "strong",
+        "smart"
+      ],
+      "prompt": "요리사는 빵을 굽는다.",
+      "speakText": "The chef bakes."
+    },
+    {
+      "unit": "C1L4",
+      "q": "The painter ___.",
+      "answer": "paints",
+      "distractors": [
+        "house",
+        "smart",
+        "chef"
+      ],
+      "prompt": "화가는 그림을 그린다.",
+      "speakText": "The painter paints."
+    },
+    {
+      "unit": "C1L4",
+      "q": "He wants to be a ___.",
+      "answer": "carpenter",
+      "distractors": [
+        "chef",
+        "smart",
+        "strong"
+      ],
+      "prompt": "그는 목수가 되고 싶어한다.",
+      "speakText": "He wants to be a carpenter."
+    },
+    {
+      "unit": "C1L4",
+      "q": "The teacher teaches the ___.",
+      "answer": "student",
+      "distractors": [
+        "carpenter",
+        "doctor",
+        "paints"
+      ],
+      "prompt": "선생님은 학생을 가르친다.",
+      "speakText": "The teacher teaches the student."
+    },
+    {
+      "unit": "C1L4",
+      "q": "I want to be a ___.",
+      "answer": "teacher",
+      "distractors": [
+        "smart",
+        "chef",
+        "food"
+      ],
+      "prompt": "나는 선생님이 되고 싶다.",
+      "speakText": "I want to be a teacher."
+    },
+    {
+      "unit": "C1L4",
+      "q": "I want to be a ___.",
+      "answer": "doctor",
+      "distractors": [
+        "food",
+        "sick",
+        "teacher"
+      ],
+      "prompt": "나는 의사가 되고 싶다.",
+      "speakText": "I want to be a doctor."
+    },
+    {
+      "unit": "C1L4",
+      "q": "I want to be a ___.",
+      "answer": "painter",
+      "distractors": [
+        "strong",
+        "student",
+        "bakes"
+      ],
+      "prompt": "나는 화가가 되고 싶다.",
+      "speakText": "I want to be a painter."
+    },
+    {
+      "unit": "C1L4",
+      "q": "She wants to be a ___.",
+      "answer": "chef",
+      "distractors": [
+        "carpenter",
+        "smart",
+        "student"
+      ],
+      "prompt": "그녀는 요리사가 되고 싶어한다.",
+      "speakText": "She wants to be a chef."
+    },
+    {
+      "unit": "C1L4",
+      "q": "The doctor helps the ___.",
+      "answer": "sick",
+      "distractors": [
+        "painter",
+        "student",
+        "house"
+      ],
+      "prompt": "의사는 아픈 사람들을 돕는다.",
+      "speakText": "The doctor helps the sick."
+    },
+    {
+      "unit": "C1L4",
+      "q": "The chef cooks ___.",
+      "answer": "food",
+      "distractors": [
+        "paints",
+        "doctor",
+        "house"
+      ],
+      "prompt": "요리사는 음식을 요리한다.",
+      "speakText": "The chef cooks food."
+    },
+    {
+      "unit": "C1L4",
+      "q": "The carpenter builds a ___.",
+      "answer": "house",
+      "distractors": [
+        "strong",
+        "smart",
+        "food"
+      ],
+      "prompt": "목수는 집들을 짓는다.",
+      "speakText": "The carpenter builds a house."
+    },
+    {
+      "unit": "C2L1",
+      "q": "He is my ___.",
+      "answer": "father",
+      "distractors": [
+        "teaches",
+        "car",
+        "jumps"
+      ],
+      "prompt": "그는 나의 아버지이시다.",
+      "speakText": "He is my father."
+    },
+    {
+      "unit": "C2L1",
+      "q": "She is my ___.",
+      "answer": "mother",
+      "distractors": [
+        "teaches",
+        "happy",
+        "brother"
+      ],
+      "prompt": "그녀는 나의 어머니이시다.",
+      "speakText": "She is my mother."
+    },
+    {
+      "unit": "C2L1",
+      "q": "She is my ___.",
+      "answer": "sister",
+      "distractors": [
+        "crawls",
+        "mother",
+        "car"
+      ],
+      "prompt": "그녀는 나의 여동생이다.",
+      "speakText": "She is my sister."
+    },
+    {
+      "unit": "C2L1",
+      "q": "My father ___.",
+      "answer": "drives",
+      "distractors": [
+        "mother",
+        "crawls",
+        "sings"
+      ],
+      "prompt": "나의 아버지는 운전하신다.",
+      "speakText": "My father drives."
+    },
+    {
+      "unit": "C2L1",
+      "q": "My father is ___.",
+      "answer": "happy",
+      "distractors": [
+        "car",
+        "drives",
+        "father"
+      ],
+      "prompt": "나의 아버지는 행복하시다.",
+      "speakText": "My father is happy."
+    },
+    {
+      "unit": "C2L1",
+      "q": "My mother ___.",
+      "answer": "sings",
+      "distractors": [
+        "brother",
+        "happy",
+        "mother"
+      ],
+      "prompt": "나의 어머니는 노래하신다.",
+      "speakText": "My mother sings."
+    },
+    {
+      "unit": "C2L1",
+      "q": "My brother ___.",
+      "answer": "jumps",
+      "distractors": [
+        "brother",
+        "sings",
+        "father"
+      ],
+      "prompt": "내 남동생은 점프한다.",
+      "speakText": "My brother jumps."
+    },
+    {
+      "unit": "C2L1",
+      "q": "My brother ___.",
+      "answer": "crawls",
+      "distractors": [
+        "jumps",
+        "car",
+        "sings"
+      ],
+      "prompt": "내 동생은 기어 다닌다.",
+      "speakText": "My brother crawls."
+    },
+    {
+      "unit": "C2L1",
+      "q": "My sister ___.",
+      "answer": "sings",
+      "distractors": [
+        "drives",
+        "brother",
+        "father"
+      ],
+      "prompt": "내 여동생은 노래한다.",
+      "speakText": "My sister sings."
+    },
+    {
+      "unit": "C2L1",
+      "q": "My sister ___.",
+      "answer": "screams",
+      "distractors": [
+        "father",
+        "car",
+        "sister"
+      ],
+      "prompt": "언니가 소리를 지른다.",
+      "speakText": "My sister screams."
+    },
+    {
+      "unit": "C2L1",
+      "q": "He is my baby ___.",
+      "answer": "brother",
+      "distractors": [
+        "jumps",
+        "sister",
+        "screams"
+      ],
+      "prompt": "그는 나의 남동생이다.",
+      "speakText": "He is my baby brother."
+    },
+    {
+      "unit": "C2L1",
+      "q": "My father drives a ___.",
+      "answer": "car",
+      "distractors": [
+        "brother",
+        "teaches",
+        "jumps"
+      ],
+      "prompt": "나의 아버지는 차를 운전하신다.",
+      "speakText": "My father drives a car."
+    },
+    {
+      "unit": "C2L1",
+      "q": "My mother ___ me.",
+      "answer": "teaches",
+      "distractors": [
+        "sister",
+        "happy",
+        "jumps"
+      ],
+      "prompt": "나의 어머니는 나를 가르 치신다.",
+      "speakText": "My mother teaches me."
+    },
+    {
+      "unit": "C2L2",
+      "q": "She is ___.",
+      "answer": "cheerful",
+      "distractors": [
+        "flowers",
+        "grandchild",
+        "quiet"
+      ],
+      "prompt": "그녀는 명랑하시다.",
+      "speakText": "She is cheerful."
+    },
+    {
+      "unit": "C2L2",
+      "q": "He is ___.",
+      "answer": "old",
+      "distractors": [
+        "coffee",
+        "cheerful",
+        "grandchild"
+      ],
+      "prompt": "그는 나이가 많으시다.",
+      "speakText": "He is old."
+    },
+    {
+      "unit": "C2L2",
+      "q": "He is ___.",
+      "answer": "quiet",
+      "distractors": [
+        "cheerful",
+        "old",
+        "flowers"
+      ],
+      "prompt": "그는 조용하시다.",
+      "speakText": "He is quiet."
+    },
+    {
+      "unit": "C2L2",
+      "q": "He reads a ___.",
+      "answer": "book",
+      "distractors": [
+        "old",
+        "grandchild",
+        "coffee"
+      ],
+      "prompt": "그는 책을 읽으신다.",
+      "speakText": "He reads a book."
+    },
+    {
+      "unit": "C2L2",
+      "q": "She waters the ___.",
+      "answer": "flowers",
+      "distractors": [
+        "book",
+        "cheerful",
+        "old"
+      ],
+      "prompt": "그녀는 꽃에 물을 주신다.",
+      "speakText": "She waters the flowers."
+    },
+    {
+      "unit": "C2L2",
+      "q": "My grandma loves ___.",
+      "answer": "flowers",
+      "distractors": [
+        "quiet",
+        "old",
+        "coffee"
+      ],
+      "prompt": "나의 할머니는 꽃을 좋아하신다.",
+      "speakText": "My grandma loves flowers."
+    },
+    {
+      "unit": "C2L2",
+      "q": "She hugs her ___.",
+      "answer": "grandchild",
+      "distractors": [
+        "book",
+        "flowers",
+        "old"
+      ],
+      "prompt": "그녀는 손주들을 껴안으신다.",
+      "speakText": "She hugs her grandchild."
+    },
+    {
+      "unit": "C2L2",
+      "q": "My grandpa likes ___.",
+      "answer": "coffee",
+      "distractors": [
+        "quiet",
+        "grandchild",
+        "book"
+      ],
+      "prompt": "우리 할아버지는 커피를 좋아하신다.",
+      "speakText": "My grandpa likes coffee."
+    },
+    {
+      "unit": "C2L2",
+      "q": "He drinks his ___.",
+      "answer": "coffee",
+      "distractors": [
+        "cheerful",
+        "old",
+        "flowers"
+      ],
+      "prompt": "그는 커피를 드신다.",
+      "speakText": "He drinks his coffee."
+    },
+    {
+      "unit": "C2L3",
+      "q": "My uncle likes to ___.",
+      "answer": "jog",
+      "distractors": [
+        "travel",
+        "weekend",
+        "noon"
+      ],
+      "prompt": "나의 삼촌은 조깅을 좋아 하신다.",
+      "speakText": "My uncle likes to jog."
+    },
+    {
+      "unit": "C2L3",
+      "q": "He jogs in the ___.",
+      "answer": "morning",
+      "distractors": [
+        "weekend",
+        "night",
+        "shop"
+      ],
+      "prompt": "그는 아침에 조깅을 하신다.",
+      "speakText": "He jogs in the morning."
+    },
+    {
+      "unit": "C2L3",
+      "q": "My uncle likes to ___.",
+      "answer": "fish",
+      "distractors": [
+        "travel",
+        "noon",
+        "shop"
+      ],
+      "prompt": "나의 삼촌은 낚시를 좋아하신다.",
+      "speakText": "My uncle likes to fish."
+    },
+    {
+      "unit": "C2L3",
+      "q": "He fishes at ___.",
+      "answer": "night",
+      "distractors": [
+        "fish",
+        "noon",
+        "travel"
+      ],
+      "prompt": "그는 밤에 낚시를 하신다.",
+      "speakText": "He fishes at night."
+    },
+    {
+      "unit": "C2L3",
+      "q": "My uncle likes to ___.",
+      "answer": "travel",
+      "distractors": [
+        "jog",
+        "shop",
+        "fish"
+      ],
+      "prompt": "나의 삼촌은 여행하는 것을 좋아하신다.",
+      "speakText": "My uncle likes to travel."
+    },
+    {
+      "unit": "C2L3",
+      "q": "He travels on the ___.",
+      "answer": "weekend",
+      "distractors": [
+        "fish",
+        "noon",
+        "morning"
+      ],
+      "prompt": "그는 주말에 여행하신다.",
+      "speakText": "He travels on the weekend."
+    },
+    {
+      "unit": "C2L3",
+      "q": "My uncle eats at ___.",
+      "answer": "noon",
+      "distractors": [
+        "weekend",
+        "travel",
+        "shop"
+      ],
+      "prompt": "나의 삼촌은 낮 12시에 식사를 하신다.",
+      "speakText": "My uncle eats at noon."
+    },
+    {
+      "unit": "C2L3",
+      "q": "He does not like to ___.",
+      "answer": "shop",
+      "distractors": [
+        "fish",
+        "jog",
+        "morning"
+      ],
+      "prompt": "그는 쇼핑하는 것을 좋아 하지 않으신다.",
+      "speakText": "He does not like to shop."
+    },
+    {
+      "unit": "C2L4",
+      "q": "My aunt is ___.",
+      "answer": "rich",
+      "distractors": [
+        "salad",
+        "kind",
+        "healthy"
+      ],
+      "prompt": "나의 이모는 부유하시다.",
+      "speakText": "My aunt is rich."
+    },
+    {
+      "unit": "C2L4",
+      "q": "She buys a ___.",
+      "answer": "gift",
+      "distractors": [
+        "healthy",
+        "rich",
+        "pretty"
+      ],
+      "prompt": "그녀는 선물을 사신다.",
+      "speakText": "She buys a gift."
+    },
+    {
+      "unit": "C2L4",
+      "q": "My aunt is ___.",
+      "answer": "kind",
+      "distractors": [
+        "dress",
+        "salad",
+        "pretty"
+      ],
+      "prompt": "나의 이모는 친절하시다.",
+      "speakText": "My aunt is kind."
+    },
+    {
+      "unit": "C2L4",
+      "q": "She gives a ___.",
+      "answer": "gift",
+      "distractors": [
+        "rich",
+        "salad",
+        "healthy"
+      ],
+      "prompt": "그녀는 선물을 주신다.",
+      "speakText": "She gives a gift."
+    },
+    {
+      "unit": "C2L4",
+      "q": "My aunt is ___.",
+      "answer": "pretty",
+      "distractors": [
+        "salad",
+        "healthy",
+        "dress"
+      ],
+      "prompt": "나의 이모는 예쁘시다.",
+      "speakText": "My aunt is pretty."
+    },
+    {
+      "unit": "C2L4",
+      "q": "She wears a ___.",
+      "answer": "dress",
+      "distractors": [
+        "gift",
+        "pretty",
+        "kind"
+      ],
+      "prompt": "그녀는 드레스를 입으신다.",
+      "speakText": "She wears a dress."
+    },
+    {
+      "unit": "C2L4",
+      "q": "My aunt is ___.",
+      "answer": "healthy",
+      "distractors": [
+        "pretty",
+        "salad",
+        "kind"
+      ],
+      "prompt": "나의 이모는 건강하시다.",
+      "speakText": "My aunt is healthy."
+    },
+    {
+      "unit": "C2L4",
+      "q": "She eats ___.",
+      "answer": "salad",
+      "distractors": [
+        "pretty",
+        "kind",
+        "healthy"
+      ],
+      "prompt": "그녀는 샐러드를 드신다.",
+      "speakText": "She eats salad."
+    },
+    {
+      "unit": "C2L5",
+      "q": "She is a ___.",
+      "answer": "princess",
+      "distractors": [
+        "prince",
+        "short",
+        "sword"
+      ],
+      "prompt": "그녀는 공주다.",
+      "speakText": "She is a princess."
+    },
+    {
+      "unit": "C2L5",
+      "q": "She is my ___.",
+      "answer": "cousin",
+      "distractors": [
+        "clothes",
+        "pink",
+        "shy"
+      ],
+      "prompt": "그녀는 나의 사촌이다.",
+      "speakText": "She is my cousin."
+    },
+    {
+      "unit": "C2L5",
+      "q": "My cousin is ___.",
+      "answer": "shy",
+      "distractors": [
+        "prince",
+        "clothes",
+        "cousin"
+      ],
+      "prompt": "내 사촌은 수줍음이 많다.",
+      "speakText": "My cousin is shy."
+    },
+    {
+      "unit": "C2L5",
+      "q": "Her hair is ___.",
+      "answer": "long",
+      "distractors": [
+        "short",
+        "crown",
+        "clothes"
+      ],
+      "prompt": "그녀의 머리는 길다.",
+      "speakText": "Her hair is long."
+    },
+    {
+      "unit": "C2L5",
+      "q": "Her crown is ___.",
+      "answer": "pink",
+      "distractors": [
+        "short",
+        "palace",
+        "prince"
+      ],
+      "prompt": "그녀의 왕관은 분홍색이다.",
+      "speakText": "Her crown is pink."
+    },
+    {
+      "unit": "C2L5",
+      "q": "She lives in a ___.",
+      "answer": "palace",
+      "distractors": [
+        "crown",
+        "short",
+        "prince"
+      ],
+      "prompt": "그녀는 궁전에 산다.",
+      "speakText": "She lives in a palace."
+    },
+    {
+      "unit": "C2L5",
+      "q": "She wears a ___.",
+      "answer": "crown",
+      "distractors": [
+        "dress",
+        "prince",
+        "pink"
+      ],
+      "prompt": "그녀는 왕관을 쓰고 있다.",
+      "speakText": "She wears a crown."
+    },
+    {
+      "unit": "C2L5",
+      "q": "He is my ___.",
+      "answer": "cousin",
+      "distractors": [
+        "long",
+        "princess",
+        "pink"
+      ],
+      "prompt": "그는 나의 사촌이다.",
+      "speakText": "He is my cousin."
+    },
+    {
+      "unit": "C2L5",
+      "q": "My cousin is a ___.",
+      "answer": "prince",
+      "distractors": [
+        "long",
+        "cousin",
+        "crown"
+      ],
+      "prompt": "나의 사촌은 왕자이다.",
+      "speakText": "My cousin is a prince."
+    },
+    {
+      "unit": "C2L5",
+      "q": "His hair is ___.",
+      "answer": "short",
+      "distractors": [
+        "shy",
+        "palace",
+        "long"
+      ],
+      "prompt": "그의 머리는 짧다.",
+      "speakText": "His hair is short."
+    },
+    {
+      "unit": "C2L5",
+      "q": "He holds a ___.",
+      "answer": "sword",
+      "distractors": [
+        "clothes",
+        "crown",
+        "short"
+      ],
+      "prompt": "그는 검을 들고 있다.",
+      "speakText": "He holds a sword."
+    },
+    {
+      "unit": "C2L5",
+      "q": "My cousin wears a ___.",
+      "answer": "dress",
+      "distractors": [
+        "shy",
+        "clothes",
+        "palace"
+      ],
+      "prompt": "내 사촌은 드레스를 입는다.",
+      "speakText": "My cousin wears a dress."
+    },
+    {
+      "unit": "C2L5",
+      "q": "He wears brown ___.",
+      "answer": "clothes",
+      "distractors": [
+        "pink",
+        "prince",
+        "crown"
+      ],
+      "prompt": "그는 갈색 옷을 입는다.",
+      "speakText": "He wears brown clothes."
+    },
+    {
+      "unit": "C3L1",
+      "q": "The pot is on the ___.",
+      "answer": "stove",
+      "distractors": [
+        "vegetables",
+        "plate",
+        "pan"
+      ],
+      "prompt": "냄비가 스토브 위에 있다",
+      "speakText": "The pot is on the stove."
+    },
+    {
+      "unit": "C3L1",
+      "q": "The fish is in the ___.",
+      "answer": "pan",
+      "distractors": [
+        "sink",
+        "chicken",
+        "refrigerator"
+      ],
+      "prompt": "생선이 프라이팬 안에 있다.",
+      "speakText": "The fish is in the pan."
+    },
+    {
+      "unit": "C3L1",
+      "q": "The cup is in the ___.",
+      "answer": "cupboard",
+      "distractors": [
+        "sink",
+        "refrigerator",
+        "stove"
+      ],
+      "prompt": "컵은 찬장 안에 있다.",
+      "speakText": "The cup is in the cupboard."
+    },
+    {
+      "unit": "C3L1",
+      "q": "The juice is in the ___.",
+      "answer": "refrigerator",
+      "distractors": [
+        "plate",
+        "sink",
+        "stove"
+      ],
+      "prompt": "주스는 냉장고 안에 있다.",
+      "speakText": "The juice is in the refrigerator."
+    },
+    {
+      "unit": "C3L1",
+      "q": "The pan is in the ___.",
+      "answer": "sink",
+      "distractors": [
+        "stove",
+        "pan",
+        "chicken"
+      ],
+      "prompt": "냄비가 싱크대 안에 있다.",
+      "speakText": "The pan is in the sink."
+    },
+    {
+      "unit": "C3L1",
+      "q": "I open the ___.",
+      "answer": "refrigerator",
+      "distractors": [
+        "plate",
+        "cupboard",
+        "chicken"
+      ],
+      "prompt": "나는 냉장고를 연다.",
+      "speakText": "I open the refrigerator."
+    },
+    {
+      "unit": "C3L1",
+      "q": "I fry the ___.",
+      "answer": "chicken",
+      "distractors": [
+        "pan",
+        "vegetables",
+        "sink"
+      ],
+      "prompt": "나는 닭을 튀긴다.",
+      "speakText": "I fry the chicken."
+    },
+    {
+      "unit": "C3L1",
+      "q": "He fixes the ___.",
+      "answer": "cupboard",
+      "distractors": [
+        "plate",
+        "vegetables",
+        "chicken"
+      ],
+      "prompt": "그는 찬장을 고친다.",
+      "speakText": "He fixes the cupboard."
+    },
+    {
+      "unit": "C3L1",
+      "q": "He wipes the ___.",
+      "answer": "refrigerator",
+      "distractors": [
+        "vegetables",
+        "sink",
+        "stove"
+      ],
+      "prompt": "그는 냉장고를 닦는다.",
+      "speakText": "He wipes the refrigerator."
+    },
+    {
+      "unit": "C3L1",
+      "q": "She chops the ___.",
+      "answer": "vegetables",
+      "distractors": [
+        "pan",
+        "sink",
+        "stove"
+      ],
+      "prompt": "그녀는 야채를 썬다.",
+      "speakText": "She chops the vegetables."
+    },
+    {
+      "unit": "C3L1",
+      "q": "She washes the ___.",
+      "answer": "plate",
+      "distractors": [
+        "sink",
+        "stove",
+        "cupboard"
+      ],
+      "prompt": "그녀는 접시를 씻는다.",
+      "speakText": "She washes the plate."
+    },
+    {
+      "unit": "C3L2",
+      "q": "I take a ___.",
+      "answer": "nap",
+      "distractors": [
+        "carpet",
+        "rings",
+        "sofa"
+      ],
+      "prompt": "나는 낮잠을 잔다.",
+      "speakText": "I take a nap."
+    },
+    {
+      "unit": "C3L2",
+      "q": "The television is ___.",
+      "answer": "loud",
+      "distractors": [
+        "dusty",
+        "curtain",
+        "carpet"
+      ],
+      "prompt": "텔레비전 소리가 시끄럽다.",
+      "speakText": "The television is loud."
+    },
+    {
+      "unit": "C3L2",
+      "q": "The telephone ___.",
+      "answer": "rings",
+      "distractors": [
+        "sofa",
+        "carpet",
+        "nap"
+      ],
+      "prompt": "전화가 울린다.",
+      "speakText": "The telephone rings."
+    },
+    {
+      "unit": "C3L2",
+      "q": "The carpet is ___.",
+      "answer": "dusty",
+      "distractors": [
+        "carpet",
+        "loud",
+        "television"
+      ],
+      "prompt": "카펫에 먼지가 많다.",
+      "speakText": "The carpet is dusty."
+    },
+    {
+      "unit": "C3L2",
+      "q": "I answer the ___.",
+      "answer": "telephone",
+      "distractors": [
+        "sofa",
+        "nap",
+        "rings"
+      ],
+      "prompt": "나는 전화를 받는다.",
+      "speakText": "I answer the telephone."
+    },
+    {
+      "unit": "C3L2",
+      "q": "I watch ___.",
+      "answer": "television",
+      "distractors": [
+        "curtain",
+        "telephone",
+        "carpet"
+      ],
+      "prompt": "나는 텔레비전을 본다.",
+      "speakText": "I watch television."
+    },
+    {
+      "unit": "C3L2",
+      "q": "I vacuum the ___.",
+      "answer": "carpet",
+      "distractors": [
+        "loud",
+        "rings",
+        "dusty"
+      ],
+      "prompt": "나는 카펫을 진공청소기로 청소한다.",
+      "speakText": "I vacuum the carpet."
+    },
+    {
+      "unit": "C3L2",
+      "q": "I tie the ___.",
+      "answer": "curtain",
+      "distractors": [
+        "dusty",
+        "carpet",
+        "rings"
+      ],
+      "prompt": "나는 커튼을 묶는다.",
+      "speakText": "I tie the curtain."
+    },
+    {
+      "unit": "C3L2",
+      "q": "I take a nap on the ___.",
+      "answer": "sofa",
+      "distractors": [
+        "television",
+        "nap",
+        "rings"
+      ],
+      "prompt": "나는 소파에서 낮잠을 잔다.",
+      "speakText": "I take a nap on the sofa."
+    },
+    {
+      "unit": "C3L2",
+      "q": "I watch on the ___.",
+      "answer": "sofa",
+      "distractors": [
+        "curtain",
+        "telephone",
+        "carpet"
+      ],
+      "prompt": "나는 소파에서 본다.",
+      "speakText": "I watch on the sofa."
+    },
+    {
+      "unit": "C3L3",
+      "q": "I clean the ___.",
+      "answer": "window",
+      "distractors": [
+        "bed",
+        "table",
+        "lamp"
+      ],
+      "prompt": "나는 창문을 닦는다.",
+      "speakText": "I clean the window."
+    },
+    {
+      "unit": "C3L3",
+      "q": "I clean the ___.",
+      "answer": "closet",
+      "distractors": [
+        "chair",
+        "window",
+        "television"
+      ],
+      "prompt": "나는 벽장을 청소한다.",
+      "speakText": "I clean the closet."
+    },
+    {
+      "unit": "C3L3",
+      "q": "I fold the ___.",
+      "answer": "blanket",
+      "distractors": [
+        "bed",
+        "television",
+        "window"
+      ],
+      "prompt": "나는 담요를 갠다.",
+      "speakText": "I fold the blanket."
+    },
+    {
+      "unit": "C3L3",
+      "q": "She closes the ___.",
+      "answer": "closet",
+      "distractors": [
+        "table",
+        "blanket",
+        "lamp"
+      ],
+      "prompt": "그녀는 벽장을 닫는다.",
+      "speakText": "She closes the closet."
+    },
+    {
+      "unit": "C3L3",
+      "q": "He turns on the ___.",
+      "answer": "lamp",
+      "distractors": [
+        "closet",
+        "television",
+        "table"
+      ],
+      "prompt": "그는 램프를 켠다.",
+      "speakText": "He turns on the lamp."
+    },
+    {
+      "unit": "C3L3",
+      "q": "He turns off the ___.",
+      "answer": "television",
+      "distractors": [
+        "blanket",
+        "closet",
+        "lamp"
+      ],
+      "prompt": "그는 텔레비전을 끈다.",
+      "speakText": "He turns off the television."
+    },
+    {
+      "unit": "C3L3",
+      "q": "I study on the ___.",
+      "answer": "table",
+      "distractors": [
+        "closet",
+        "television",
+        "bed"
+      ],
+      "prompt": "나는 테이블 앞에서 공부한다.",
+      "speakText": "I study on the table."
+    },
+    {
+      "unit": "C3L3",
+      "q": "She plays on the ___.",
+      "answer": "table",
+      "distractors": [
+        "window",
+        "closet",
+        "chair"
+      ],
+      "prompt": "그녀는 테이블 앞에서 논다.",
+      "speakText": "She plays on the table."
+    },
+    {
+      "unit": "C3L3",
+      "q": "She sleeps on the ___.",
+      "answer": "bed",
+      "distractors": [
+        "closet",
+        "lamp",
+        "blanket"
+      ],
+      "prompt": "그녀는 침대에서 잔다.",
+      "speakText": "She sleeps on the bed."
+    },
+    {
+      "unit": "C3L3",
+      "q": "She sleeps on the ___.",
+      "answer": "chair",
+      "distractors": [
+        "blanket",
+        "window",
+        "television"
+      ],
+      "prompt": "그녀는 의자에 앉아서 잠을 잔다.",
+      "speakText": "She sleeps on the chair."
+    },
+    {
+      "unit": "C3L4",
+      "q": "This bowl is ___.",
+      "answer": "heavy",
+      "distractors": [
+        "bowl",
+        "plate",
+        "colorful"
+      ],
+      "prompt": "이 그릇은 무겁다.",
+      "speakText": "This bowl is heavy."
+    },
+    {
+      "unit": "C3L4",
+      "q": "This glass is ___.",
+      "answer": "light",
+      "distractors": [
+        "heavy",
+        "new",
+        "bowl"
+      ],
+      "prompt": "이 유리잔은 가볍다.",
+      "speakText": "This glass is light."
+    },
+    {
+      "unit": "C3L4",
+      "q": "That cup is ___.",
+      "answer": "new",
+      "distractors": [
+        "plate",
+        "bowl",
+        "colorful"
+      ],
+      "prompt": "그 컵은 새것이다.",
+      "speakText": "That cup is new."
+    },
+    {
+      "unit": "C3L4",
+      "q": "That vase is ___.",
+      "answer": "colorful",
+      "distractors": [
+        "light",
+        "bowl",
+        "cup"
+      ],
+      "prompt": "저 꽃병은 색이 화려하다.",
+      "speakText": "That vase is colorful."
+    },
+    {
+      "unit": "C3L4",
+      "q": "That flower is ___.",
+      "answer": "colorful",
+      "distractors": [
+        "new",
+        "heavy",
+        "light"
+      ],
+      "prompt": "저 꽃은 색이 화려하다.",
+      "speakText": "That flower is colorful."
+    },
+    {
+      "unit": "C3L4",
+      "q": "Mother puts the ___ here.",
+      "answer": "bowl",
+      "distractors": [
+        "plate",
+        "light",
+        "heavy"
+      ],
+      "prompt": "어머니는 그릇을 여기에 놓으신다.",
+      "speakText": "Mother puts the bowl here."
+    },
+    {
+      "unit": "C3L4",
+      "q": "Aunt puts the ___ here.",
+      "answer": "plate",
+      "distractors": [
+        "bowl",
+        "heavy",
+        "cup"
+      ],
+      "prompt": "이모는 접시를 여기에 놓으신다.",
+      "speakText": "Aunt puts the plate here."
+    },
+    {
+      "unit": "C3L4",
+      "q": "Uncle hides the ___ there.",
+      "answer": "cup",
+      "distractors": [
+        "light",
+        "colorful",
+        "new"
+      ],
+      "prompt": "삼촌은 컵을 거기에 숨기신다.",
+      "speakText": "Uncle hides the cup there."
+    },
+    {
+      "unit": "C3L5",
+      "q": "The bathtub is ___.",
+      "answer": "wet",
+      "distractors": [
+        "good",
+        "shower",
+        "toilet"
+      ],
+      "prompt": "욕조가 젖었다.",
+      "speakText": "The bathtub is wet."
+    },
+    {
+      "unit": "C3L5",
+      "q": "The toilet is ___.",
+      "answer": "smelly",
+      "distractors": [
+        "sink",
+        "clothes",
+        "face"
+      ],
+      "prompt": "변기에서 냄새가 난다.",
+      "speakText": "The toilet is smelly."
+    },
+    {
+      "unit": "C3L5",
+      "q": "My sister takes a ___.",
+      "answer": "shower",
+      "distractors": [
+        "toilet",
+        "sink",
+        "mirror"
+      ],
+      "prompt": "내 여동생은 샤워를 한다.",
+      "speakText": "My sister takes a shower."
+    },
+    {
+      "unit": "C3L5",
+      "q": "She loves ___.",
+      "answer": "bubbles",
+      "distractors": [
+        "face",
+        "sink",
+        "wet"
+      ],
+      "prompt": "그녀는 거품을 좋아한다.",
+      "speakText": "She loves bubbles."
+    },
+    {
+      "unit": "C3L5",
+      "q": "I turn on the ___.",
+      "answer": "faucet",
+      "distractors": [
+        "wet",
+        "teeth",
+        "toilet"
+      ],
+      "prompt": "나는 수도꼭지를 튼다.",
+      "speakText": "I turn on the faucet."
+    },
+    {
+      "unit": "C3L5",
+      "q": "The soap is in the ___.",
+      "answer": "sink",
+      "distractors": [
+        "face",
+        "good",
+        "wet"
+      ],
+      "prompt": "비누가 세면대 안에 있다.",
+      "speakText": "The soap is in the sink."
+    },
+    {
+      "unit": "C3L5",
+      "q": "He scrubs the ___.",
+      "answer": "toilet",
+      "distractors": [
+        "clothes",
+        "teeth",
+        "good"
+      ],
+      "prompt": "그는 변기를 문질러 닦는다.",
+      "speakText": "He scrubs the toilet."
+    },
+    {
+      "unit": "C3L5",
+      "q": "The soap smells ___.",
+      "answer": "good",
+      "distractors": [
+        "mirror",
+        "face",
+        "sink"
+      ],
+      "prompt": "비누는 좋은 냄새가 난다.",
+      "speakText": "The soap smells good."
+    },
+    {
+      "unit": "C3L5",
+      "q": "She looks in the ___.",
+      "answer": "mirror",
+      "distractors": [
+        "sink",
+        "faucet",
+        "good"
+      ],
+      "prompt": "그녀는 거울을 본다.",
+      "speakText": "She looks in the mirror."
+    },
+    {
+      "unit": "C3L5",
+      "q": "I wash my ___.",
+      "answer": "face",
+      "distractors": [
+        "toilet",
+        "mirror",
+        "smelly"
+      ],
+      "prompt": "나는 세수를 한다.",
+      "speakText": "I wash my face."
+    },
+    {
+      "unit": "C3L5",
+      "q": "My brother brushes his ___.",
+      "answer": "teeth",
+      "distractors": [
+        "toilet",
+        "smelly",
+        "faucet"
+      ],
+      "prompt": "내 동생은 이를 닦는다.",
+      "speakText": "My brother brushes his teeth."
+    },
+    {
+      "unit": "C3L5",
+      "q": "My brother changes his ___.",
+      "answer": "clothes",
+      "distractors": [
+        "good",
+        "smelly",
+        "shower"
+      ],
+      "prompt": "내 남동생은 옷을 갈아입는다.",
+      "speakText": "My brother changes his clothes."
+    },
+    {
+      "unit": "C3L6",
+      "q": "I am ___.",
+      "answer": "helpful",
+      "distractors": [
+        "food",
+        "clothes",
+        "lazy"
+      ],
+      "prompt": "나는 도움이 된다.",
+      "speakText": "I am helpful."
+    },
+    {
+      "unit": "C3L6",
+      "q": "She is ___.",
+      "answer": "tired",
+      "distractors": [
+        "lazy",
+        "photos",
+        "clothes"
+      ],
+      "prompt": "그녀는 피곤하다.",
+      "speakText": "She is tired."
+    },
+    {
+      "unit": "C3L6",
+      "q": "He is ___.",
+      "answer": "lazy",
+      "distractors": [
+        "photos",
+        "lawn",
+        "clothes"
+      ],
+      "prompt": "그는 게으르다.",
+      "speakText": "He is lazy."
+    },
+    {
+      "unit": "C3L6",
+      "q": "I mow the ___.",
+      "answer": "lawn",
+      "distractors": [
+        "lazy",
+        "tired",
+        "food"
+      ],
+      "prompt": "나는 잔디를 깎는다.",
+      "speakText": "I mow the lawn."
+    },
+    {
+      "unit": "C3L6",
+      "q": "I sweep the ___.",
+      "answer": "floor",
+      "distractors": [
+        "helpful",
+        "lazy",
+        "photos"
+      ],
+      "prompt": "나는 바닥을 쓴다.",
+      "speakText": "I sweep the floor."
+    },
+    {
+      "unit": "C3L6",
+      "q": "He irons the ___.",
+      "answer": "clothes",
+      "distractors": [
+        "helpful",
+        "floor",
+        "garbage"
+      ],
+      "prompt": "그는 옷을 다린다.",
+      "speakText": "He irons the clothes."
+    },
+    {
+      "unit": "C3L6",
+      "q": "She mops the ___.",
+      "answer": "floor",
+      "distractors": [
+        "helpful",
+        "clothes",
+        "food"
+      ],
+      "prompt": "그녀는 바닥을 닦는다.",
+      "speakText": "She mops the floor."
+    },
+    {
+      "unit": "C3L6",
+      "q": "My sister wipes the ___.",
+      "answer": "photos",
+      "distractors": [
+        "food",
+        "tired",
+        "helpful"
+      ],
+      "prompt": "누나가 사진을 닦는다.",
+      "speakText": "My sister wipes the photos."
+    },
+    {
+      "unit": "C3L6",
+      "q": "My brother washes the ___.",
+      "answer": "dishes",
+      "distractors": [
+        "helpful",
+        "tired",
+        "food"
+      ],
+      "prompt": "내 남동생은 설거지를 한다.",
+      "speakText": "My brother washes the dishes."
+    },
+    {
+      "unit": "C3L6",
+      "q": "My mother cooks ___.",
+      "answer": "food",
+      "distractors": [
+        "garbage",
+        "lawn",
+        "photos"
+      ],
+      "prompt": "나의 어머니는 음식을 요리하신다.",
+      "speakText": "My mother cooks food."
+    },
+    {
+      "unit": "C3L6",
+      "q": "My father throws the ___.",
+      "answer": "garbage",
+      "distractors": [
+        "floor",
+        "tired",
+        "lawn"
+      ],
+      "prompt": "나의 아버지는 쓰레기를 버리신다.",
+      "speakText": "My father throws the garbage."
+    },
+    {
+      "unit": "C4L1",
+      "q": "We ___.",
+      "answer": "bow",
+      "distractors": [
+        "guitar",
+        "cheers",
+        "cheer"
+      ],
+      "prompt": "우리를 허리를 굽혀 인사한다.",
+      "speakText": "We bow."
+    },
+    {
+      "unit": "C4L1",
+      "q": "The crowd ___.",
+      "answer": "cheers",
+      "distractors": [
+        "bow",
+        "piano",
+        "drums"
+      ],
+      "prompt": "군중이 환호한다.",
+      "speakText": "The crowd cheers."
+    },
+    {
+      "unit": "C4L1",
+      "q": "We ___.",
+      "answer": "cheer",
+      "distractors": [
+        "keys",
+        "piano",
+        "drums"
+      ],
+      "prompt": "우리는 환호한다.",
+      "speakText": "We cheer."
+    },
+    {
+      "unit": "C4L1",
+      "q": "I hit the ___.",
+      "answer": "drums",
+      "distractors": [
+        "bow",
+        "trumpet",
+        "guitar"
+      ],
+      "prompt": "나는 드럼을 친다.",
+      "speakText": "I hit the drums."
+    },
+    {
+      "unit": "C4L1",
+      "q": "He blows the ___.",
+      "answer": "trumpet",
+      "distractors": [
+        "bow",
+        "guitar",
+        "keys"
+      ],
+      "prompt": "그는 트럼펫을 분다.",
+      "speakText": "He blows the trumpet."
+    },
+    {
+      "unit": "C4L1",
+      "q": "We play the ___.",
+      "answer": "trumpet",
+      "distractors": [
+        "cheer",
+        "piano",
+        "keys"
+      ],
+      "prompt": "우리는 트럼펫을 연주한다.",
+      "speakText": "We play the trumpet."
+    },
+    {
+      "unit": "C4L1",
+      "q": "He presses the piano ___.",
+      "answer": "keys",
+      "distractors": [
+        "piano",
+        "guitar",
+        "cheers"
+      ],
+      "prompt": "그는 피아노 건반을 누른다.",
+      "speakText": "He presses the piano keys."
+    },
+    {
+      "unit": "C4L1",
+      "q": "She strums the ___.",
+      "answer": "guitar",
+      "distractors": [
+        "cheer",
+        "piano",
+        "drums"
+      ],
+      "prompt": "그녀는 기타를 친다.",
+      "speakText": "She strums the guitar."
+    },
+    {
+      "unit": "C4L1",
+      "q": "I play the ___.",
+      "answer": "piano",
+      "distractors": [
+        "bow",
+        "cheers",
+        "cheer"
+      ],
+      "prompt": "나는 피아노를 친다.",
+      "speakText": "I play the piano."
+    },
+    {
+      "unit": "C4L1",
+      "q": "She plays the ___.",
+      "answer": "guitar",
+      "distractors": [
+        "bow",
+        "piano",
+        "drums"
+      ],
+      "prompt": "그녀는 기타를 연주한다.",
+      "speakText": "She plays the guitar."
+    },
+    {
+      "unit": "C4L2",
+      "q": "Soccer is ___.",
+      "answer": "exciting",
+      "distractors": [
+        "tiring",
+        "baseball",
+        "fun"
+      ],
+      "prompt": "축구는 신난다.",
+      "speakText": "Soccer is exciting."
+    },
+    {
+      "unit": "C4L2",
+      "q": "Tennis is ___.",
+      "answer": "fun",
+      "distractors": [
+        "board",
+        "ball",
+        "baseball"
+      ],
+      "prompt": "테니스는 재미있다.",
+      "speakText": "Tennis is fun."
+    },
+    {
+      "unit": "C4L2",
+      "q": "Baseball is ___.",
+      "answer": "tiring",
+      "distractors": [
+        "ball",
+        "fun",
+        "basketball"
+      ],
+      "prompt": "야구는 힘이 많이 든다.",
+      "speakText": "Baseball is tiring."
+    },
+    {
+      "unit": "C4L2",
+      "q": "The girl shoots the ___.",
+      "answer": "basketball",
+      "distractors": [
+        "exciting",
+        "beam",
+        "ball"
+      ],
+      "prompt": "소녀는 농구공을 쏜다.",
+      "speakText": "The girl shoots the basketball."
+    },
+    {
+      "unit": "C4L2",
+      "q": "The boy breaks the ___.",
+      "answer": "board",
+      "distractors": [
+        "tiring",
+        "baseball",
+        "exciting"
+      ],
+      "prompt": "소년은 송판을 깬다.",
+      "speakText": "The boy breaks the board."
+    },
+    {
+      "unit": "C4L2",
+      "q": "The boy blocks the soccer ___.",
+      "answer": "ball",
+      "distractors": [
+        "tiring",
+        "beam",
+        "board"
+      ],
+      "prompt": "소년은 축구공을 막는다.",
+      "speakText": "The boy blocks the soccer ball."
+    },
+    {
+      "unit": "C4L2",
+      "q": "The girl grabs the ___.",
+      "answer": "baseball",
+      "distractors": [
+        "board",
+        "beam",
+        "basketball"
+      ],
+      "prompt": "소녀는 야구공을 잡는다.",
+      "speakText": "The girl grabs the baseball."
+    },
+    {
+      "unit": "C4L2",
+      "q": "The girl walks on the ___.",
+      "answer": "beam",
+      "distractors": [
+        "basketball",
+        "board",
+        "baseball"
+      ],
+      "prompt": "소녀는 평형대 위를 걷는다.",
+      "speakText": "The girl walks on the beam."
+    },
+    {
+      "unit": "C4L3",
+      "q": "The toy car is ___.",
+      "answer": "fast",
+      "distractors": [
+        "box",
+        "cute",
+        "toys"
+      ],
+      "prompt": "장난감 자동차는 빠르다.",
+      "speakText": "The toy car is fast."
+    },
+    {
+      "unit": "C4L3",
+      "q": "The ball is ___.",
+      "answer": "round",
+      "distractors": [
+        "cute",
+        "ball",
+        "toys"
+      ],
+      "prompt": "공이 둥글다.",
+      "speakText": "The ball is round."
+    },
+    {
+      "unit": "C4L3",
+      "q": "The teddy bear is ___.",
+      "answer": "soft",
+      "distractors": [
+        "robot",
+        "toys",
+        "blocks"
+      ],
+      "prompt": "곰인형은 부드럽다.",
+      "speakText": "The teddy bear is soft."
+    },
+    {
+      "unit": "C4L3",
+      "q": "Her doll is ___.",
+      "answer": "cute",
+      "distractors": [
+        "fast",
+        "box",
+        "toys"
+      ],
+      "prompt": "그녀의 인형은 귀엽다.",
+      "speakText": "Her doll is cute."
+    },
+    {
+      "unit": "C4L3",
+      "q": "He builds the toy ___.",
+      "answer": "blocks",
+      "distractors": [
+        "ball",
+        "box",
+        "bear"
+      ],
+      "prompt": "그는 장난감 블록을 만든다.",
+      "speakText": "He builds the toy blocks."
+    },
+    {
+      "unit": "C4L3",
+      "q": "The ball is in the ___.",
+      "answer": "box",
+      "distractors": [
+        "fast",
+        "robot",
+        "bear"
+      ],
+      "prompt": "공은 상자 안에 있다.",
+      "speakText": "The ball is in the box."
+    },
+    {
+      "unit": "C4L3",
+      "q": "She sorts the ___.",
+      "answer": "toys",
+      "distractors": [
+        "doll",
+        "soft",
+        "bear"
+      ],
+      "prompt": "그녀는 장난감을 분류한다.",
+      "speakText": "She sorts the toys."
+    },
+    {
+      "unit": "C4L3",
+      "q": "My uncle buys a teddy ___.",
+      "answer": "bear",
+      "distractors": [
+        "robot",
+        "soft",
+        "ball"
+      ],
+      "prompt": "나의 삼촌은 곰인형을 사신다.",
+      "speakText": "My uncle buys a teddy bear."
+    },
+    {
+      "unit": "C4L3",
+      "q": "My brother throws a ___.",
+      "answer": "ball",
+      "distractors": [
+        "doll",
+        "fast",
+        "robot"
+      ],
+      "prompt": "내 남동생은 공을 던진다.",
+      "speakText": "My brother throws a ball."
+    },
+    {
+      "unit": "C4L3",
+      "q": "My aunt gives me a ___.",
+      "answer": "robot",
+      "distractors": [
+        "fast",
+        "toys",
+        "doll"
+      ],
+      "prompt": "이모는 나에게 로봇을 주신다.",
+      "speakText": "My aunt gives me a robot."
+    },
+    {
+      "unit": "C4L3",
+      "q": "My grandma sews her ___.",
+      "answer": "doll",
+      "distractors": [
+        "soft",
+        "toys",
+        "box"
+      ],
+      "prompt": "나의 할머니는 그녀의 인 형을 바느질하신다.",
+      "speakText": "My grandma sews her doll."
+    },
+    {
+      "unit": "C4L4",
+      "q": "I enjoy ___.",
+      "answer": "reading",
+      "distractors": [
+        "swimming",
+        "sweater",
+        "dancing"
+      ],
+      "prompt": "나는 독서를 즐긴다.",
+      "speakText": "I enjoy reading."
+    },
+    {
+      "unit": "C4L4",
+      "q": "She hates ___.",
+      "answer": "dancing",
+      "distractors": [
+        "movie",
+        "mountain",
+        "sweater"
+      ],
+      "prompt": "그녀는 춤추는 것을 싫어한다.",
+      "speakText": "She hates dancing."
+    },
+    {
+      "unit": "C4L4",
+      "q": "He loves ___.",
+      "answer": "swimming",
+      "distractors": [
+        "movie",
+        "flowers",
+        "dancing"
+      ],
+      "prompt": "그는 수영을 좋아한다.",
+      "speakText": "He loves swimming."
+    },
+    {
+      "unit": "C4L4",
+      "q": "She watches a ___.",
+      "answer": "movie",
+      "distractors": [
+        "song",
+        "flowers",
+        "reading"
+      ],
+      "prompt": "그녀는 영화를 본다.",
+      "speakText": "She watches a movie."
+    },
+    {
+      "unit": "C4L4",
+      "q": "He plays a mobile ___.",
+      "answer": "game",
+      "distractors": [
+        "song",
+        "flowers",
+        "seashells"
+      ],
+      "prompt": "그는 모바일 게임을 한다.",
+      "speakText": "He plays a mobile game."
+    },
+    {
+      "unit": "C4L4",
+      "q": "He sings a ___.",
+      "answer": "song",
+      "distractors": [
+        "dancing",
+        "seashells",
+        "reading"
+      ],
+      "prompt": "그는 노래를 부른다.",
+      "speakText": "He sings a song."
+    },
+    {
+      "unit": "C4L4",
+      "q": "I paint a ___.",
+      "answer": "mountain",
+      "distractors": [
+        "seashells",
+        "sweater",
+        "game"
+      ],
+      "prompt": "나는 산을 그린다.",
+      "speakText": "I paint a mountain."
+    },
+    {
+      "unit": "C4L4",
+      "q": "I draw ___.",
+      "answer": "flowers",
+      "distractors": [
+        "game",
+        "reading",
+        "sweater"
+      ],
+      "prompt": "나는 꽃을 그린다.",
+      "speakText": "I draw flowers."
+    },
+    {
+      "unit": "C4L4",
+      "q": "She knits a ___.",
+      "answer": "sweater",
+      "distractors": [
+        "movie",
+        "game",
+        "song"
+      ],
+      "prompt": "그녀는 스웨터를 짠다.",
+      "speakText": "She knits a sweater."
+    },
+    {
+      "unit": "C4L4",
+      "q": "He collects ___.",
+      "answer": "seashells",
+      "distractors": [
+        "sweater",
+        "reading",
+        "dancing"
+      ],
+      "prompt": "그는 조개껍질을 수집한 다.",
+      "speakText": "He collects seashells."
+    },
+    {
+      "unit": "C4L5",
+      "q": "The pool is ___.",
+      "answer": "deep",
+      "distractors": [
+        "suit",
+        "dive",
+        "shallow"
+      ],
+      "prompt": "수영장이 깊다.",
+      "speakText": "The pool is deep."
+    },
+    {
+      "unit": "C4L5",
+      "q": "I ___.",
+      "answer": "dive",
+      "distractors": [
+        "suit",
+        "red",
+        "shallow"
+      ],
+      "prompt": "나는 다이빙을 한다.",
+      "speakText": "I dive."
+    },
+    {
+      "unit": "C4L5",
+      "q": "The bathing suit is ___.",
+      "answer": "red",
+      "distractors": [
+        "sunglasses",
+        "suit",
+        "dive"
+      ],
+      "prompt": "수영복이 빨간색이다.",
+      "speakText": "The bathing suit is red."
+    },
+    {
+      "unit": "C4L5",
+      "q": "She is ___.",
+      "answer": "underwater",
+      "distractors": [
+        "shallow",
+        "suit",
+        "dive"
+      ],
+      "prompt": "그녀는 물속에 있다.",
+      "speakText": "She is underwater."
+    },
+    {
+      "unit": "C4L5",
+      "q": "The pool is ___.",
+      "answer": "shallow",
+      "distractors": [
+        "suit",
+        "dive",
+        "cold"
+      ],
+      "prompt": "풀장은 얕다.",
+      "speakText": "The pool is shallow."
+    },
+    {
+      "unit": "C4L5",
+      "q": "She brings ___.",
+      "answer": "goggles",
+      "distractors": [
+        "float",
+        "shallow",
+        "dive"
+      ],
+      "prompt": "그녀는 물안경을 가지고 온다.",
+      "speakText": "She brings goggles."
+    },
+    {
+      "unit": "C4L5",
+      "q": "I wear a bathing ___.",
+      "answer": "suit",
+      "distractors": [
+        "sunglasses",
+        "dive",
+        "red"
+      ],
+      "prompt": "나는 수영복을 입는다.",
+      "speakText": "I wear a bathing suit."
+    },
+    {
+      "unit": "C4L5",
+      "q": "He wears ___.",
+      "answer": "sunglasses",
+      "distractors": [
+        "deep",
+        "underwater",
+        "goggles"
+      ],
+      "prompt": "그는 선글라스를 쓴다.",
+      "speakText": "He wears sunglasses."
+    },
+    {
+      "unit": "C4L5",
+      "q": "She brings a pool ___.",
+      "answer": "float",
+      "distractors": [
+        "cold",
+        "goggles",
+        "deep"
+      ],
+      "prompt": "그녀는 튜브를 가지고 온다.",
+      "speakText": "She brings a pool float."
+    },
+    {
+      "unit": "C4L5",
+      "q": "The water in the pool is ___.",
+      "answer": "cold",
+      "distractors": [
+        "underwater",
+        "goggles",
+        "float"
+      ],
+      "prompt": "수영장의 물이 차갑다.",
+      "speakText": "The water in the pool is cold."
+    }
+  ]
+}

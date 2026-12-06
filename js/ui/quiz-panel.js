@@ -23,9 +23,9 @@ export function drawQuestion(qEl, q, opts = {}) {
     const w = document.createElement('span');
     w.className = 'ui-q-word';
     w.textContent = q.q;
-    w.style.fontSize = q.q.length > 18 ? '26px' : q.q.length > 11 ? '34px' : '';
+    w.style.fontSize = q.q.length > 26 ? '18px' : q.q.length > 18 ? '22px' : q.q.length > 11 ? '30px' : '';
     row.appendChild(w);
-    const text = q.q, lang = q.speak;
+    const text = q.speakText || q.q, lang = q.speak;
     if (lang) {
       const sp = document.createElement('button');
       sp.type = 'button';

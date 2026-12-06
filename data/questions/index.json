@@ -5,5 +5,7 @@
   { "id": "english-g6", "title": "6학년 영단어", "subject": "영어", "grade": "6" },
   { "id": "fraction-sample", "title": "분수 샘플", "subject": "수학", "grade": "초등" },
   { "id": "japanese-hiragana", "title": "히라가나", "subject": "일본어", "grade": "기초" },
-  { "id": "japanese-katakana", "title": "가타카나", "subject": "일본어", "grade": "기초" }
+  { "id": "japanese-katakana", "title": "가타카나", "subject": "일본어", "grade": "기초" },
+  { "id": "mint-fun1-words", "title": "Fun To Learn 1 단어", "subject": "민트영어", "grade": "Step 1" },
+  { "id": "mint-fun1-sentences", "title": "Fun To Learn 1 문장 만들기", "subject": "민트영어", "grade": "Step 1" }
 ]

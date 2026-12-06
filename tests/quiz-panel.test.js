@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { FakeEl, installDom, uninstallDom } from './fake-dom.mjs';
-import { mountQuizPanel, equationText } from '../js/ui/quiz-panel.js';
+import { mountQuizPanel, equationText, drawQuestion } from '../js/ui/quiz-panel.js';
 
 // 문제를 차례로 내는 가짜 세션. 정답은 항상 0번, 'word' 종류는 영단어 문제.
 function fakeSession(kinds = ['equation', 'word', 'equation']) {
@@ -106,4 +107,32 @@ test('next() called from onAnswer is respected (no double advance)', (t) => {
   assert.equal(nexts, 2);
   p.destroy();
   uninstallDom();
+});
+
+test('speakText reads full English sentence and Mint English JSON sets are valid', () => {
+  installDom();
+  const qEl = new FakeEl();
+  const spoken = [];
+  drawQuestion(
+    qEl,
+    { q: 'She sees a ___.', kind: 'word', speak: 'en-US', speakText: 'She sees a rainbow.', prompt: '그녀는 무지개를 본다.' },
+    { onSpeak: (t, l) => spoken.push([t, l]) },
+  );
+  assert.deepEqual(spoken, [['She sees a rainbow.', 'en-US']]);
+  qEl.find('ui-speak')[0].dispatch('click', {});
+  assert.equal(spoken.length, 2);
+  uninstallDom();
+
+  const idx = JSON.parse(readFileSync(new URL('../data/questions/index.json', import.meta.url), 'utf8'));
+  const mintEntries = idx.filter((e) => e.subject === '민트영어');
+  assert.equal(mintEntries.length, 2);
+  const wSet = JSON.parse(readFileSync(new URL('../data/questions/mint-fun1-words.json', import.meta.url), 'utf8'));
+  const sSet = JSON.parse(readFileSync(new URL('../data/questions/mint-fun1-sentences.json', import.meta.url), 'utf8'));
+  assert.equal(wSet.tts, 'en-US');
+  assert.equal(sSet.tts, 'en-US');
+  assert.equal(wSet.units.length, 20);
+  assert.equal(sSet.units.length, 20);
+  assert.ok(wSet.items.length >= 300);
+  assert.ok(sSet.items.length >= 180);
+  assert.ok(sSet.items.every((it) => it.q.includes('___') && it.speakText && it.prompt && it.distractors.length === 3));
 });
