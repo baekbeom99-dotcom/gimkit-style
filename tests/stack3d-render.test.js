@@ -4,6 +4,7 @@ import { project, createBase, SLAB_H } from '../js/games/stack3d/logic.js';
 import {
   drawStackBackground, drawIslandAndSea, drawSlabPro, drawMovingShadow, drawReviewCrown, drawTapPrompt,
 } from '../js/games/stack3d/render.js';
+import { DESIGNS, designFor } from '../js/games/stack3d/designs.js';
 
 function makeProxyG2d() {
   let depth = 0;
@@ -35,5 +36,21 @@ test('stack3d render helpers run cleanly and balance save/restore on Proxy mock'
   drawMovingShadow(g, base, { cx: 30, cz: 0, w: 200, d: 200 }, SLAB_H, P);
   drawReviewCrown(g, base, SLAB_H * 5, P, 1.2);
   drawTapPrompt(g, 360, 640, 0.8);
+  assert.equal(getDepth(), 0);
+});
+
+test('every block design is distinct per layer and draws with balanced save/restore', () => {
+  const n = DESIGNS.length;
+  assert.ok(n >= 12);
+  assert.equal(new Set(DESIGNS.map((d) => d.id)).size, n);
+  const ids = Array.from({ length: n }, (_, layer) => designFor(217, layer));
+  assert.equal(new Set(ids).size, n); // 한 바퀴 동안 층마다 다른 디자인
+  const { g, getDepth } = makeProxyG2d();
+  const base = createBase();
+  const P = (x, z, y) => project(x, z, y, 0.57, { x: 0, z: 0, y: 0 }, 180, 360);
+  for (let i = 0; i < n; i++) {
+    drawSlabPro(g, base, 0, SLAB_H, i, P, 0.57, { flash: 1 });
+    drawSlabPro(g, { cx: 0, cz: 0, w: 5, d: 200 }, 0, SLAB_H, i, P, 0.06); // 아주 좁은 조각, 리뷰 배율
+  }
   assert.equal(getDepth(), 0);
 });

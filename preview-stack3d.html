@@ -103,7 +103,7 @@
 <div class="wrap">
   <header>
     <h1>3D 탑쌓기 테스트 버전 (Before / After)</h1>
-    <p class="sub">입체 그라데이션 블록, 기반 기둥, 투영 그림자, 다층 구름/별빛, 콤보 연출을 나란히 비교해 보세요.</p>
+    <p class="sub">층마다 다른 비비드 블록 디자인, 기반 기둥, 투영 그림자, 다층 구름/별빛, 콤보 연출을 나란히 비교해 보세요.</p>
   </header>
 
   <div class="toolbar" role="region" aria-label="미리보기 제어">
@@ -147,6 +147,7 @@ import {
 import {
   drawStackBackground, drawIslandAndSea, drawSlabPro, drawMovingShadow, drawReviewCrown, drawTapPrompt,
 } from './js/games/stack3d/render.js';
+import { designFor } from './js/games/stack3d/designs.js';
 import { drawBadgePill, drawChipPill, rr, createParticlePool } from './js/games/common/canvas-fx.js';
 
 const W = 360, H = 640, K = 0.57;
@@ -257,7 +258,7 @@ function drawNew(g) {
   const lo = reviewMode ? 0 : Math.max(0, stack.length - 20);
   if (lo === 0) drawIslandAndSea(g, stack[0].slab, P, W, H, time, kUse);
   for (let i = lo; i < stack.length; i++) {
-    drawSlabPro(g, stack[i].slab, i * SLAB_H, SLAB_H, stack[i].hue, P, kUse, {
+    drawSlabPro(g, stack[i].slab, i * SLAB_H, SLAB_H, designFor(baseHue, i), P, kUse, {
       flash: stack[i].flash,
       regrow: stack[i].regrow,
     });
@@ -266,13 +267,13 @@ function drawNew(g) {
   if (!reviewMode) {
     const mv = movingAt(top, stack.length, time);
     drawMovingShadow(g, top, mv.slab, stack.length * SLAB_H, P);
-    drawSlabPro(g, mv.slab, stack.length * SLAB_H, SLAB_H, hueFor(baseHue, stack.length), P, kUse);
+    drawSlabPro(g, mv.slab, stack.length * SLAB_H, SLAB_H, designFor(baseHue, stack.length), P, kUse);
   } else {
     drawReviewCrown(g, top, stack.length * SLAB_H, P, time);
   }
 
   for (const d of debris) {
-    drawSlabPro(g, { ...d.slab, cx: d.slab.cx + d.dx }, d.y, SLAB_H, d.hue, P, kUse, { alpha: 1 - d.t / 1.1 });
+    drawSlabPro(g, { ...d.slab, cx: d.slab.cx + d.dx }, d.y, SLAB_H, designFor(baseHue, Math.round(d.y0 / SLAB_H)), P, kUse, { alpha: 1 - d.t / 1.1 });
   }
 
   pool.draw(g, (wy) => P(top.cx, top.cz, wy).sy);
@@ -347,7 +348,7 @@ document.getElementById('btn-cut').addEventListener('click', () => {
   const top = stack[stack.length - 1];
   debris.push({
     slab: { cx: top.slab.cx + top.slab.w * 0.45, cz: top.slab.cz, w: 36, d: top.slab.d },
-    y: (stack.length - 1) * SLAB_H, vy: 0, dx: 0, vx: 80, t: 0, hue: top.hue,
+    y: (stack.length - 1) * SLAB_H, y0: (stack.length - 1) * SLAB_H, vy: 0, dx: 0, vx: 80, t: 0, hue: top.hue,
   });
 });
 

@@ -1,6 +1,7 @@
 // 3D 탑쌓기: casual-vector isometric visual renderer (graded slabs, island & ocean, natural clouds, review crown).
 // Pure Canvas 2D helpers; safe with headless Proxy g2d test mocks.
 import { safeRadialGlow } from '../common/canvas-fx.js';
+import { DESIGNS, designFor } from './designs.js';
 
 function poly(g, pts) {
   g.beginPath();
@@ -213,56 +214,56 @@ export function drawIslandAndSea(g, baseSlab, P, W, H, time = 0, vk = 0.57) {
   g.restore();
 }
 
-export function drawSlabPro(g, s, y0, slabH, hue, P, vk = 0.57, opts = {}) {
+// 면 좌표계(u: o->pu 길이 w, v: o->pv 길이 h)로 바꿔 디자인을 그린다. 무늬가 면의 기울기를 따라간다.
+function paintFace(g, design, face, o, pu, pv, w, h, detail, tint) {
+  g.save();
+  g.transform((pu.sx - o.sx) / w, (pu.sy - o.sy) / w, (pv.sx - o.sx) / h, (pv.sy - o.sy) / h, o.sx, o.sy);
+  g.beginPath();
+  g.rect(0, 0, w, h);
+  g.clip();
+  g.fillStyle = face === 'top' ? design.top : design.side;
+  g.fillRect(0, 0, w, h);
+  if (detail) design.paint(g, face, w, h);
+  if (tint) {
+    g.fillStyle = tint;
+    g.fillRect(0, 0, w, h);
+  }
+  g.restore();
+}
+
+export function drawSlabPro(g, s, y0, slabH, design, P, vk = 0.57, opts = {}) {
   const { alpha = 1, flash = 0, regrow = 0 } = opts;
   const x0 = s.cx - s.w / 2, x1 = s.cx + s.w / 2, z0 = s.cz - s.d / 2, z1 = s.cz + s.d / 2;
   const y1 = y0 + slabH;
+  if (!(s.w > 0 && s.d > 0)) return;
+  const look = DESIGNS[designFor(design, 0)];
+  const detail = vk > 0.15; // 리뷰에서 아주 작아지면 색만
 
   g.save();
   if (alpha < 1) g.globalAlpha = Math.max(0, alpha);
 
-  // right face (shaded)
-  const prTop = P(x1, z0, y1), prBot = P(x1, z1, y0);
-  const grR = g.createLinearGradient(prTop.sx, prTop.sy, prBot.sx, prBot.sy);
-  grR.addColorStop(0, `hsl(${hue},70%,52%)`);
-  grR.addColorStop(1, `hsl(${hue},68%,42%)`);
-  poly(g, [P(x1, z0, y1), P(x1, z1, y1), P(x1, z1, y0), P(x1, z0, y0)]);
-  g.fillStyle = grR;
-  g.fill();
-
-  // left face (midtone)
-  const plTop = P(x0, z1, y1), plBot = P(x1, z1, y0);
-  const grL = g.createLinearGradient(plTop.sx, plTop.sy, plBot.sx, plBot.sy);
-  grL.addColorStop(0, `hsl(${hue},70%,64%)`);
-  grL.addColorStop(1, `hsl(${hue},66%,53%)`);
-  poly(g, [P(x0, z1, y1), P(x1, z1, y1), P(x1, z1, y0), P(x0, z1, y0)]);
-  g.fillStyle = grL;
-  g.fill();
-
-  // top face (bright with diagonal light)
-  const pt0 = P(x0, z0, y1), pt1 = P(x1, z1, y1);
-  const topL = Math.min(96, 76 + flash * 20);
-  const topL2 = Math.min(92, 68 + flash * 22);
-  const grT = g.createLinearGradient(pt0.sx, pt0.sy, pt1.sx, pt1.sy);
-  grT.addColorStop(0, `hsl(${hue},78%,${topL}%)`);
-  grT.addColorStop(1, `hsl(${hue},70%,${topL2}%)`);
-  poly(g, [P(x0, z0, y1), P(x1, z0, y1), P(x1, z1, y1), P(x0, z1, y1)]);
-  g.fillStyle = grT;
-  g.fill();
+  const front = P(x1, z1, y1), frontLow = P(x1, z1, y0);
+  // 오른쪽 면(그늘), 왼쪽 면(중간), 윗면(밝음)
+  paintFace(g, look, 'right', front, P(x1, z0, y1), frontLow, s.d, slabH, detail, 'rgba(30,0,70,0.26)');
+  const left = P(x0, z1, y1);
+  paintFace(g, look, 'left', left, front, P(x0, z1, y0), s.w, slabH, detail, 'rgba(30,0,70,0.07)');
+  paintFace(g, look, 'top', P(x0, z0, y1), P(x1, z0, y1), left, s.w, s.d, detail,
+    `rgba(255,255,255,${(0.08 + flash * 0.55).toFixed(2)})`);
 
   if (vk > 0.2) {
     // subtle edge stroke + bright top front ridge highlight
-    g.strokeStyle = `hsla(${hue},55%,32%,0.28)`;
+    g.strokeStyle = 'rgba(30,0,70,0.3)';
     g.lineWidth = 1;
+    poly(g, [P(x0, z0, y1), P(x1, z0, y1), P(x1, z1, y1), P(x0, z1, y1)]);
     g.stroke();
 
-    const pL = P(x0, z1, y1), pF = P(x1, z1, y1), pR = P(x1, z0, y1);
-    g.strokeStyle = `rgba(255,255,255,${(0.45 + flash * 0.45).toFixed(2)})`;
+    const pR = P(x1, z0, y1);
+    g.strokeStyle = `rgba(255,255,255,${(0.55 + flash * 0.45).toFixed(2)})`;
     g.lineWidth = 1.4;
     g.lineCap = 'round';
     g.beginPath();
-    g.moveTo(pL.sx, pL.sy);
-    g.lineTo(pF.sx, pF.sy);
+    g.moveTo(left.sx, left.sy);
+    g.lineTo(front.sx, front.sy);
     g.lineTo(pR.sx, pR.sy);
     g.stroke();
   }

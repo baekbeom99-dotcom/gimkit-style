@@ -6,6 +6,7 @@ import { getBest } from '../../core/storage.js';
 import {
   drawStackBackground, drawIslandAndSea, drawSlabPro, drawMovingShadow, drawReviewCrown, drawTapPrompt,
 } from './render.js';
+import { designFor } from './designs.js';
 import { drawBadgePill, drawChipPill, createParticlePool, hudTopY } from '../common/canvas-fx.js';
 
 const K = 0.57;            // 월드 -> 화면 배율 (바닥 200 -> 약 195px)
@@ -36,7 +37,7 @@ export default {
     const rng = ctx.rng || Math.random;
     const baseHue = Math.floor(rng() * 360);
 
-    let stack;          // [{ slab, hue, flash, regrow }]
+    let stack;          // [{ slab, design, flash, regrow }]
     let state;          // 'moving' | 'settle' | 'quiz' | 'over'
     let mt, time, combo, settleT, pendingEnd, ended, destroyed, tapped;
     let debris, toasts, clouds, shake = 0, missFlash = 0, best = 0;
@@ -48,7 +49,8 @@ export default {
     const floors = () => stack.length - 1;
     const layer = () => stack.length; // 지금 놓는 층 번호 (바닥=0)
     const prevSlab = () => stack[stack.length - 1].slab;
-    const hueOf = (i) => hueFor(baseHue, i);
+    const hueOf = (i) => hueFor(baseHue, i); // 배경색
+    const designOf = (i) => designFor(baseHue, i); // 층별 블록 디자인
     const moving = () => movingAt(prevSlab(), layer(), mt);
 
     function camTarget() {
@@ -58,7 +60,7 @@ export default {
 
     function init() {
       try { best = getBest('stack3d') || 0; } catch { best = 0; }
-      stack = [{ slab: createBase(), hue: hueOf(0), flash: 0, regrow: 0, sp: null, perfect: false }];
+      stack = [{ slab: createBase(), design: designOf(0), flash: 0, regrow: 0, sp: null, perfect: false }];
       state = 'moving'; mt = 0; time = 0; combo = 0; settleT = 0; shake = 0; missFlash = 0;
       pendingEnd = false; ended = false; destroyed = false; tapped = false;
       debris = []; toasts = []; particles.clear();
@@ -94,13 +96,13 @@ export default {
       const cur = moving();
       const L = layer();
       const y = L * SLAB_H;
-      const hue = hueOf(L);
+      const design = designOf(L);
       const r = place(prevSlab(), cur.slab, cur.axis, combo);
       combo = r.combo;
       if (r.debris) {
         const dir = Math.sign(r.offset) || 1;
         debris.push({
-          slab: r.debris, y, vy: 0, hue, t: 0,
+          slab: r.debris, y, vy: 0, design, t: 0,
           vx: cur.axis === 'x' ? dir * 70 : 0, vz: cur.axis === 'z' ? dir * 70 : 0,
           dx: 0, dz: 0,
         });
@@ -116,7 +118,7 @@ export default {
       }
       const prev = prevSlab();
       const grew = r.kind === 'perfect' && (r.slab.w > prev.w || r.slab.d > prev.d);
-      stack.push({ slab: r.slab, hue, flash: r.kind === 'perfect' ? 1 : 0, regrow: grew ? 1 : 0, sp: 0, perfect: r.kind === 'perfect' });
+      stack.push({ slab: r.slab, design, flash: r.kind === 'perfect' ? 1 : 0, regrow: grew ? 1 : 0, sp: 0, perfect: r.kind === 'perfect' });
       if (r.kind === 'perfect') {
         ctx.sfx.play('note', combo - 1);
         particles.emitSparks(W / 2, y + SLAB_H, combo >= REGROW_FROM ? '#ffd23f' : '#ffffff', 8);
@@ -205,8 +207,8 @@ export default {
       g.closePath();
     }
 
-    function drawSlab(s, y0, hue, alpha = 1, flash = 0, regrow = 0) {
-      drawSlabPro(g, s, y0, SLAB_H, hue, P, vk, { alpha, flash, regrow });
+    function drawSlab(s, y0, design, alpha = 1, flash = 0, regrow = 0) {
+      drawSlabPro(g, s, y0, SLAB_H, design, P, vk, { alpha, flash, regrow });
     }
 
     function drawBackground() {
@@ -221,7 +223,7 @@ export default {
         const e = stack[i];
         const p = P(e.slab.cx, e.slab.cz, i * SLAB_H);
         if (p.sy - e.slab.w * K * 0.5 > H + 40) continue;
-        drawSlab(e.slab, i * SLAB_H, e.hue, 1, e.flash, e.regrow);
+        drawSlab(e.slab, i * SLAB_H, e.design, 1, e.flash, e.regrow);
         if (e.sp !== null) drawShine(e, i);
       }
       for (let i = lo; i < stack.length; i++) if (stack[i].sp !== null) drawStars(stack[i], i);
@@ -234,7 +236,7 @@ export default {
       const cycle = n * 0.05 + 2.5;
       for (let i = 0; i < n; i++) {
         const e = stack[i];
-        drawSlab(e.slab, i * SLAB_H, e.hue, 1, 0, 0);
+        drawSlab(e.slab, i * SLAB_H, e.design, 1, 0, 0);
         const tt = ((reviewT - 0.6 - i * 0.05) % cycle + cycle) % cycle;
         if (reviewT > 0.6 && tt < 0.5) drawShine({ slab: e.slab, sp: tt, perfect: false }, i);
       }
@@ -308,7 +310,7 @@ export default {
     function drawEffects() {
       for (const d of debris) {
         const s = { cx: d.slab.cx + d.dx, cz: d.slab.cz + d.dz, w: d.slab.w, d: d.slab.d };
-        drawSlab(s, d.y, d.hue, 1 - d.t / DEBRIS_LIFE);
+        drawSlab(s, d.y, d.design, 1 - d.t / DEBRIS_LIFE);
       }
       const pRef = prevSlab();
       particles.draw(g, (wy) => P(pRef.cx, pRef.cz, wy).sy);
@@ -369,7 +371,7 @@ export default {
       if (state === 'moving') {
         const mv = moving();
         drawMovingShadow(g, prevSlab(), mv.slab, layer() * SLAB_H, P);
-        drawSlab(mv.slab, layer() * SLAB_H, hueOf(layer()));
+        drawSlab(mv.slab, layer() * SLAB_H, designOf(layer()));
       }
       drawEffects();
       g.restore();
