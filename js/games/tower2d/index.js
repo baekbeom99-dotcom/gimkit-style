@@ -955,6 +955,7 @@ export default {
       },
       update,
       render,
+      score: () => Math.floor(maxH / PX_PER_M),
       destroy() {
         destroyed = true;
         offs.forEach((o) => o && o());

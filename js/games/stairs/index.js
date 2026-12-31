@@ -239,6 +239,7 @@ export default {
     }
 
     return {
+      score: () => st.score,
       // 검증용 읽기 전용 접근(다음 방향 확인)
       get debug() { return { st, get vi() { return vi; } }; },
       start() {

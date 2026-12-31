@@ -20,6 +20,15 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FO
 DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
 OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+## PeerJS 1.5.5 (`js/vendor/peerjs.min.js`)
+
+Copyright (c) 2015 Michelle Bu and Eric Zhang. MIT License (same permission notice as matter-js above).
+https://peerjs.com/
+
+The bundle includes eventemitter3, peerjs-js-binarypack and @msgpack/msgpack (MIT / ISC), and
+webrtc-adapter (BSD 3-Clause, Copyright (c) 2014 The WebRTC project authors and 2018 The adapter.js
+project authors).
+
 ## Galmuri font (loaded from jsDelivr, not bundled)
 
 Galmuri pixel font by Quiple, SIL Open Font License 1.1. https://galmuri.quiple.dev/

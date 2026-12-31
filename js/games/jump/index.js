@@ -215,6 +215,7 @@ export default {
     }
 
     return {
+      score: () => heightM(),
       get debug() { return { player, platforms, items, teleport, get camY() { return camY; }, get banner() { return banner; }, get winds() { return winds; } }; },
       start() {
         destroyed = false;

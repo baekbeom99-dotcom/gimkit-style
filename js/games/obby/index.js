@@ -286,6 +286,8 @@ export default {
     }
 
     return {
+      score: () => (att ? Math.floor(metersAt(att.runMaxY)) : 0),
+
       get debug() {
         return {
           get player() { return player; }, get tower() { return tower; }, get platforms() { return platforms; },
@@ -306,6 +308,8 @@ export default {
         ctx.energy.add(ctx.energy.max);
         offJump = ctx.input.on('jump', () => { jumpPress = true; });
         if (ctx.hud && ctx.hud.setScore) ctx.hud.setScore('');
+        // 대결: 방장이 정한 모드/방해 효과로 바로 시작(선택창 없음)
+        if (ctx.versus) { setup(ctx.versus.mode === 'hard' ? 'hard' : 'practice', ctx.versus.kind); return; }
         (async () => {
           let id = 'practice';
           try {

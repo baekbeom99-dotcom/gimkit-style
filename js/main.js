@@ -153,10 +153,13 @@ async function buildSession(sel, mod) {
   }
 }
 
+let gen = 0; // stopGame마다 증가: 불러오는 중에 취소된 시작은 버린다
 async function startGame(sel) {
   stopGame();
+  const myGen = gen;
   const mod = registry.find((g) => g.id === sel.gameId) || registry[0];
   const session = await buildSession(sel, mod);
+  if (myGen !== gen) return;
   const energy = createEnergy((mod && mod.energyMax) || 10);
   energy.add(energy.max); // spec: 게임 시작 시 에너지 가득
   const hearts = {
@@ -171,7 +174,8 @@ async function startGame(sel) {
   } catch (e) { console.warn('hud fallback', e); hud = null; }
   if (!hud) hud = createBasicHud(hudRoot, { energy, hearts, hideHearts: !!mod.hideHearts });
 
-  const state = { mod, energy, hearts, hud, session, paused: false, ended: false, raf: 0, last: 0, quizP: null, dialog: null };
+  const match = sel.match && !sel.match.over ? sel.match : null; // 대결 중이면 결과 화면 대신 다시 시작
+  const state = { match, mod, energy, hearts, hud, session, paused: false, ended: false, raf: 0, last: 0, quizP: null, dialog: null };
   active = state;
 
   // 결과: true = 끝까지 완료, false = 닫음('item' 모드에서 ✕). 결과를 쓰지 않는 기존 호출은 그대로 동작.
@@ -201,6 +205,7 @@ async function startGame(sel) {
     state.reviewing = true;
     sfx.play('over');
     const s = Math.max(0, Math.floor(Number(score) || 0));
+    if (match && match.onGameOver(s)) return { best: s, isNewRecord: false };
     let result = { best: s, isNewRecord: false };
     try { result = recordScore(mod.id, s); } catch (e) { console.warn(e); }
     input.setLayout('none');
@@ -298,6 +303,7 @@ async function startGame(sel) {
     cancelAnimationFrame(state.raf);
     sfx.play('over');
     const s = Math.max(0, Math.floor(Number(score) || 0));
+    if (match && match.onGameOver(s)) return { best: s, isNewRecord: false };
     let result = { best: s, isNewRecord: false };
     try { result = recordScore(mod.id, s); } catch (e) { console.warn(e); }
     teardown(state);
@@ -310,6 +316,7 @@ async function startGame(sel) {
   fitCanvas(!!mod.fullscreen, split);
   const ctx = {
     canvas, g2d,
+    versus: match ? sel.versus || {} : undefined,
     get width() { return W; },   // 논리 크기는 getter: split 게임은 화면/dock 변화에 따라 height가 바뀐다
     get height() { return H; },
     session,                     // 퀴즈 세션(createQuizSession)
@@ -334,6 +341,7 @@ async function startGame(sel) {
 
   input.setLayout(mod.controls || 'none');
   await router.show('game');
+  if (myGen !== gen) return;
   $('hud').classList.remove('hidden');
   state.game = mod.create(ctx);
   state.game.start();
@@ -341,6 +349,7 @@ async function startGame(sel) {
   const frame = (now) => {
     if (state.ended) return;
     state.raf = requestAnimationFrame(frame);
+    if (match) match.poll(state.game);
     if (state.paused || state.blocked) { state.last = 0; return; } // blocked: 가로 휴대폰 '돌려 주세요' 안내 중
     const dt = state.last ? Math.min((now - state.last) / 1000, 0.05) : 0;
     state.last = now;
@@ -415,6 +424,7 @@ function askExit(state) {
   el.querySelector('.ui-confirm-out').addEventListener('click', () => {
     if (state.dialog !== el) return;
     close();
+    if (state.match) state.match.quit(); // 대결에서도 나감
     showSelect(); // stopGame() -> no score recorded
   });
   $('screen').appendChild(el);
@@ -437,6 +447,7 @@ function teardown(state) {
 }
 
 function stopGame() {
+  gen++;
   if (!active) return;
   active.ended = true;
   teardown(active);
@@ -450,7 +461,7 @@ async function showSelect() {
   if (!ui.select) { // fallback: start first registry game directly
     return startGame({ gameId: registry[0].id, setId: 'gugudan', units: [] });
   }
-  await router.show('select', { registry, onStart: startGame, getBest });
+  await router.show('select', { registry, onStart: startGame, getBest, onVersus: () => openVersus() });
 }
 
 async function showResult(props) {
@@ -472,10 +483,25 @@ async function showResult(props) {
   await router.show('result', { ...props, onRetry: () => startGame(props.selection), onMenu: showSelect });
 }
 
+// ---- 다자간 대결 ----
+let versusOpen = null;
+async function openVersus(initialCode) {
+  if (versusOpen) return;
+  try {
+    const { mountVersus } = await import('./ui/versus-lobby.js');
+    versusOpen = mountVersus($('app'), {
+      registry, startGame, initialCode,
+      stopGame: () => { stopGame(); $('screen').replaceChildren(); },
+      exit: () => { versusOpen = null; showSelect(); },
+    });
+  } catch (e) { console.error(e); versusOpen = null; }
+}
+
 let uiLoaded = null;
 function loadUiOnce() { return (uiLoaded ||= loadUi()); }
 
-showSelect();
+const roomParam = new URLSearchParams(window.location.search).get('room');
+showSelect().then(() => { if (roomParam) openVersus(roomParam); });
 
 // debug/test hook
 window.__game = { get active() { return active; }, startGame, showSelect };

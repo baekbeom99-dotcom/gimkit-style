@@ -381,6 +381,7 @@ export default {
     init();
 
     return {
+      score: () => Math.max(0, floors()),
       get debug() {
         return {
           get state() { return state; },

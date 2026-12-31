@@ -24,7 +24,7 @@ function h(tag, cls, text) {
 }
 
 export async function mount(root, props) {
-  const { registry, onStart, getBest } = props;
+  const { registry, onStart, getBest, onVersus } = props;
   alive = true;
   cleanup = [];
   el = h('div', 'ui-screen ui-select px-screen');
@@ -39,6 +39,7 @@ export async function mount(root, props) {
       <button type="button" class="px-sel" data-k="set"><span class="px-sel-ico"></span><span class="px-sel-lab">문제</span><span class="px-sel-val"></span></button>
       <button type="button" class="px-sel" data-k="unit"><span class="px-sel-ico"></span><span class="px-sel-lab">단원</span><span class="px-sel-val"></span></button>
     </section>
+    <button type="button" class="px-btn vs-open">⚔ 친구와 대결</button>
     <div class="px-tiles"></div>
     <footer class="px-copy">© 2026 baekbeom99-dotcom · All rights reserved</footer>
     <div class="px-toast" role="status" aria-live="polite"></div>`;
@@ -51,6 +52,8 @@ export async function mount(root, props) {
   selBtns.unit.querySelector('.px-sel-ico').appendChild(createIcon('unit'));
   const tilesEl = $('.px-tiles');
   const toastEl = $('.px-toast');
+  const vsBtn = $('.vs-open');
+  if (onVersus) vsBtn.addEventListener('click', onVersus); else vsBtn.hidden = true;
 
   let index = [];
   try { index = await loadIndex(); } catch { index = []; }

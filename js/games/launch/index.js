@@ -4,7 +4,7 @@ import {
   ANIMALS, CAPES, buyAnimal, selectAnimal, buyCape, selectCape, buyUpgrade, upgradeCost, chargeSeconds,
   createCharge, mashMult, MASH_PREP_SEC, MASH_SEC, thrustCount, createFlight, coinsFor,
 } from './logic.js';
-import { loadSave, writeSave, ANIMAL_IDS, MYTHIC_ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX, maxPowerLevel } from './save.js';
+import { loadSave, writeSave, defaultSave, ANIMAL_IDS, MYTHIC_ANIMAL_IDS, CAPE_IDS, UPGRADE_MAX, maxPowerLevel } from './save.js';
 import { createFx, fxEvents, fxUpdate, fxPowerUp, powerLevel, POWER_STEP, drawLaunch, zoneAt, refreshCapeFitOverrides, preloadLaunchSprites } from './render.js';
 import { mountQuizPanel } from '../../ui/quiz-panel.js';
 
@@ -42,7 +42,8 @@ export default {
   hideHearts: true,
   create(ctx) {
     const g = ctx.g2d;
-    const save = loadSave();
+    // 대결: 모두 같은 기본 성장 상태, 저장하지 않음
+    const save = ctx.versus ? defaultSave() : loadSave();
     const fx = createFx(ctx.rng);
     let phase = 'shop', tab = 'animals';
     let charge = null, mash = null, flight = null, result = null, panel = null;
@@ -51,7 +52,7 @@ export default {
     const view = { phase, save, charge: null, flight: null, mash: null, result: null };
 
     const sfx = (name) => { try { ctx.sfx.play(name); } catch (e) { /* ignore */ } };
-    const persist = () => writeSave(save);
+    const persist = () => { if (!ctx.versus) writeSave(save); };
     const setScore = () => { if (ctx.hud && ctx.hud.setScore) ctx.hud.setScore(`🪙${save.coins}`); };
 
     // ------------------------------------------------------------ dock
@@ -345,6 +346,7 @@ export default {
 
     // ------------------------------------------------------------ module
     return {
+      score: () => Math.max(0, Math.floor(sessionBest)),
       get debug() {
         return { get save() { return save; }, get phase() { return phase; }, get charge() { return charge; }, get flight() { return flight; }, get mash() { return mash; }, tapMash, get result() { return result; }, get panel() { return panel; }, get dock() { return dockEl; }, get fx() { return fx; }, get best() { return sessionBest; }, giveCoins(n) { save.coins += n; setScore(); }, startCharge, buildShop };
       },
