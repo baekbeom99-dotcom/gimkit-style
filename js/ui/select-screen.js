@@ -39,7 +39,11 @@ export async function mount(root, props) {
       <button type="button" class="px-sel" data-k="set"><span class="px-sel-ico"></span><span class="px-sel-lab">문제</span><span class="px-sel-val"></span></button>
       <button type="button" class="px-sel" data-k="unit"><span class="px-sel-ico"></span><span class="px-sel-lab">단원</span><span class="px-sel-val"></span></button>
     </section>
-    <button type="button" class="px-btn vs-open">⚔ 친구와 대결</button>
+    <button type="button" class="vs-open">
+      <span class="vs-open-ico"></span>
+      <span class="vs-open-txt">친구와 대결</span>
+      <span class="vs-open-tag">2인+ ▶</span>
+    </button>
     <div class="px-tiles"></div>
     <footer class="px-copy">© 2026 baekbeom99-dotcom · All rights reserved</footer>
     <div class="px-toast" role="status" aria-live="polite"></div>`;
@@ -53,6 +57,8 @@ export async function mount(root, props) {
   const tilesEl = $('.px-tiles');
   const toastEl = $('.px-toast');
   const vsBtn = $('.vs-open');
+  const vsIco = vsBtn.querySelector('.vs-open-ico');
+  if (vsIco) vsIco.appendChild(createIcon('versus'));
   if (onVersus) vsBtn.addEventListener('click', onVersus); else vsBtn.hidden = true;
 
   let index = [];
